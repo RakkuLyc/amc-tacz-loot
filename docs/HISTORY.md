@@ -827,4 +827,4 @@ Lendario de municao de 1/134 para 1/100 baus".)
   test and `runClient` commands.
 - `CLAUDE.md`: "Visual rarity" section rewritten as a final description (what, data, classes, slots, backpacks, hotbar, tooltip, what was verified and NOT tested, pitfalls, pending).
 - NOT touched: `docs/MODRINTH.md` (the user's untracked file; still says "data-only (no Java code)"): proposed new wording given to the user. Pending: port to the Personal repository.
-- The in-game approvals the user gave: stage 3 (slot colors) in his instance, hotbar final version in the dev client, m1897 as Raro.
+- In-game approvals the user gave: stage 3 (slot colors) in his instance, final hotbar in the dev client (NOT yet in his instance, which has ImmediatelyFast). m1897 as Raro was his request (sampled on the test server, not seen in game).

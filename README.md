@@ -25,8 +25,9 @@ Only the TACZ default gun pack is used (70 guns). The game refuses to load this 
 
 ## Installation
 
-1. Install the required mods above, then put `amctaczloot-1.0.0.jar` in the `mods` folder of the **server** (the loot) and of every **client**
-   that should see the rarity colors. The mod registers no network packets and its Java part is never loaded on a dedicated server.
+1. Install the required mods above, then put `amctaczloot-1.0.0.jar` in the `mods` folder of the **server** (it holds the loot) and of the
+   **clients** that should see the rarity colors. The colors only need the mod on the client; the Java part is never loaded on a dedicated
+   server and the mod registers no network packets. (Joining a server that has the mod with a client that does not has not been tested.)
 2. Optional mods can be added or removed at any time: their loot is behind a `neoforge:mod_loaded` condition, so
    without them nothing from them appears and nothing breaks.
 3. Use a **new world**, or newly generated areas. Containers keep the loot table id they got when they were placed,
@@ -74,9 +75,9 @@ Chances below are **per container, at Luck 0**. "Hard" containers are the AMC co
   high Luck. The `/loot` console command does not apply Luck.
 
 ## Rarity display (client only)
-Every item the mod can drop has one of 7 rarity levels, the author's rating of the item. For guns, ammo, attachments and healing items
-the level also sets how often they appear in the loot; the other items (backpacks, flashlights, melee weapons, ammo boxes, ...) have
-their own chances and the level is only the label. The player sees the level as a color:
+Every item of the mods that the mod can drop has one of 7 rarity levels, the author's rating of the item. For guns, ammo, attachments,
+healing items (outside the pharmacy, whose chances are fixed) and melee weapons the level also sets how often they appear in the loot; the
+other items (backpacks, flashlights, grenades, ammo boxes, ...) have their own chances and the level is only the label. The player sees the level as a color:
 
 | Level | Color | pt_br name |
 |---|---|---|
@@ -97,8 +98,8 @@ their own chances and the level is only the label. The player sees the level as 
 Good to know:
 - **Backpack storage is not colored.** The storage slots of Sophisticated Backpacks are drawn by that mod over the area where this mod draws,
   so only the slots of your own inventory (and the hotbar) are colored on a backpack screen.
-- **Only items of mods are rated** (TACZ, LesRaisins, First Aid, Sophisticated Backpacks, TCT Flashlight). Vanilla items (stick, bread, tools) have no
-  rarity. The rarity belongs to the item, not to the loot: a gun you craft shows its level too.
+- **Only items of mods are rated** (TACZ, LesRaisins, First Aid, Sophisticated Backpacks, TCT Flashlight). Vanilla items (stick, bread, tools), although some of them
+  are dropped, have no rarity. The rarity belongs to the item, not to the loot: a gun you craft shows its level too.
 - If `rarity.json` is missing or broken, or a drawing error happens, the game keeps running without colors (one message in the log).
 - Resource packs that replace the hotbar or slot textures change how the colors look. Other mods' own screens were not tested.
 

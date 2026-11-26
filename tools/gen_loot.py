@@ -196,12 +196,15 @@ FA_COUNT = dict(plaster=(4, 14), bandage=(2, 10), painkillers=(1, 1), morphine=(
 MELEE_ONE_IN = {"Incomum": 50, "Raro": 72}
 # `level` = rarity LABEL (only used by the slot colors, assets/amctaczloot/rarity.json; the chance stays in `p`): by the
 # chance of the item (9.2% Comum, 4.1% Incomum, 2.0% Incomum/Raro as in MELEE_ONE_IN).
+def _melee(level):
+    """A melee weapon of `level`: its chance comes from MELEE_ONE_IN[level], so the level and the chance cannot drift apart."""
+    return dict(item="melee", key="MeleeWeaponId", p=PER_MILLE / MELEE_ONE_IN[level], lo=1, hi=1, level=level)
+
+
 GEAR = dict(m67=dict(item="throwable", key="ThrowableId", p=92, lo=3, hi=5, level="Comum"),
             rgn=dict(item="throwable", key="ThrowableId", p=41, lo=2, hi=4, level="Incomum"),
             c4=dict(item="throwable", key="ThrowableId", p=41, lo=1, hi=4, level="Incomum"),
-            dagger=dict(item="melee", key="MeleeWeaponId", p=PER_MILLE / MELEE_ONE_IN["Incomum"], lo=1, hi=1, level="Incomum"),
-            karambit=dict(item="melee", key="MeleeWeaponId", p=PER_MILLE / MELEE_ONE_IN["Incomum"], lo=1, hi=1, level="Incomum"),
-            baseball_bat=dict(item="melee", key="MeleeWeaponId", p=PER_MILLE / MELEE_ONE_IN["Raro"], lo=1, hi=1, level="Raro"))
+            dagger=_melee("Incomum"), karambit=_melee("Incomum"), baseball_bat=_melee("Raro"))
 GEAR_EXCLUDED_THEMES = ("pharmacy",)
 # THROWABLES (M67, RGN, C4) only in the building and the police station (user's request, 18 Nov 2026); melee weapons
 # stay in every theme except the pharmacy.
@@ -755,8 +758,9 @@ def preview():
 def rarity_map():
     """Lookup file for the client (slot colors): which rarity level each item of the loot has.
 
-    Every number comes from the same data as the loot (GUN_LEVEL, docs/*_rarity.json, HEAL_LEVEL, FOOD, GEAR, AMMO_BOX,
-    TOOLS, LEVEL_FAMILIES), so the color can never disagree with the chance.
+    Every level comes from the same data as the loot (GUN_LEVEL, docs/*_rarity.json, HEAL_LEVEL, FOOD, GEAR, AMMO_BOX, TOOLS,
+    LEVEL_FAMILIES), so the color follows the rating. Where the level also sets the chance (guns, ammo, attachments, healing outside the
+    pharmacy, melee) it is the same field; for the others (grenades, ammo boxes, tools, food) the level is only a label next to a hand-typed chance.
     - "generic": TACZ and LesRaisins use one item id for many things; the real id is in minecraft:custom_data. Key = item id,
       value = {"key": the custom_data field, "levels": {value: level}, optional "default": value to use when the stack has no such field}.
     - "items": items from mods with their own id (value = level). No vanilla item (see below).

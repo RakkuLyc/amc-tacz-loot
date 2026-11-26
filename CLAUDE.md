@@ -102,7 +102,7 @@ nothing from the mod. The history of every decision (13 to 18 Nov 2026) is in `d
   or with `/amcs spawn`.
 - Known unrelated warning: `Couldn't load tag minecraft:placeable ... tacz:blood_strike_1`.
 
-## Visual rarity (client-only Java; DONE in this repository, 26 Nov 2026; to be ported to the Personal repository)
+## Visual rarity (client-only Java; done in this repository on 26 Nov 2026, PENDING one check of the final hotbar in the user's real instance; then port to the Personal repository)
 What the player sees: tooltip line "Rarity: X" + border in the level color; gradient in the slot of every rated item (inventory, chests, creative, ...) and in the hotbar.
 Style chosen by the user: gradient, Comum also colored, NOT configurable. Only mod items are rated (no vanilla: bread, iron/netherite pickaxe, flint and steel are labels in the generator only).
 - **Data:** `tools/gen_loot.py` writes `assets/amctaczloot/rarity.json` (`rarity_map()`, from the same data as the loot). Generic items (TACZ guns/ammo/attachments/ammo boxes, LesRaisins) are
@@ -129,7 +129,7 @@ Style chosen by the user: gradient, Comum also colored, NOT configurable. Only m
   `NetworkRegistry` refuses only missing NON-optional payloads and this mod registers none).
 - **Pitfalls found:** a null key in a `Map.copyOf` map throws (crashed the game: generic item without `GunId`); `pgrep -f` matches your own shell command line (use `ps -eo pid,args | grep "[p]attern"` before
   `kill`); `./gradlew runClient -Pneo_version=21.1.264` opens a test client (user `Dev`, `run/`, same mods as the server) and shares `run/` with the server, so do not run both at once.
-- **Pending:** port to the Personal repository (user's decision); `docs/MODRINTH.md` (the user's own untracked file) still says "data-only (no Java code)".
+- **Pending:** the user puts the current jar in `MAZ_2.0.0/mods` and checks the hotbar ONCE (ImmediatelyFast's batching could break the depth trick; fallback: draw the item again over the gradient); port to the Personal repository (user's decision); `docs/MODRINTH.md` (the user's own untracked file) still says "data-only (no Java code)".
 
 ## Generator (`tools/gen_loot.py`) and data
 - Writes `data/amctaczloot/loot_table/<theme>/<tier>_core.json` (gun, attachment and ammo pools + one pool per item),
