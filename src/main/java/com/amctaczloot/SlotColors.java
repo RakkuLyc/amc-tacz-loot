@@ -29,11 +29,11 @@ final class SlotColors {
     private SlotColors() {}
 
     /**
-     * Draws the gradient of one 16x16 item area at (x, y) in the current pose: transparent at {@code topOffset} px from the top, {@code maxAlpha}
-     * at the bottom.
+     * Draws the gradient of one 16x16 item area at (x, y) in the current pose: {@code minAlpha} at {@code topOffset} px from the top (0 = fades to
+     * nothing), {@code maxAlpha} at the bottom.
      */
-    static void gradient(GuiGraphics graphics, int x, int y, Rarity rarity, int topOffset, int maxAlpha) {
-        graphics.fillGradient(x, y + topOffset, x + SLOT, y + SLOT, rarity.colorWithAlpha(0), rarity.colorWithAlpha(maxAlpha));
+    static void gradient(GuiGraphics graphics, int x, int y, Rarity rarity, int topOffset, int minAlpha, int maxAlpha) {
+        graphics.fillGradient(x, y + topOffset, x + SLOT, y + SLOT, rarity.colorWithAlpha(minAlpha), rarity.colorWithAlpha(maxAlpha));
     }
 
     private static boolean failed;
@@ -72,7 +72,7 @@ final class SlotColors {
             }
             int x = screen.getGuiLeft() + slot.x;
             int y = screen.getGuiTop() + slot.y;
-            gradient(graphics, x, y, rarity, TOP_OFFSET, MAX_ALPHA);
+            gradient(graphics, x, y, rarity, TOP_OFFSET, 0, MAX_ALPHA);
         }
     }
 

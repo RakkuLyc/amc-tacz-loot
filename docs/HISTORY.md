@@ -807,3 +807,6 @@ Lendario de municao de 1/134 para 1/100 baus".)
   (2) Hotbar: chosen "atrás da barra, mais forte" (options: behind and stronger / translucent over the item / base strip). `HotbarColors` (see CLAUDE.md).
 - Both drawing handlers now catch `RuntimeException`, log once and disable themselves. Python tests 15 OK; `rarity.json` regenerated (only the Comum color changed); loot data identical.
 - Evidence: build OK. The Java drawing code runs only in the game: NOT tested (server regression not repeated: the new classes are never loaded on a server). Backpack storage option still not answered (stays uncolored).
+- User's test of the hotbar: it works (so the z -100 trick and the order of drawing are confirmed in the game, with ImmediatelyFast installed), but "cores fracas demais". Change: the hotbar
+  gradient no longer fades to nothing at the top: alpha 0x80 (top) -> 0xFF (bottom) (`HotbarColors.MIN_ALPHA`); `SlotColors.gradient` takes `minAlpha`. Inventory slots unchanged (still 0 -> 0xF2).
+  The bottom was already fully opaque, so the only way to get stronger behind the bar is the upper part. Not tested in game.
