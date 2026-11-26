@@ -29,8 +29,8 @@ nothing from the mod. The history of every decision (13 to 18 Nov 2026) is in `d
 - **All numbers live in the top block of `tools/gen_loot.py`**; the loot values per item are summarized in `README.md`.
   Main values (per container, Luck 0, chest / hard chest): guns building 16.8% / 28.1%, police station 33.6% / 56.2%;
   attachments = 1.2x guns; ammo 65% / 100% in building and police station (1 to 5 stacks), workshop 5% / 8.8%; ammo boxes
-  1 in 14 / 20 / 30 (building, police station); LesRaisins healing 0.5-4.6% per item (pharmacy 4.0-9.2%), none in
-  workshop, gas station, police station; First Aid 0.5-7.5% (pharmacy 4.0-15%); M67/RGN/C4 9.2/4.1/4.1% in buildings (C4 1 to 4),
+  1 in 14 / 20 / 30 (building, police station); healing (LesRaisins + First Aid, 16 items) BY LEVEL, 1 in 21.7 / 43.5 / 70 / 100 / 200 / 250 per item (Comum / Incomum / Raro / Muito raro / Épico / Lendário;
+  `HEAL_ONE_IN`, `HEAL_LEVEL`; pharmacy frozen at 4.0-15%), none in workshop, gas station, police station; M67/RGN/C4 9.2/4.1/4.1% in buildings (C4 1 to 4),
   2x in the police station; melee 1 in 50/50/72 (dagger, karambit, bat) everywhere except the pharmacy; milk 4% (building, house; category Rare), bread 16%
   (house; category Common) (the category of the food is a label only, `FOOD[...]["level"]`, no weight); workshop tools 1.0/1.0/0.05%; backpacks 1 in 20.8/32/51.2/72/91.2 (upgrades 1 in 26 to 79) and flashlights 1 in 10/16/16 (houses). Barrels:
   per-item chances halved, except backpacks (same as chests); guns/ammo/attachments much rarer (RATES).
@@ -44,8 +44,7 @@ nothing from the mod. The history of every decision (13 to 18 Nov 2026) is in `d
   (`pistols rifles shotguns smgs snipers machinegun heavy ammo attachments miras`; `cura` and `base` hold the healing items and the
   color legend). `python3 -I tools/att_from_nbt.py <folder>` is a dry run (prints the diff and the `GUN_LEVELS` block); `--write`
   rewrites `docs/ammo_rarity.json` and `docs/attachments_rarity.json`. The `.nbt` are NOT in the repository (a copy was lost once on
-  19 Nov 2026; the JSON are the fallback). New color `blue_concrete` = a level between Rare and Epic, only in `cura.nbt` (healing
-  levels not applied yet). Removed from the loot on 26 Nov 2026 (not in the files): guns m1897, taurus943 (`GUN_EXCLUDED`), ammo 22wmr,
+  19 Nov 2026; the JSON are the fallback). `blue_concrete` = the new level "Muito raro" (between Rare and Epic), only in `cura.nbt`, which sets the healing levels (`HEAL_LEVEL`). Removed from the loot on 26 Nov 2026 (not in the files): guns m1897, taurus943 (`GUN_EXCLUDED`), ammo 22wmr,
   5 lasers, muzzle_brake_cthulhu, scopes 1866_4x/1873_6x/98k/retro_2x; new: stock_moe (Uncommon). No attachment is unrated any more.
 - **Pre-release review (18 Nov 2026)**, branch `revisao-pre-lancamento`, not merged or pushed: bugs fixed (RCON reading
   of long replies, sampler with exact counts, tools writing `docs/` from any folder), automated tests, Gradle

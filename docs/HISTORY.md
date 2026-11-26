@@ -729,3 +729,16 @@ Lendario de municao de 1/134 para 1/100 baus".)
 - Check: the generator and the `.nbt` give identical levels and weights (68 guns, 22 calibers, 100 attachments); `python3 -m unittest` OK (9).
   Not tested in game.
 - Pending (step B): healing levels (`cura.nbt`, with the new blue level) and the user's decision about how a level maps to a chance.
+
+## 26 Nov 2026 — healing by level (step B; `cura.nbt`)
+- Source: the user's `cura.nbt` (colors: gray Comum, lime Incomum, light blue Raro, **blue = "Muito raro"** (new, between Raro and Épico),
+  magenta Épico, yellow Lendário). `base.nbt` is only the color legend (its yellow chest holds leftovers). 16 items: LesRaisins 9 + First Aid 7.
+- Mechanism (like `MELEE_ONE_IN`, NOT a shared weight: each item stays an independent draw): `HEAL_LEVEL` (item -> level) and `HEAL_ONE_IN`
+  (level -> "1 in N" per chest). Replaces `HEAL_LR`, `FA_CHANCE`, `HEAL_SCALE`, `HEAL_RARITY_SCALE` (the old chances x0.25 / x0.5 are the
+  Comum/Incomum values now). Barrels: x BARREL_ITEM_MULT as before. Pharmacy: `HEAL_PHARMACY_FIXED` unchanged (user: keep the current values).
+- Values (user's decisions): Comum 1 in 21.7 and Incomum 1 in 43.5 (the exact old 4.6% / 2.3%), Raro 1 in 70, Muito raro 1 in 100, Épico 1 in 200,
+  Lendário 1 in 250 (the user adjusted my proposal of 400). Changes outside the pharmacy (1 in N, before -> after): plaster 13.3 -> 21.7, ibuprofen
+  21.7 -> 43.5, carfak and defibrillator 47.6 -> 70, morphine 100 -> 200, morphine injector 200 -> 250; the other 10 items did not change.
+- Files changed: 16 (`building|house` x `core|firstaid` x chest, chest_hard, barrel, barrel_hard); pharmacy files identical. 9-slot worst case
+  unchanged (1 in 2,283). `tools/att_from_nbt.py` also reads `cura.nbt` (prints `HEAL_LEVEL`).
+- Check: generator `HEAL_LEVEL` == `cura.nbt` (16 items); `python3 -m unittest` OK (9). Not tested in game.

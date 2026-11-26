@@ -44,13 +44,13 @@
               }
             }
           ],
-          "weight": 2300,
-          "quality": 575
+          "weight": 1150,
+          "quality": 288
         },
         {
           "type": "minecraft:empty",
-          "weight": 97700,
-          "quality": -575
+          "weight": 98850,
+          "quality": -288
         }
       ],
       "bonus_rolls": 0.0
@@ -152,13 +152,13 @@
               }
             }
           ],
-          "weight": 1050,
-          "quality": 262
+          "weight": 714,
+          "quality": 178
         },
         {
           "type": "minecraft:empty",
-          "weight": 98950,
-          "quality": -262
+          "weight": 99286,
+          "quality": -178
         }
       ],
       "bonus_rolls": 0.0

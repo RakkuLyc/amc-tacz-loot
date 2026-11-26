@@ -49,7 +49,7 @@ Chances below are **per container, at Luck 0**. "Hard" containers are the AMC co
 | Ammo boxes (TACZ, empty): iron, gold, diamond | building, police station | 1 in 14, 1 in 20, 1 in 30 each |
 | LesRaisins healing (9 items) | building, house | 0.5% to 4.6% per item |
 | | pharmacy | 4.0% to 9.2% per item |
-| First Aid healing (7 items, optional) | building, house | 0.5% to 7.5% per item |
+| First Aid healing (7 items, optional) | building, house | 0.4% to 4.6% per item |
 | | pharmacy | 4.0% to 15% per item |
 | M67 (3 to 5), RGN (2 to 4), C4 (1 to 4) | building | 9.2%, 4.1%, 4.1% |
 | | police station | 18.4%, 8.2%, 8.2% |

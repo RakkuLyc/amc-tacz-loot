@@ -4,12 +4,12 @@ docs/attachments_rarity.json and the GUN_LEVELS block of tools/gen_loot.py.
 
 Files (26 Nov 2026), all in one folder:
   guns: pistols, rifles, shotguns, smgs, snipers, machinegun, heavy (category = file)   ammo: ammo
-  attachments: attachments + miras (sights and scopes)
+  attachments: attachments + miras (sights and scopes)   healing: cura (LesRaisins and First Aid; prints HEAL_LEVEL)
 User's rule (17 Nov 2026): the level is the concrete color ABOVE the chest (light gray Common, lime Uncommon, light blue
 Rare, magenta Epic, yellow Legendary, orange Mythic); chest with nothing above = unrated ("Sem raridade").
 Double chest (26 Nov 2026, user): the two chests count as ONE block, the concrete above either of them counts for both.
-blue_concrete (26 Nov 2026) is a new level between Rare and Epic, used only by the healing items (cura.nbt, not read here);
-a blue (or any unknown) color on a chest WITH items stops the script.
+blue_concrete (26 Nov 2026) is a new level, "Muito raro" (Very rare), between Rare and Epic, used only by the healing items
+(cura.nbt); any unknown color on a chest WITH items stops the script.
 The level names are written in Portuguese (Comum, Incomum, Raro, Épico, Lendário, Mítico, Sem raridade) because
 tools/gen_loot.py reads them.
 Usage: python3 -I tools/att_from_nbt.py <structures folder>           (dry run: prints what would change)
@@ -21,11 +21,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # project r
 
 MAX_NBT = 256 << 20     # decompression limit (256 MB): a normal structure has a few KB
 COL = {"light_gray_concrete": "Comum", "lime_concrete": "Incomum", "light_blue_concrete": "Raro", "magenta_concrete": "Épico",
-       "yellow_concrete": "Lendário", "orange_concrete": "Mítico"}
+       "yellow_concrete": "Lendário", "orange_concrete": "Mítico", "blue_concrete": "Muito raro"}
 GUN_FILES = {"pistols": "pistol", "smgs": "smg", "rifles": "rifle", "shotguns": "shotgun", "machinegun": "mg",
              "snipers": "sniper", "heavy": "rpg"}
 ID_KEYS = ("GunId", "AmmoId", "AttachmentId")
-LEVEL_ORDER = ["Comum", "Incomum", "Raro", "Épico", "Lendário", "Mítico", "Sem raridade"]
+HEAL_KEYS = ("ConsumableId",)
+LEVEL_ORDER = ["Comum", "Incomum", "Raro", "Muito raro", "Épico", "Lendário", "Mítico", "Sem raridade"]
 
 
 def parse(path):
@@ -53,8 +54,8 @@ def parse(path):
     t = r(">b"); s(); return pl(t)
 
 
-def read_levels(path):
-    """{id: level} of one structure. Handles double chests (left/right pair = one block)."""
+def read_levels(path, full=False):
+    """{id: level} of one structure (id without the namespace unless `full`). Handles double chests (left/right pair = one block)."""
     d = parse(path); name = os.path.basename(path)
     pal = [p["Name"].replace("minecraft:", "") for p in d["palette"]]
     grid = {tuple(b["pos"]): pal[b["state"]] for b in d["blocks"]}
@@ -82,18 +83,21 @@ def read_levels(path):
         if c is not None and c not in COL: sys.exit("%s: color %s above %s is not a known level (items present)" % (name, c, group))
         lv = COL[c] if c else "Sem raridade"
         for it in items:
-            cd = it["components"]["minecraft:custom_data"]
-            k = next((k for k in ID_KEYS if k in cd), None)
-            if k is None: sys.exit("%s: item without %s in %s" % (name, "/".join(ID_KEYS), group))
-            i = cd[k].split(":")[1]
+            cd = it.get("components", {}).get("minecraft:custom_data", {})
+            k = next((k for k in ID_KEYS + HEAL_KEYS if k in cd), None)
+            if k is not None: i = cd[k]
+            elif it["id"].startswith("firstaid:"): i = it["id"]          # First Aid items are plain items
+            else: sys.exit("%s: item without an id key in %s: %s" % (name, group, it["id"]))
+            if not full: i = i.split(":")[1]
             if i in res and res[i] != lv: sys.exit("%s: %s appears with two levels (%s, %s)" % (name, i, res[i], lv))
             res[i] = lv
     return res
 
 
 def load_all(folder):
-    """All the levels the generator needs: (guns {id: (category, level)}, ammo {id: level}, attachments {id: level})."""
-    need = list(GUN_FILES) + ["ammo", "attachments", "miras"]
+    """All the levels the generator needs: (guns {id: (category, level)}, ammo {id: level}, attachments {id: level},
+    healing {namespace:id: level})."""
+    need = list(GUN_FILES) + ["ammo", "attachments", "miras", "cura"]
     miss = [n for n in need if not os.path.isfile(os.path.join(folder, n + ".nbt"))]
     if miss: sys.exit("folder without %s.nbt: %s (nothing written)" % (".nbt, ".join(miss), folder))
     guns = {}
@@ -106,7 +110,7 @@ def load_all(folder):
     for i, lv in read_levels(os.path.join(folder, "miras.nbt")).items():
         if i in att: sys.exit("attachment %s in attachments.nbt and miras.nbt" % i)
         att[i] = lv
-    return guns, ammo, att
+    return guns, ammo, att, read_levels(os.path.join(folder, "cura.nbt"), full=True)
 
 
 def check_catalog(guns, ammo, att, cat):
@@ -116,6 +120,14 @@ def check_catalog(guns, ammo, att, cat):
     for i, (c, _) in guns.items():
         t = cat["guns"][i]["type"]
         if {"dmr": "rifle"}.get(t, t) != c: sys.exit("gun %s is in the %s file but is type %s in TACZ" % (i, c, t))
+
+
+def heal_levels_block(heal):
+    out = ["HEAL_LEVEL = dict("]
+    for kind, pre in (("lr", "lrtactical"), ("fa", "firstaid")):
+        items = ", ".join('%s="%s"' % (i.split(":")[1], lv) for i, lv in heal.items() if i.startswith(pre + ":"))
+        out.append("    %s=dict(%s)," % (kind, items))
+    return "\n".join(out + [")"])
 
 
 def gun_levels_block(guns):
@@ -131,7 +143,7 @@ def gun_levels_block(guns):
 
 def main(folder, write):
     cat = json.load(open(os.path.join(ROOT, "docs/tacz_catalog.json"), encoding="utf-8"))
-    guns, ammo, att = load_all(folder); check_catalog(guns, ammo, att, cat)
+    guns, ammo, att, heal = load_all(folder); check_catalog(guns, ammo, att, cat)
     old_a = {r["id"]: r for r in json.load(open(os.path.join(ROOT, "docs/ammo_rarity.json"), encoding="utf-8"))}
     old_t = {r["id"]: r for r in json.load(open(os.path.join(ROOT, "docs/attachments_rarity.json"), encoding="utf-8"))}
     new_a = sorted(({"id": i, "level": lv} for i, lv in ammo.items()), key=lambda r: r["id"])
@@ -145,7 +157,7 @@ def main(folder, write):
         cnt = {}
         for r in lst: cnt[r["level"]] = cnt.get(r["level"], 0) + 1
         print("  %s by level: %s" % (what, {k: cnt[k] for k in LEVEL_ORDER if k in cnt}))
-    print("\n" + gun_levels_block(guns) + "\n")
+    print("\n" + gun_levels_block(guns) + "\n\n" + heal_levels_block(heal) + "\n")
     if not write:
         print("dry run: nothing written (use --write)"); return
     for name, lst in (("ammo_rarity", new_a), ("attachments_rarity", new_t)):
