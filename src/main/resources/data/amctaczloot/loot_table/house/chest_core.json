@@ -376,13 +376,13 @@
               }
             }
           ],
-          "weight": 1500,
-          "quality": 375
+          "weight": 1389,
+          "quality": 347
         },
         {
           "type": "minecraft:empty",
-          "weight": 98500,
-          "quality": -375
+          "weight": 98611,
+          "quality": -347
         }
       ],
       "bonus_rolls": 0.0

@@ -707,7 +707,7 @@
               }
             }
           ],
-          "weight": 800
+          "weight": 400
         },
         {
           "type": "minecraft:item",
@@ -722,7 +722,7 @@
               }
             }
           ],
-          "weight": 800
+          "weight": 400
         },
         {
           "type": "minecraft:item",
@@ -737,7 +737,7 @@
               }
             }
           ],
-          "weight": 800
+          "weight": 400
         },
         {
           "type": "minecraft:item",
@@ -752,7 +752,7 @@
               }
             }
           ],
-          "weight": 800
+          "weight": 400
         },
         {
           "type": "minecraft:item",
@@ -767,7 +767,7 @@
               }
             }
           ],
-          "weight": 800
+          "weight": 400
         },
         {
           "type": "minecraft:item",
@@ -782,7 +782,7 @@
               }
             }
           ],
-          "weight": 800
+          "weight": 400
         },
         {
           "type": "minecraft:item",
@@ -797,7 +797,7 @@
               }
             }
           ],
-          "weight": 800
+          "weight": 400
         },
         {
           "type": "minecraft:item",
@@ -812,7 +812,7 @@
               }
             }
           ],
-          "weight": 800
+          "weight": 400
         },
         {
           "type": "minecraft:item",
@@ -827,7 +827,7 @@
               }
             }
           ],
-          "weight": 800
+          "weight": 400
         },
         {
           "type": "minecraft:item",
@@ -842,7 +842,7 @@
               }
             }
           ],
-          "weight": 400
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -857,7 +857,7 @@
               }
             }
           ],
-          "weight": 200
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -872,7 +872,7 @@
               }
             }
           ],
-          "weight": 400
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -887,7 +887,7 @@
               }
             }
           ],
-          "weight": 400
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -902,7 +902,7 @@
               }
             }
           ],
-          "weight": 200
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -917,7 +917,7 @@
               }
             }
           ],
-          "weight": 400
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -932,7 +932,7 @@
               }
             }
           ],
-          "weight": 400
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -947,7 +947,7 @@
               }
             }
           ],
-          "weight": 400
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -962,7 +962,7 @@
               }
             }
           ],
-          "weight": 400
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -977,7 +977,7 @@
               }
             }
           ],
-          "weight": 200
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -992,7 +992,7 @@
               }
             }
           ],
-          "weight": 200
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -1007,7 +1007,7 @@
               }
             }
           ],
-          "weight": 100
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -1022,7 +1022,7 @@
               }
             }
           ],
-          "weight": 400
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -1037,7 +1037,7 @@
               }
             }
           ],
-          "weight": 400
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -1052,7 +1052,7 @@
               }
             }
           ],
-          "weight": 400
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -1067,7 +1067,7 @@
               }
             }
           ],
-          "weight": 200
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -1082,7 +1082,7 @@
               }
             }
           ],
-          "weight": 200
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -1097,7 +1097,7 @@
               }
             }
           ],
-          "weight": 200
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -1112,7 +1112,7 @@
               }
             }
           ],
-          "weight": 200
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -1127,7 +1127,7 @@
               }
             }
           ],
-          "weight": 1600
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -1142,7 +1142,7 @@
               }
             }
           ],
-          "weight": 1600
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -1157,7 +1157,7 @@
               }
             }
           ],
-          "weight": 1600
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -1202,7 +1202,7 @@
               }
             }
           ],
-          "weight": 1600
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -1217,7 +1217,7 @@
               }
             }
           ],
-          "weight": 1600
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -1232,7 +1232,7 @@
               }
             }
           ],
-          "weight": 1600
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -1247,7 +1247,7 @@
               }
             }
           ],
-          "weight": 1600
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -1262,7 +1262,7 @@
               }
             }
           ],
-          "weight": 1600
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -1277,7 +1277,7 @@
               }
             }
           ],
-          "weight": 1600
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -1292,7 +1292,7 @@
               }
             }
           ],
-          "weight": 1600
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -1307,7 +1307,7 @@
               }
             }
           ],
-          "weight": 1600
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -1322,7 +1322,7 @@
               }
             }
           ],
-          "weight": 1600
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -1337,7 +1337,7 @@
               }
             }
           ],
-          "weight": 1600
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -1352,7 +1352,7 @@
               }
             }
           ],
-          "weight": 1600
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -1367,7 +1367,7 @@
               }
             }
           ],
-          "weight": 1600
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -1382,7 +1382,7 @@
               }
             }
           ],
-          "weight": 1600
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -1397,7 +1397,7 @@
               }
             }
           ],
-          "weight": 1600
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -1412,7 +1412,7 @@
               }
             }
           ],
-          "weight": 1600
+          "weight": 800
         },
         {
           "type": "minecraft:item",

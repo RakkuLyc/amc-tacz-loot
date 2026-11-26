@@ -7,13 +7,13 @@
         {
           "type": "minecraft:loot_table",
           "value": "amctaczloot:pick/ammo_default",
-          "weight": 70,
-          "quality": 18
+          "weight": 88,
+          "quality": 22
         },
         {
           "type": "minecraft:empty",
-          "weight": 930,
-          "quality": -18
+          "weight": 912,
+          "quality": -22
         }
       ],
       "bonus_rolls": 0.34
@@ -159,13 +159,13 @@
               }
             }
           ],
-          "weight": 1500,
-          "quality": 375
+          "weight": 1389,
+          "quality": 347
         },
         {
           "type": "minecraft:empty",
-          "weight": 98500,
-          "quality": -375
+          "weight": 98611,
+          "quality": -347
         }
       ],
       "bonus_rolls": 0.0

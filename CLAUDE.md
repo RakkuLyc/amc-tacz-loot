@@ -28,14 +28,14 @@ nothing from the mod. The history of every decision (13 to 18 Nov 2026) is in `d
   Flashlight 5.0+. Author `RakkuLyc`, license MIT (`LICENSE`).
 - **All numbers live in the top block of `tools/gen_loot.py`**; the loot values per item are summarized in `README.md`.
   Main values (per container, Luck 0, chest / hard chest): guns building 16.8% / 28.1%, police station 33.6% / 56.2%;
-  attachments = 1.2x guns; ammo 52% / 86.6% in building and police station (1 to 3 stacks), workshop 4% / 7%; ammo boxes
+  attachments = 1.2x guns; ammo 65% / 100% in building and police station (1 to 5 stacks), workshop 5% / 8.8%; ammo boxes
   1 in 14 / 20 / 30 (building, police station); LesRaisins healing 0.5-4.6% per item (pharmacy 4.0-9.2%), none in
-  workshop, gas station, police station; First Aid 0.5-7.5% (pharmacy 4.0-15%); M67/RGN/C4 9.2/4.1/3.0% in buildings,
-  2x in the police station; melee 2.0/2.0/1.5% everywhere except the pharmacy; milk 4% (building, house), bread 16%
-  (house); workshop tools 1.0/1.0/0.05%; backpacks 1 in 13 to 1 in 79 and flashlights 1 in 10/16/16 (houses). Barrels:
+  workshop, gas station, police station; First Aid 0.5-7.5% (pharmacy 4.0-15%); M67/RGN/C4 9.2/4.1/4.1% in buildings (C4 1 to 4),
+  2x in the police station; melee 1 in 50/50/72 (dagger, karambit, bat) everywhere except the pharmacy; milk 4% (building, house), bread 16%
+  (house); workshop tools 1.0/1.0/0.05%; backpacks 1 in 20.8/32/51.2/72/91.2 (upgrades 1 in 26 to 79) and flashlights 1 in 10/16/16 (houses). Barrels:
   per-item chances halved, except backpacks (same as chests); guns/ammo/attachments much rarer (RATES).
 - Gun rarity: 7 categories (`GUN_CAT_ONE_IN`) x 5 levels (`GUN_LEVELS`, `LEVEL_W` 16/8/4/2/1). Calibers by level
-  (`docs/ammo_rarity.json`, `AMMO_LEVEL_W`, .50 BMG 1.35 and 21-30 rounds); attachments by level (109 items,
+  (`docs/ammo_rarity.json`, `AMMO_LEVEL_W`, .50 BMG moved to Epic and 40mm to Rare, 21-30 rounds for the .50 BMG; no Legendary ammo left); attachments by level (109 items,
   `docs/attachments_rarity.json`, `ATT_LEVEL_W`). Guns spawn with half a magazine (minigun 0).
 - The level names in the data stay in Portuguese (Comum, Incomum, Raro, Épico, Lendário, Mítico, Sem raridade =
   Common, Uncommon, Rare, Epic, Legendary, Mythic, unrated): the generator reads them from `docs/*.json`.
@@ -74,7 +74,7 @@ nothing from the mod. The history of every decision (13 to 18 Nov 2026) is in `d
 ## How to test
 - **Automated tests (no server):** `python3 -m unittest -v` (`tests/test_loot.py`: files = generator, determinism,
   table structure, optional-mod conditions, loot modifiers, the 36 AMC tables, IDs in the catalogs, chance of each item
-  = configuration, 9-slot overflow below 1 in 100,000).
+  = configuration, 9-slot overflow below 1 in 2,000).
 - **Generator:** `python3 -I tools/gen_loot.py` (preview), `--write` (rewrites the data and runs `check()`).
 - **Build:** `JAVA_HOME=/usr/lib/jvm/java-21-openjdk ./gradlew build -Dorg.gradle.java.installations.paths=$JAVA_HOME`
   (the system's default Java is 27, too new for Gradle). Never ship a jar built right after a `-Pneo_version` run

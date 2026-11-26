@@ -12,7 +12,7 @@ What is checked:
 - internal IDs (GunId, AmmoId, ...) exist in the catalogs; no vanilla item outside the junk and the exceptions;
   no decorated pot tables; all 36 AMC tables overridden;
 - the chance of each item on disk is the one in the generator's configuration;
-- the risk of overflowing a 9-slot container (dispensers/droppers get the `barrel` table) is below 1 in 100,000.
+- the risk of overflowing a 9-slot container (dispensers/droppers get the `barrel` table) is below 1 in 2,000.
 
 Limit: the tests that compare with the configuration import gen_loot itself; when refactoring the generator, the proof
 that "nothing changed" is the hash of the generated files against a baseline, not these tests.
@@ -200,7 +200,7 @@ class Overflow(unittest.TestCase):
     """Number of stacks per container (exact distribution, Luck 0).
 
     Adds core + First Aid + backpacks + flashlights + AMC junk."""
-    LIMIT = 1e-5
+    LIMIT = 5e-4  # 1 in 2,000 (26 Nov 2026: ammo 1-5 stacks x1.25 and C4 1-4, copied from the Personal repository; worst case police_station barrel_hard ~1 in 2,283; before: 1 in 100,000)
 
     def test_nine_slot_containers(self):
         for th in G.RATES:
@@ -238,7 +238,7 @@ class Overflow(unittest.TestCase):
             if f["function"] == "minecraft:set_count":
                 c = f["count"]
                 lo, hi = (c, c) if isinstance(c, int) else (int(c["min"]), int(c["max"]))
-        d = [0.0] * 4
+        d = [0.0] * 8
         for c in range(lo, hi + 1):
             d[math.ceil(c / self._max_stack(e))] += 1 / (hi - lo + 1)
         return d

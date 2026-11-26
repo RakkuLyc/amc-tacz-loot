@@ -44,24 +44,24 @@ Chances below are **per container, at Luck 0**. "Hard" containers are the AMC co
 | Guns (TACZ) | building | 16.8% / 28.1% (1 in 5.95 / 1 in 3.6) |
 | | police station | 33.6% / 56.2% (2x the building) |
 | Attachments (TACZ) | building / police station | 1.2x the gun chance: 20.2% / 33.7%; police station 40.3% / 67.4% |
-| Ammo (TACZ), 1 to 3 stacks | building, police station | 52% / 86.6% |
-| | workshop | 4% / 7% |
+| Ammo (TACZ), 1 to 5 stacks | building, police station | 65% / 100% |
+| | workshop | 5% / 8.8% |
 | Ammo boxes (TACZ, empty): iron, gold, diamond | building, police station | 1 in 14, 1 in 20, 1 in 30 each |
 | LesRaisins healing (9 items) | building, house | 0.5% to 4.6% per item |
 | | pharmacy | 4.0% to 9.2% per item |
 | First Aid healing (7 items, optional) | building, house | 0.5% to 7.5% per item |
 | | pharmacy | 4.0% to 15% per item |
-| M67 (3 to 5), RGN (2 to 4), C4 | building | 9.2%, 4.1%, 3.0% |
-| | police station | 18.4%, 8.2%, 6.0% |
-| Dagger, karambit, baseball bat | every theme except the pharmacy | 2.0%, 2.0%, 1.5% |
+| M67 (3 to 5), RGN (2 to 4), C4 (1 to 4) | building | 9.2%, 4.1%, 4.1% |
+| | police station | 18.4%, 8.2%, 8.2% |
+| Dagger, karambit, baseball bat | every theme except the pharmacy | 1 in 50, 1 in 50, 1 in 72 |
 | Condensed milk (1 to 3) | building, house | 4% |
 | Bread (1 to 5) | house | 16% |
 | Iron pickaxe, flint and steel (worn), netherite pickaxe | workshop | 1.0%, 1.0%, 0.05% |
-| Backpacks and upgrades (optional) | house | 1 in 13 (copper backpack) to 1 in 79 (stack upgrade tier 4), per item |
+| Backpacks and upgrades (optional) | house | backpacks 1 in 20.8 (copper) to 1 in 91.2 (netherite); upgrades 1 in 26 to 1 in 79, per item |
 | Flashlight, headlamp, night vision goggles (optional) | house | 1 in 10, 1 in 16, 1 in 16 |
 
 - **Barrels** (and dispensers/droppers, which use the barrel tables): guns, attachments and ammo are much rarer
-  (building barrel: guns 0.6%, ammo 6.2%); the per-item chances above are halved, except backpacks and upgrades,
+  (building barrel: guns 0.6%, ammo 7.8%); the per-item chances above are halved, except backpacks and upgrades,
   which keep the chest chance.
 - **No healing items** in the workshop, gas station and police station.
 - **Guns** spawn with half a magazine (rounded up), except the minigun. Gun rarity has 7 categories (pistol, SMG,

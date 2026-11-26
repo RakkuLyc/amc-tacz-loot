@@ -41,13 +41,8 @@
         {
           "type": "minecraft:loot_table",
           "value": "amctaczloot:pick/ammo_default",
-          "weight": 866,
-          "quality": 216
-        },
-        {
-          "type": "minecraft:empty",
-          "weight": 134,
-          "quality": -216
+          "weight": 1000,
+          "quality": 250
         }
       ],
       "bonus_rolls": 0.34
@@ -489,15 +484,23 @@
                   "ThrowableId": "lrtactical:c4"
                 }
               }
+            },
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 1,
+                "max": 4
+              }
             }
           ],
-          "weight": 3000,
-          "quality": 750
+          "weight": 4100,
+          "quality": 1025
         },
         {
           "type": "minecraft:empty",
-          "weight": 97000,
-          "quality": -750
+          "weight": 95900,
+          "quality": -1025
         }
       ],
       "bonus_rolls": 0.0
@@ -572,13 +575,13 @@
               }
             }
           ],
-          "weight": 1500,
-          "quality": 375
+          "weight": 1389,
+          "quality": 347
         },
         {
           "type": "minecraft:empty",
-          "weight": 98500,
-          "quality": -375
+          "weight": 98611,
+          "quality": -347
         }
       ],
       "bonus_rolls": 0.0

@@ -689,3 +689,20 @@ Lendario de municao de 1/134 para 1/100 baus".)
   approved, you can close this stage"). Next stage (pre-release): code review, security, optimization, bugs and
   translation of the documents into English.
 - The pre-release review was done on 18 Nov 2026 in the `revisao-pre-lancamento` branch (see `CLAUDE.md`).
+
+## 26 Nov 2026 — rarity copied from the Personal repository
+- User's request: copy the rarity of the items from `AMCTaczLoot-Personal` (weights, levels, chances), only for the items
+  that already exist here (no new items: katanas, tool belts, claymore, vaccine, Outpost Zero, Superb Warfare swaps were NOT
+  brought). The user chose "everything" (also the ammo abundance and the C4 amount).
+- Copied: `docs/ammo_rarity.json` (40mm Epic -> Rare, .50 BMG Legendary -> Epic); `docs/attachments_rarity.json` (9 silencers
+  -> Rare, the 40 scopes/sights -> `Sem raridade`, weight 8); ammo chance x1.25 in `RATES` (building/police station 65 / 100 /
+  7.8 / 14.2%, workshop 5 / 8.8 / 1.9 / 3.8%) and `AMMO_STACKS` 1-3 -> 1-5; C4 chance 3.0% -> 4.1% and amount 1 -> 1 to 4;
+  baseball bat 1.5% -> 1 in 72 (`MELEE_ONE_IN`; dagger and karambit stay 1 in 50; `item_chances` no longer rounds the gear
+  chance to whole per-mille); backpacks N x1.6 (13/20/32/45/57 -> 20.8/32/51.2/72/91.2; upgrades unchanged).
+- Not copied on purpose: the melee durability fix of 23 Nov 2026 (`dur`/`max_damage`) is a bug fix, not rarity; it probably
+  also applies to this repository (melee weapons from the loot never wear out) and is left as a suggestion.
+- Cost: the 9-slot overflow limit of `tests/test_loot.py` went from 1 in 100,000 to 1 in 2,000 (worst case police station hard
+  barrel ~1 in 2,283, building hard barrel 1 in 2,898) and `_entry` accepts up to 7 stacks per entry (C4 1 to 4).
+- Check: both generators imported side by side: every shared item has identical weights/chances in every theme and tier.
+  `python3 -m unittest` OK (9). Changed data: `pick/att`, `pick/ammo_default`, 20 `*_core.json`, 4 `house/*_backpacks`.
+  Not tested in game.

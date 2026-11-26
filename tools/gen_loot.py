@@ -54,23 +54,24 @@ RATES = {
     # BUILDING (17 Nov 2026, "Option A, keep 16.8%"): the user's categories (GUN_CAT_ONE_IN) add up to 16.84% guns per
     # chest (was 12%); the other tiers go up by the same factor (16.84/12 = 1.404).
     # Attachments = ATT_FRACTION_OF_GUN (1.2) x gun: 202 / 337 / 7 / 12 ‰.
-    "building":       {"chest": dict(gun=168, ammo=520),          # 1 gun in 5.95 chests; ammo in 52%
-                       "chest_hard": dict(gun=281, ammo=866),    # 1 gun in 3.6 hard chests; ammo 86.6%
-                       "barrel": dict(gun=6, ammo=62),
-                       "barrel_hard": dict(gun=10, ammo=114)},
+    "building":       {"chest": dict(gun=168, ammo=650),          # 1 gun in 5.95 chests; ammo in 65%
+                       "chest_hard": dict(gun=281, ammo=1000),    # 1 gun in 3.6 hard chests; ammo 100%
+                       "barrel": dict(gun=6, ammo=78),
+                       "barrel_hard": dict(gun=10, ammo=142)},
     # POLICE STATION (17 Nov 2026): the chance of ALL guns is 2x the building's (same split by category and level; chest
     # 33.6%, hard 56.2%, barrels 1.2% / 2.0%). Attachments = 1.2 x gun (= 2x the building's: 403 / 674 / 14 / 24 ‰).
-    # Ammo = the SAME chance as the building (17 Nov 2026: 52 / 86.6 / 6.2 / 11.4%).
-    "police_station": {"chest": dict(gun=336, ammo=520),          # 1 gun in 3 chests; ammo as in the building (52%)
-                       "chest_hard": dict(gun=562, ammo=866),    # 56.2%; ammo as in the building (86.6%)
-                       "barrel": dict(gun=12, ammo=62),
-                       "barrel_hard": dict(gun=20, ammo=114)},
+    # Ammo = the SAME chance as the building. 22 Nov 2026 (copied from the Personal repository on 26 Nov 2026): all ammo
+    # chances x1.25 (65 / 100 / 7.8 / 14.2%; workshop 5 / 8.8 / 1.9 / 3.8%); hard chest capped at 100%.
+    "police_station": {"chest": dict(gun=336, ammo=650),          # 1 gun in 3 chests; ammo as in the building (65%)
+                       "chest_hard": dict(gun=562, ammo=1000),    # 56.2%; ammo as in the building (100%)
+                       "barrel": dict(gun=12, ammo=78),
+                       "barrel_hard": dict(gun=20, ammo=142)},
     "pharmacy":       {"chest": dict(), "chest_hard": dict(),
                        "barrel": dict(), "barrel_hard": dict()},
     "house":          {"chest": dict(), "chest_hard": dict(),
                        "barrel": dict(), "barrel_hard": dict()},
-    "workshop":       {"chest": dict(ammo=40), "chest_hard": dict(ammo=70),
-                       "barrel": dict(ammo=15), "barrel_hard": dict(ammo=30)},
+    "workshop":       {"chest": dict(ammo=50), "chest_hard": dict(ammo=88),
+                       "barrel": dict(ammo=19), "barrel_hard": dict(ammo=38)},
     "gas_station":    {"chest": dict(), "chest_hard": dict(),
                        "barrel": dict(), "barrel_hard": dict()},
 }
@@ -120,7 +121,7 @@ AMMO_LEVEL_W = {"Comum": 16, "Incomum": 8, "Raro": 4, "Épico": 2, "Lendário": 
 # 1 to 3 stacks at the ORIGINAL size. Consequence: with 2.0 stacks per hit on average, the TOTAL rounds per container
 # doubles compared with 1 stack; to keep the total, lower the ammo chance in RATES (x0.5). When a container is opened
 # Minecraft splits the stacks into pieces spread over the slots (shuffleAndSplitItems).
-AMMO_STACKS = (1, 3)
+AMMO_STACKS = (1, 5)   # 22 Nov 2026 (Personal repository, copied on 26 Nov 2026): was (1, 3)
 AMMO_SIZE = 1.0
 # .50 BMG: user's request, 17 Nov 2026 (was 12-25, proportional to the stack of 30)
 AMMO_RANGE_OVERRIDE = {"50bmg": (21, 30)}
@@ -181,16 +182,20 @@ FA_COUNT = dict(plaster=(4, 14), bandage=(2, 10), painkillers=(1, 1), morphine=(
 
 # LESRAISINS EQUIPMENT (grenades, C4 and melee weapons), user's request on 16 Nov 2026: chance of EACH item per
 # container, based on the LesRaisins healing chances (already x0.5): Common = 9.2% (M67), Uncommon = 4.1% (RGN, mean of
-# the healing Uncommon items), In-between = 3.0% (C4, midpoint between Uncommon and Rare), Rare = 2.0% each (Dagger,
-# Karambit; same as SURV12). M67 always 3 to 5 and RGN 2 to 4 (grenade max stack = 3: Minecraft splits the excess into
+# the healing Uncommon items), C4 = 4.1% as well (was 3.0% = midpoint between Uncommon and Rare; same as the RGN since
+# 25 Nov 2026), Rare = 2.0% each (Dagger, Karambit; same as SURV12). M67 always 3 to 5, RGN 2 to 4 and C4 1 to 4
+# (25 Nov 2026; C4 stack 1 = one stack per unit) (grenade max stack = 3: Minecraft splits the excess into
 # another stack). The detonator is NOT included: the C4 gives it when thrown (confirmed by the user in game). No
-# smoke/flash/molotov/flash shield. Baseball bat: 20 -> 15 (18 Nov 2026, "slightly rarer than the dagger").
+# smoke/flash/molotov/flash shield. All copied from the Personal repository on 26 Nov 2026 (only items that already exist here).
+# MELEE WEAPONS BY LEVEL (user, 25 Nov 2026, Personal repository): 1 in N chests per item. Incomum = dagger, karambit;
+# Raro = baseball bat. (Before: dagger/karambit 2.0% = 1 in 50, bat 1.5% = 1 in 66.7.) Barrels: half (BARREL_ITEM_MULT).
+MELEE_ONE_IN = {"Incomum": 50, "Raro": 72}
 GEAR = dict(m67=dict(item="throwable", key="ThrowableId", p=92, lo=3, hi=5),
             rgn=dict(item="throwable", key="ThrowableId", p=41, lo=2, hi=4),
-            c4=dict(item="throwable", key="ThrowableId", p=30, lo=1, hi=1),
-            dagger=dict(item="melee", key="MeleeWeaponId", p=20, lo=1, hi=1),
-            karambit=dict(item="melee", key="MeleeWeaponId", p=20, lo=1, hi=1),
-            baseball_bat=dict(item="melee", key="MeleeWeaponId", p=15, lo=1, hi=1))
+            c4=dict(item="throwable", key="ThrowableId", p=41, lo=1, hi=4),
+            dagger=dict(item="melee", key="MeleeWeaponId", p=PER_MILLE / MELEE_ONE_IN["Incomum"], lo=1, hi=1),
+            karambit=dict(item="melee", key="MeleeWeaponId", p=PER_MILLE / MELEE_ONE_IN["Incomum"], lo=1, hi=1),
+            baseball_bat=dict(item="melee", key="MeleeWeaponId", p=PER_MILLE / MELEE_ONE_IN["Raro"], lo=1, hi=1))
 GEAR_EXCLUDED_THEMES = ("pharmacy",)
 # THROWABLES (M67, RGN, C4) only in the building and the police station (user's request, 18 Nov 2026); melee weapons
 # stay in every theme except the pharmacy.
@@ -222,14 +227,15 @@ AMMO_BOX = dict(iron_ammo_box=dict(level=0, one_in=14, themes=("building", "poli
 # (upgrade slots, inventory slots) of each backpack, as in the user's chests
 BACKPACK_COMPONENTS = {"copper_backpack": (1, 45), "iron_backpack": (2, 54), "gold_backpack": (3, 81),
                        "diamond_backpack": (5, 108), "netherite_backpack": (7, 120)}
-# item -> (level, "1 in N" for EACH item per chest). Backpacks: PER-ITEM values from 18 Nov 2026 (before, per level
+# item -> (level, "1 in N" for EACH item per chest). 25 Nov 2026 (Personal repository, copied 26 Nov 2026): backpacks N x1.6
+# (60% rarer: 13/20/32/45/57 -> 20.8/32/51.2/72/91.2; stack upgrades and advanced pickup unchanged). Backpacks: PER-ITEM values from 18 Nov 2026 (before, per level
 # 9/14/20/30/54); Inception Upgrade REMOVED. barrel_mult: 18 Nov 2026, in barrels the SAME chance as in chests; the
 # flashlights keep BARREL_ITEM_MULT.
 LEVEL_FAMILIES = {
     "backpacks": dict(mod="sophisticatedbackpacks", themes=("house",), barrel_mult=1.0,
-                      items={"copper_backpack": ("Comum", 13), "iron_backpack": ("Incomum", 20),
-                             "gold_backpack": ("Raro", 32), "diamond_backpack": ("Épico", 45),
-                             "netherite_backpack": ("Lendário", 57),
+                      items={"copper_backpack": ("Comum", 20.8), "iron_backpack": ("Incomum", 32),
+                             "gold_backpack": ("Raro", 51.2), "diamond_backpack": ("Épico", 72),
+                             "netherite_backpack": ("Lendário", 91.2),
                              "stack_upgrade_tier_1": ("Incomum", 26), "stack_upgrade_tier_2": ("Raro", 52),
                              "stack_upgrade_tier_3": ("Épico", 63), "stack_upgrade_tier_4": ("Lendário", 79),
                              "advanced_pickup_upgrade": ("Raro", 29)}),
@@ -516,7 +522,7 @@ def item_chances(theme, tier="chest"):
             if d["item"] == "throwable" and theme not in THROWABLE_THEMES:
                 continue
             m = GEAR_THEME_MULT.get(theme, {}).get(d["item"], 1.0)
-            out.append(("gear", i, min(PER_MILLE, round(d["p"] * m))))
+            out.append(("gear", i, min(PER_MILLE, round(d["p"] * m, 4))))   # p may be fractional (1 in 72 = 13.889)
     if tier.startswith("barrel"):
         out = [(k, i, p * BARREL_ITEM_MULT) for k, i, p in out]
     return out
