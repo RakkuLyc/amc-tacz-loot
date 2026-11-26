@@ -92,8 +92,9 @@ GUN_TYPE_MERGE = {"dmr": "rifle"}
 GUN_WEIGHT_TOTAL = 100000  # sum of the gun weights in the pick table (only the proportion matters)
 LEVEL_W = dict(Comum=16, Incomum=8, Raro=4, Épico=2, Lendário=1)   # Common, Uncommon, Rare, Epic, Legendary
 # level -> guns. 26 Nov 2026: reclassified from the user's structures (pistols, rifles, shotguns, smgs, snipers, machinegun and
-# heavy .nbt; tools/att_from_nbt.py prints this block). The two guns that are NOT in the files (m1897, taurus943) were
-# removed from the loot by the user: GUN_EXCLUDED.
+# heavy .nbt; tools/att_from_nbt.py prints this block). The gun that is NOT in the files (taurus943) was
+# removed from the loot by the user: GUN_EXCLUDED. `m1897` (shotgun, Raro) is NOT in the files either: the user forgot it and asked for it
+# on 26 Nov 2026, so it is written here by hand (the block printed by att_from_nbt.py does not have it).
 # The 7 rarity levels in order (index = the number written in rarity.json) and the color of each one (hex RGB): the
 # official Minecraft dye-concrete colors, the same ones the user used above the chests in his structures. Names in Portuguese,
 # as in the data. Used only by the client-side slot colors (rarity_map).
@@ -108,12 +109,12 @@ GUN_LEVELS = {
     "pistol": dict(Comum="glock_17 cz75", Incomum="b93r m1911 lonetrail m9a4 tec_9", Raro="p320 rhino357 hk_mk23", Épico="deagle deagle_golden timeless50 taurus500"),
     "smg": dict(Comum="hk_mp7a1", Incomum="hk_mp5a5", Raro="uzi vector45 p90", Épico="ump45"),
     "rifle": dict(Comum="m1866", Incomum="g36k m4a1 qbz_95 aug", Raro="hk_g3 m16a4 m16a1 ak47 type_81 scar_l qbz_191 fn_fal mcx_spear_lt sks_tactical mk18 ak12 urgi", Épico="scar_h hk416d hcar qr_24 ak74m scar_mk20 mk14 spr15hb"),
-    "shotgun": dict(Comum="db_short", Incomum="db_long", Raro="m870", Épico="spas_12 aa12", Lendário="m1014"),
+    "shotgun": dict(Comum="db_short", Incomum="db_long", Raro="m870 m1897", Épico="spas_12 aa12", Lendário="m1014"),
     "mg": dict(Raro="m249 rpk", Épico="fn_evolys pkm", Lendário="minigun"),
     "sniper": dict(Comum="springfield1873 svd", Incomum="m700 kar98", Raro="ai_awp mrad", Épico="m95 m107 hm50b"),
     "rpg": dict(Épico="m320 rpg7"),
 }
-GUN_EXCLUDED = ("m1897", "taurus943")   # craftable in TACZ but out of the loot (user, 26 Nov 2026); taurus943 was the only user of 22wmr
+GUN_EXCLUDED = ("taurus943",)   # craftable in TACZ but out of the loot (user, 26 Nov 2026); taurus943 was the only user of 22wmr
 # AMMO ALREADY IN THE GUN (user's request, 16 Nov 2026): every gun spawns with GUN_SPAWN_AMMO_FRACTION of a full
 # magazine (TACZ ammo_amount), rounded UP (magazine of 1 -> 1; 17 -> 9), except those in GUN_SPAWN_AMMO_EXCLUDED
 # (minigun: no magazine size defined; spawns with 0).

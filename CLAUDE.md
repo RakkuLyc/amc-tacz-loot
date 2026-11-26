@@ -45,8 +45,9 @@ nothing from the mod. The history of every decision (13 to 18 Nov 2026) is in `d
   (`pistols rifles shotguns smgs snipers machinegun heavy ammo attachments miras`; `cura` and `base` hold the healing items and the
   color legend). `python3 -I tools/att_from_nbt.py <folder>` is a dry run (prints the diff and the `GUN_LEVELS` and `HEAL_LEVEL` blocks; needs `cura.nbt` too); `--write`
   rewrites `docs/ammo_rarity.json` and `docs/attachments_rarity.json`. The `.nbt` are NOT in the repository (a copy was lost once on
-  19 Nov 2026; the JSON are the fallback). `blue_concrete` = the new level "Muito raro" (between Rare and Epic), only in `cura.nbt`, which sets the healing levels (`HEAL_LEVEL`). Removed from the loot on 26 Nov 2026 (not in the files): guns m1897, taurus943 (`GUN_EXCLUDED`), ammo 22wmr,
+  19 Nov 2026; the JSON are the fallback). `blue_concrete` = the new level "Muito raro" (between Rare and Epic), only in `cura.nbt`, which sets the healing levels (`HEAL_LEVEL`). Removed from the loot on 26 Nov 2026 (not in the files): gun taurus943 (`GUN_EXCLUDED`; m1897 was removed too but the user put it back as Raro on 26 Nov 2026, see below), ammo 22wmr,
   5 lasers, muzzle_brake_cthulhu, scopes 1866_4x/1873_6x/98k/retro_2x; new: stock_moe (Uncommon). No attachment is unrated any more.
+  **`tacz:m1897` (shotgun, Raro) is in `GUN_LEVELS` BY HAND**: it is not in the user's `.nbt` files (he forgot it), so `tools/att_from_nbt.py`'s printed `GUN_LEVELS` block does not list it; keep it when pasting that block.
 - **Pre-release review (18 Nov 2026)**, branch `revisao-pre-lancamento`, not merged or pushed: bugs fixed (RCON reading
   of long replies, sampler with exact counts, tools writing `docs/` from any folder), automated tests, Gradle
   distribution checksum, dead code removed, `gen_loot.py` reorganized and translated, containers re-measured with AMC

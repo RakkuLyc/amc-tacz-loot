@@ -813,3 +813,10 @@ Lendario de municao de 1/134 para 1/100 baus".)
 - Second hotbar round: still "não gostando" after the 0x80 floor; user asked for the hotbar gradient and colors IDENTICAL to the inventory. Behind the bar this is impossible (the sprite darkens it), so
   `HotbarColors` now draws in `RenderGuiLayerEvent.Post` at z -50 with the inventory's parameters (`SlotColors.TOP_OFFSET`, alpha 0 -> `MAX_ALPHA` 0xF2). Relies on the depth test to keep it behind the items
   (hypothesis). New `runClient` in build.gradle (commit 30c819d) so the user can look at a test client. Not yet confirmed by the user.
+
+## 26 Nov 2026 — tacz:m1897 back in the loot, as Raro
+- User: "esqueci de classificar a tacz:m1897. Deixe ela em Raro" (the gun had been removed on 26 Nov because it was not in his `.nbt` files). `GUN_EXCLUDED` is now only `taurus943`; `m1897` added to
+  `GUN_LEVELS["shotgun"]` Raro (next to `m870`). Its caliber 12g was already in the loot (db_short, db_long, m870...), so no ammo change. Shotguns: 7 guns, the category chance (`GUN_CAT_ONE_IN`) did not change.
+- Effect: the weights INSIDE the shotgun category are shared by one more Raro gun, so every other shotgun gets ~10% less (db_short 6854 -> 6113, db_long 3427 -> 3056, m870 1713 -> 1528, aa12/spas_12 857 -> 764,
+  m1014 428 -> 382) and m1897 gets 1528 (same as m870). Files changed: `pick/gun_default.json` and `assets/amctaczloot/rarity.json` only.
+- Evidence: unittest 15 OK; `runServer` + `sample_items police_station/chest 3000`: m1897 in 17 containers (0.567%), m870 18 (0.600%) = same level, same chance within noise. Port 25575 freed. m1897 has `rarity` 2 (Raro).
