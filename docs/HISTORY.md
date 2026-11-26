@@ -706,3 +706,10 @@ Lendario de municao de 1/134 para 1/100 baus".)
 - Check: both generators imported side by side: every shared item has identical weights/chances in every theme and tier.
   `python3 -m unittest` OK (9). Changed data: `pick/att`, `pick/ammo_default`, 20 `*_core.json`, 4 `house/*_backpacks`.
   Not tested in game.
+
+## 26 Nov 2026 — rarity category of the food (label only)
+- User's request: "without changing the weights", condensed milk = Rare, bread = Common. Added `level="Raro"` / `level="Comum"` to `FOOD`
+  in `tools/gen_loot.py`; the generator does not read it, so the chances are unchanged (milk 4% = 1 in 25, bread 16% = 1 in 6.25;
+  barrels half). The 128 generated files are identical (`git status` shows no change in `src/`); `python3 -m unittest` OK (9).
+- Remark given to the user: the Rare milk (1 in 25) is far more common than the other Rare items (backpack 1 in 51.2, the 13 Rare
+  attachments 1 in 981); the label does not match the chance.

@@ -164,8 +164,10 @@ HEAL_PHARMACY_FIXED = dict(
 
 # FOOD: chance per container (‰) and amount; themes=None = every theme. Bread is vanilla (an explicit exception from the
 # user) and only in houses. 17 Nov 2026: milk 8% -> 4%, bread 20% -> 16% and 4-12 -> 1-5 (chest; barrel = half).
-FOOD = dict(condensed_milk=dict(p=40, lo=1, hi=3, themes=("building", "house")),
-            bread=dict(p=160, lo=1, hi=5, themes=("house",)))
+# `level` (user's request, 26 Nov 2026): rarity CATEGORY of the item, a label only. The chance stays the one in `p` (the
+# generator does not read `level`): milk Rare (still 4% = 1 in 25), bread Common (still 16% = 1 in 6.25).
+FOOD = dict(condensed_milk=dict(p=40, lo=1, hi=3, themes=("building", "house"), level="Raro"),
+            bread=dict(p=160, lo=1, hi=5, themes=("house",), level="Comum"))
 
 # FIRST AID (optional; separate table with neoforge:mod_loaded). User's choice, 15-16 Nov 2026: chance of EACH item per
 # container (‰), independent of the others, the same in every theme except the pharmacy (HEAL_PHARMACY_FIXED):
