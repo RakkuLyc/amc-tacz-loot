@@ -800,3 +800,10 @@ Lendario de municao de 1/134 para 1/100 baus".)
   `tacz:ammo_box` so a crafted iron box gets the same rarity as a looted one; `RarityTable` uses it (tests: Python + Java). Known oddity, not handled: TACZ creative boxes (`Creative`
   flag) also show as iron. `tests/test_rarity_lookup.py` runs the Java check inside `python3 -m unittest` (15 tests).
 - My earlier statement that the only crash risk was the `getUnsafe()` deprecation was WRONG (the real one was the null lookup above).
+
+## 26 Nov 2026 — visual rarity, stage 4 of 5: hotbar + visible Comum
+- After the user's in-game test of stage 3 ("Testado e funcionando"): two changes asked. (1) "Degradê nos itens comuns": clarified with the user (options offered: make Comum visible / gradient on every item / other):
+  chosen **make Comum visible**. Comum color `9D9D97` (light gray concrete, almost the slot gray) -> `CFD5D6` (white concrete); it also colors the Comum tooltip border. Items without rarity stay uncolored.
+  (2) Hotbar: chosen "atrás da barra, mais forte" (options: behind and stronger / translucent over the item / base strip). `HotbarColors` (see CLAUDE.md).
+- Both drawing handlers now catch `RuntimeException`, log once and disable themselves. Python tests 15 OK; `rarity.json` regenerated (only the Comum color changed); loot data identical.
+- Evidence: build OK. The Java drawing code runs only in the game: NOT tested (server regression not repeated: the new classes are never loaded on a server). Backpack storage option still not answered (stays uncolored).

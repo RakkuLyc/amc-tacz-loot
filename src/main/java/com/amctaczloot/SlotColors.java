@@ -28,7 +28,30 @@ final class SlotColors {
 
     private SlotColors() {}
 
+    /**
+     * Draws the gradient of one 16x16 item area at (x, y) in the current pose: transparent at {@code topOffset} px from the top, {@code maxAlpha}
+     * at the bottom.
+     */
+    static void gradient(GuiGraphics graphics, int x, int y, Rarity rarity, int topOffset, int maxAlpha) {
+        graphics.fillGradient(x, y + topOffset, x + SLOT, y + SLOT, rarity.colorWithAlpha(0), rarity.colorWithAlpha(maxAlpha));
+    }
+
+    private static boolean failed;
+
     static void onContainerBackground(ContainerScreenEvent.Render.Background event) {
+        if (failed) {
+            return;
+        }
+        try {
+            drawSlots(event);
+        } catch (RuntimeException ex) {
+            // purely cosmetic: never take the game down; log once and stop trying until the game restarts
+            failed = true;
+            org.slf4j.LoggerFactory.getLogger(AmcTaczLootClient.MOD_ID).error("Slot rarity colors disabled after an error", ex);
+        }
+    }
+
+    private static void drawSlots(ContainerScreenEvent.Render.Background event) {
         AbstractContainerScreen<?> screen = event.getContainerScreen();
         boolean scrollPanelScreen = hasScrollPanel(screen);
         GuiGraphics graphics = event.getGuiGraphics();
@@ -49,7 +72,7 @@ final class SlotColors {
             }
             int x = screen.getGuiLeft() + slot.x;
             int y = screen.getGuiTop() + slot.y;
-            graphics.fillGradient(x, y + TOP_OFFSET, x + SLOT, y + SLOT, rarity.colorWithAlpha(0), rarity.colorWithAlpha(MAX_ALPHA));
+            gradient(graphics, x, y, rarity, TOP_OFFSET, MAX_ALPHA);
         }
     }
 

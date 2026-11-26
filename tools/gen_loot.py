@@ -101,7 +101,9 @@ LEVEL_NAMES = ("Comum", "Incomum", "Raro", "Muito raro", "Épico", "Lendário", 
 # Stable ids of the levels (same order): the client shows the name through the language files (rarity.amctaczloot.level.<id>), so the
 # player sees it in the game language (English by default); `LEVEL_NAMES` (Portuguese) stay the keys of the data.
 LEVEL_IDS = ("common", "uncommon", "rare", "very_rare", "epic", "legendary", "mythic")
-LEVEL_COLORS = ("9D9D97", "80C71F", "3AB3DA", "3C44AA", "C74EBD", "FED83D", "F9801D")
+# Comum is the WHITE dye-concrete color (CFD5D6), not light gray (9D9D97): the light gray is almost the same as the inventory slot (8B8B8B) and the
+# gradient was invisible (user, 26 Nov 2026: "deixar o Comum visível").
+LEVEL_COLORS = ("CFD5D6", "80C71F", "3AB3DA", "3C44AA", "C74EBD", "FED83D", "F9801D")
 GUN_LEVELS = {
     "pistol": dict(Comum="glock_17 cz75", Incomum="b93r m1911 lonetrail m9a4 tec_9", Raro="p320 rhino357 hk_mk23", Épico="deagle deagle_golden timeless50 taurus500"),
     "smg": dict(Comum="hk_mp7a1", Incomum="hk_mp5a5", Raro="uzi vector45 p90", Épico="ump45"),

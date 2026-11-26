@@ -101,7 +101,7 @@ nothing from the mod. The history of every decision (13 to 18 Nov 2026) is in `d
   or with `/amcs spawn`.
 - Known unrelated warning: `Couldn't load tag minecraft:placeable ... tacz:blood_strike_1`.
 
-## Visual rarity (client-only Java; stages 2 and 3 of 5 done, 26 Nov 2026)
+## Visual rarity (client-only Java; stages 2, 3 and 4 of 5 done, 26 Nov 2026)
 - Level names the PLAYER sees come from `assets/amctaczloot/lang/*.json` (`rarity.amctaczloot.level.<id>`, ids in `LEVEL_IDS`: common, uncommon, rare,
   very_rare, epic, legendary, mythic; en_us is the fallback, pt_br included). The Portuguese names stay only as keys in the data/generator (user's fix, 26 Nov 2026:
   the public release must not show Portuguese names in an English game). Any new level or language needs the lang keys (a test checks en_us and pt_br).
@@ -117,7 +117,11 @@ nothing from the mod. The history of every decision (13 to 18 Nov 2026) is in `d
   scissor AFTER the event and its `drawBackground` calls `drawSlotBg` (opaque slot texture) over them, and rows scrolled out of view keep active slots outside the panel.
   So on a screen with a `ScrollPanel` child only slots of the player `Inventory` are colored (SB upgrade slots too are left out). Options for later: translucent overlay in
   `Render.Foreground` (tints the item) or an `ItemDecorator` (z-order behind the item untested). Do NOT touch `StorageScreenBase.setSlotDecorationRenderer` (single static slot).
-- Next: 4 (hotbar via `RenderGuiLayerEvent`; the mockup uses opacity 0.35 there), 5 (docs).
+- Stage 4 (`HotbarColors`, user's choice "atrás da barra, mais forte"): `RenderGuiLayerEvent.Pre` of `VanillaGuiLayers.HOTBAR`, 9 slots + offhand, gradient over the whole 16 px with full alpha at the bottom,
+  drawn at z -100 (the vanilla hotbar sprite is at z -90 inside the layer, `GuiLayerManager` posts Pre inside the same pose), geometry from `Gui.renderItemHotbar`. Whether the sprite fades it as expected is a
+  HYPOTHESIS until the user sees it (constants `TOP_OFFSET`, `MAX_ALPHA`, `Z` in `HotbarColors`). `SlotColors` and `HotbarColors` catch `RuntimeException`, log once and switch themselves off (cosmetic, must not crash).
+- Comum is the WHITE concrete color `CFD5D6` (was light gray `9D9D97`, almost the slot's own gray `8B8B8B`; user: "deixar o Comum visível", 26 Nov 2026). Items without rarity still get no color.
+- Next: 5 (docs: README/CLAUDE.md/Modrinth text no longer "data-only"), then port to the Personal repository.
 
 ## Generator (`tools/gen_loot.py`) and data
 - Writes `data/amctaczloot/loot_table/<theme>/<tier>_core.json` (gun, attachment and ammo pools + one pool per item),
