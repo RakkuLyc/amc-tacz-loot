@@ -1,7 +1,7 @@
 # AMC TACZ Loot
 
 A **loot** mod for **NeoForge 1.21.1** (the loot itself is data-only; since the visual-rarity work it also has a small
-client-only Java part that shows the rarity of each item, see below) that fills the containers of
+client-only Java part that shows the rarity of each item, see "Rarity display") that fills the containers of
 Abandoned Modern City (AMC) with loot from **TACZ** (guns, ammo, attachments, ammo
 boxes) and **LesRaisins Tactical Equipments** (healing, grenades, C4, melee weapons), plus optional items from
 **First Aid**, **Sophisticated Backpacks** and **TCT Flashlight**.
@@ -71,10 +71,16 @@ Chances below are **per container, at Luck 0**. "Hard" containers are the AMC co
 - **Luck** raises the chance of every prize by 25% per level (through `quality`); chests also get extra rolls at
   high Luck. The `/loot` console command does not apply Luck.
 
+## Rarity display (client only)
+Every item the mod can drop has one of 7 rarity levels (Comum, Incomum, Raro, Muito raro, Épico, Lendário, Mítico). The player's
+game shows it: the tooltip has a line "Rarity: X" (pt_br: "Raridade: X") under the item name and a border in the level color.
+Coloring the inventory slots and the hotbar is planned. It only needs the mod on the client; a dedicated server does not load it.
+It is not configurable.
+
 ## Tuning and regenerating
 
 All numbers live in the block at the top of `tools/gen_loot.py`. The JSON files in `src/main/resources/data` and
-`src/main/resources/assets/amctaczloot/rarity.json` (the rarity level and color of every item, for the planned inventory slot colors)
+`src/main/resources/assets/amctaczloot/rarity.json` (the rarity level and color of every item, for the rarity display)
 are generated; do not edit them by hand.
 
 ```sh

@@ -13,7 +13,7 @@ The user is not a programmer: explain in plain language. The user's own global r
 
 ## What it is
 A loot mod whose loot is **data-only** (NeoForge 1.21.1, `modLoader="javafml"` since 26 Nov 2026: a small CLIENT-ONLY Java part in
-`src/main/java/com/amctaczloot/`, `@Mod(dist = Dist.CLIENT)`, never loaded on a dedicated server), mod id `amctaczloot`, that adds loot to the
+`src/main/java/com/amctaczloot/`, `@Mod(dist = Dist.CLIENT)`, not loaded on a dedicated server by design), mod id `amctaczloot`, that adds loot to the
 Abandoned Modern City (AMC) container tables (`abandonedmoderncity:chests/<theme>/<chest|barrel|pot>[_hard]`): TACZ
 guns, ammo, attachments and ammo boxes; LesRaisins healing, grenades, C4 and melee weapons; optional items from First
 Aid, Sophisticated Backpacks and TCT Flashlight. It also **overrides the 36 AMC tables with junk only**, so no useful

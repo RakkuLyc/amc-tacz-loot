@@ -766,6 +766,6 @@ Lendario de municao de 1/134 para 1/100 baus".)
   Generic items are resolved through `minecraft:custom_data` (`GunId`, `AmmoId`, `AttachmentId`, `ConsumableId`, `ThrowableId`, `MeleeWeaponId`,
   integer `Level` of ammo boxes); the others by item id.
 - Evidence: `./gradlew build` OK; `runServer` (21.1.264, all mods): "Done", no error besides the known `minecraft:placeable` warning, `sample_items
-  building/chest 300` normal, class not loaded on the server (no "Rarity" log line); stopped with `rcon.py stop`, port 25575 free.
+  building/chest 300` normal (the Java class is not loaded on a server by design, `dist = CLIENT`; that was NOT checked separately); stopped with `rcon.py stop`, port 25575 free.
   Joining without the mod: read in `NetworkRegistry` (only missing non-optional payloads refuse a connection; we register none). NOT tested with a client.
 - Not tested: the tooltip in game (the user's check); `getUnsafe()` of `CustomData` is deprecated in 1.21.1 (compiler note), works.
