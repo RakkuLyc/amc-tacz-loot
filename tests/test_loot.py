@@ -4,7 +4,7 @@
 Run from the project root:  python3 -m unittest -v
 
 What is checked:
-- the files in src/main/resources/data are exactly what the generator produces now (nothing edited by hand, nothing
+- the files in src/main/resources/data and assets/amctaczloot/rarity.json are exactly what the generator produces now (nothing edited by hand, nothing
   forgotten) and two generations in a row are identical (determinism);
 - structure of every table: integer weights > 0, signs of `quality` (Luck) and zero sum in the pools with `empty`;
 - the `neoforge:mod_loaded` condition on every table and loot modifier with an item from an optional mod;
@@ -12,6 +12,7 @@ What is checked:
 - internal IDs (GunId, AmmoId, ...) exist in the catalogs; no vanilla item outside the junk and the exceptions;
   no decorated pot tables; all 36 AMC tables overridden;
 - the chance of each item on disk is the one in the generator's configuration;
+- rarity.json (slot colors): every item the mod can drop has exactly one valid level, and no entry is left over;
 - the risk of overflowing a 9-slot container (dispensers/droppers get the `barrel` table) is below 1 in 2,000.
 
 Limit: the tests that compare with the configuration import gen_loot itself; when refactoring the generator, the proof
@@ -33,6 +34,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 import gen_loot as G  # noqa: E402
 
 DATA = os.path.join(ROOT, "src/main/resources/data")
+ASSETS = os.path.join(ROOT, "src/main/resources/assets")
 OPTIONAL_MODS = ("firstaid", "sophisticatedbackpacks", "flashlight")
 # Max stack of the items whose drawn amount can exceed it (checked in the jars: LesRaisins index/throwable/*.json;
 # First Aid stacksTo(16)). Only used by the container overflow math.
@@ -66,10 +68,12 @@ class Generated(unittest.TestCase):
         with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
             for d in (a, b):
                 with contextlib.redirect_stdout(io.StringIO()):
-                    G.write(d)                      # write() runs check() and exits with an error if anything is wrong
+                    # write() runs check() and exits with an error if anything is wrong
+                    G.write(os.path.join(d, "data"), os.path.join(d, "assets"))
             for d in (a, b):
-                cmp = filecmp.dircmp(d, DATA)
-                self.assertEqual(self._diff(cmp), [], "files differ from the repository (run gen_loot.py --write)")
+                for sub, repo in (("data", DATA), ("assets", ASSETS)):
+                    cmp = filecmp.dircmp(os.path.join(d, sub), repo)
+                    self.assertEqual(self._diff(cmp), [], "files differ from the repository (run gen_loot.py --write)")
 
     def _diff(self, cmp):
         out = cmp.left_only + cmp.right_only + cmp.diff_files + cmp.funny_files
@@ -195,6 +199,71 @@ class Chances(unittest.TestCase):
             level = int(re.search(r"Level:(\d+)", s).group(1))
             return [k for k, d in G.AMMO_BOX.items() if d["level"] == level][0]
         return e["name"].split(":")[1]
+
+
+class Rarity(unittest.TestCase):
+    """assets/amctaczloot/rarity.json: the color of each slot comes from here, so every item of the loot must be in it."""
+    R = load(os.path.join(ASSETS, G.MOD, "rarity.json"))
+
+    @staticmethod
+    def _custom(entry):
+        """custom_data of an entry as a dict of strings (it can be a JSON object or SNBT text)."""
+        out = {}
+        for f in entry.get("functions", []):
+            cd = f.get("components", {}).get("minecraft:custom_data")
+            if isinstance(cd, dict):
+                out.update({k: str(v) for k, v in cd.items()})
+            elif isinstance(cd, str):
+                out.update({k: v.strip('"') for k, v in re.findall(r'(\w+):("[^"]*"|\w+?)b?[,}]', cd)})
+        return out
+
+    def _lookup(self, name, cd):
+        """Level index of (item id, custom_data) according to rarity.json, or None."""
+        g = self.R["generic"].get(name)
+        if g:
+            return g["levels"].get(cd.get(g["key"]))
+        return self.R["items"].get(name)
+
+    def test_levels_table(self):
+        self.assertEqual([l["name"] for l in self.R["levels"]], list(G.LEVEL_NAMES))
+        for l in self.R["levels"]:
+            self.assertRegex(l["color"], r"^[0-9A-F]{6}$")
+        n = len(self.R["levels"])
+        values = list(self.R["items"].values()) + [v for g in self.R["generic"].values() for v in g["levels"].values()]
+        for v in values:
+            self.assertTrue(isinstance(v, int) and 0 <= v < n, "level out of range: %r" % v)
+
+    def test_every_loot_item_has_exactly_one_level_and_nothing_is_left_over(self):
+        junk = {"minecraft:" + i for i in G.JUNK}
+        used, missing = set(), []
+        for name, t in TABLES.items():
+            if "/" + G.AMC + "/" in "/" + name:      # overridden AMC tables: junk only
+                continue
+            for p in t["pools"]:
+                for e in p["entries"]:
+                    if e["type"] != "minecraft:item" or e["name"] in junk:
+                        continue
+                    cd = self._custom(e)
+                    g = self.R["generic"].get(e["name"])
+                    key = (e["name"], cd.get(g["key"])) if g else (e["name"], None)
+                    if self._lookup(e["name"], cd) is None:
+                        missing.append("%s in %s" % (key, name))
+                    used.add(key)
+        self.assertEqual(missing, [])
+        have = {(n, None) for n in self.R["items"]} | {(n, v) for n, g in self.R["generic"].items() for v in g["levels"]}
+        self.assertEqual(sorted(have - used, key=str), [], "entries in rarity.json that the loot never drops")
+
+    def test_level_matches_the_source_data(self):
+        """Spot checks of the source of each family (the full coverage is the test above)."""
+        L = {n: i for i, n in enumerate(G.LEVEL_NAMES)}
+        gen = self.R["generic"]
+        self.assertEqual(gen["tacz:modern_kinetic_gun"]["levels"]["tacz:glock_17"], L["Comum"])
+        self.assertEqual(gen["tacz:modern_kinetic_gun"]["levels"]["tacz:m1014"], L["Lendário"])
+        self.assertEqual(gen["lrtactical:consumable"]["levels"]["lrtactical:ai2"], L["Muito raro"])
+        self.assertEqual(gen["tacz:ammo_box"]["levels"], {"0": L["Incomum"], "1": L["Raro"], "2": L["Épico"]})
+        self.assertEqual(self.R["items"]["firstaid:morphine_injector"], L["Lendário"])
+        self.assertEqual(self.R["items"]["minecraft:netherite_pickaxe"], L["Lendário"])
+        self.assertEqual(self.R["items"]["sophisticatedbackpacks:netherite_backpack"], L["Lendário"])
 
 
 class Overflow(unittest.TestCase):

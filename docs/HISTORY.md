@@ -742,3 +742,18 @@ Lendario de municao de 1/134 para 1/100 baus".)
 - Files changed: 16 (`building|house` x `core|firstaid` x chest, chest_hard, barrel, barrel_hard); pharmacy files identical. 9-slot worst case
   unchanged (1 in 2,283). `tools/att_from_nbt.py` also reads `cura.nbt` (prints `HEAL_LEVEL`).
 - Check: generator `HEAL_LEVEL` == `cura.nbt` (16 items); `python3 -m unittest` OK (9). Not tested in game.
+
+## 26 Nov 2026 — visual rarity, stage 1 of 5: lookup file (data only, no Java yet)
+- Goal (user): color each inventory slot by the item's rarity, with our own clean client-side code (RarityCore rejected). User's decisions: implemented
+  in this repository first and ported to the Personal one later; style = gradient; Comum also colored; NOT configurable by the player.
+  Stages (each one with a jar + the user's test before the next): 1 lookup file, 2 Java skeleton + tooltip, 3 slot colors in container screens
+  (inventory, chests, Sophisticated Backpacks), 4 hotbar, 5 docs.
+- Stage 1: `tools/gen_loot.py` writes `src/main/resources/assets/amctaczloot/rarity.json` (`rarity_map()`): 7 levels + colors (`LEVEL_NAMES`,
+  `LEVEL_COLORS`) and the level of the 24 own-id items and of the generic TACZ / LesRaisins items (68 guns, 22 calibers, 100 attachments, 3 ammo
+  boxes, 10 consumables, 3 throwables, 3 melee). Explicit labels added where only comments existed: `level` in GEAR (m67 Comum, rgn/c4/dagger/
+  karambit Incomum, baseball_bat Raro) and TOOLS (pickaxe and flint Raro, netherite pickaxe Lendário), `rarity` in AMMO_BOX (iron Incomum,
+  gold Raro, diamond Épico). These labels do not change any chance: the 128 loot files are byte-identical (`git diff -- src/main/resources/data` empty).
+- `write()` takes the assets folder as a second argument (the test writes to a temporary folder, never to the repository).
+- Tests (12, were 9): the `Generated` test also compares `assets/`; new `Rarity` tests: valid levels/colors, every item in the loot tables resolves
+  to exactly one level and no entry is left over, spot checks. Checked that the test fails when an entry is removed or added (mutation).
+  Not tested in game (no Java yet; the jar only carries the extra JSON, which Minecraft ignores).

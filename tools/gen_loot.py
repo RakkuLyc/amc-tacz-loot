@@ -29,6 +29,7 @@ import json, math, os, re, shutil, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 OUT = os.path.join(ROOT, "src/main/resources/data")
+ASSETS = os.path.join(ROOT, "src/main/resources/assets")   # client-side files (rarity.json), see rarity_map()
 AMC = "abandonedmoderncity"
 MOD = "amctaczloot"
 
@@ -92,6 +93,11 @@ LEVEL_W = dict(Comum=16, Incomum=8, Raro=4, Épico=2, Lendário=1)   # Common, U
 # level -> guns. 26 Nov 2026: reclassified from the user's structures (pistols, rifles, shotguns, smgs, snipers, machinegun and
 # heavy .nbt; tools/att_from_nbt.py prints this block). The two guns that are NOT in the files (m1897, taurus943) were
 # removed from the loot by the user: GUN_EXCLUDED.
+# The 7 rarity levels in order (index = the number written in rarity.json) and the color of each one (hex RGB): the
+# official Minecraft dye-concrete colors, the same ones the user used above the chests in his structures. Names in Portuguese,
+# as in the data. Used only by the client-side slot colors (rarity_map).
+LEVEL_NAMES = ("Comum", "Incomum", "Raro", "Muito raro", "Épico", "Lendário", "Mítico")
+LEVEL_COLORS = ("9D9D97", "80C71F", "3AB3DA", "3C44AA", "C74EBD", "FED83D", "F9801D")
 GUN_LEVELS = {
     "pistol": dict(Comum="glock_17 cz75", Incomum="b93r m1911 lonetrail m9a4 tec_9", Raro="p320 rhino357 hk_mk23", Épico="deagle deagle_golden timeless50 taurus500"),
     "smg": dict(Comum="hk_mp7a1", Incomum="hk_mp5a5", Raro="uzi vector45 p90", Épico="ump45"),
@@ -181,12 +187,14 @@ FA_COUNT = dict(plaster=(4, 14), bandage=(2, 10), painkillers=(1, 1), morphine=(
 # MELEE WEAPONS BY LEVEL (user, 25 Nov 2026, Personal repository): 1 in N chests per item. Incomum = dagger, karambit;
 # Raro = baseball bat. (Before: dagger/karambit 2.0% = 1 in 50, bat 1.5% = 1 in 66.7.) Barrels: half (BARREL_ITEM_MULT).
 MELEE_ONE_IN = {"Incomum": 50, "Raro": 72}
-GEAR = dict(m67=dict(item="throwable", key="ThrowableId", p=92, lo=3, hi=5),
-            rgn=dict(item="throwable", key="ThrowableId", p=41, lo=2, hi=4),
-            c4=dict(item="throwable", key="ThrowableId", p=41, lo=1, hi=4),
-            dagger=dict(item="melee", key="MeleeWeaponId", p=PER_MILLE / MELEE_ONE_IN["Incomum"], lo=1, hi=1),
-            karambit=dict(item="melee", key="MeleeWeaponId", p=PER_MILLE / MELEE_ONE_IN["Incomum"], lo=1, hi=1),
-            baseball_bat=dict(item="melee", key="MeleeWeaponId", p=PER_MILLE / MELEE_ONE_IN["Raro"], lo=1, hi=1))
+# `level` = rarity LABEL (only used by the slot colors, assets/amctaczloot/rarity.json; the chance stays in `p`): by the
+# chance of the item (9.2% Comum, 4.1% Incomum, 2.0% Incomum/Raro as in MELEE_ONE_IN).
+GEAR = dict(m67=dict(item="throwable", key="ThrowableId", p=92, lo=3, hi=5, level="Comum"),
+            rgn=dict(item="throwable", key="ThrowableId", p=41, lo=2, hi=4, level="Incomum"),
+            c4=dict(item="throwable", key="ThrowableId", p=41, lo=1, hi=4, level="Incomum"),
+            dagger=dict(item="melee", key="MeleeWeaponId", p=PER_MILLE / MELEE_ONE_IN["Incomum"], lo=1, hi=1, level="Incomum"),
+            karambit=dict(item="melee", key="MeleeWeaponId", p=PER_MILLE / MELEE_ONE_IN["Incomum"], lo=1, hi=1, level="Incomum"),
+            baseball_bat=dict(item="melee", key="MeleeWeaponId", p=PER_MILLE / MELEE_ONE_IN["Raro"], lo=1, hi=1, level="Raro"))
 GEAR_EXCLUDED_THEMES = ("pharmacy",)
 # THROWABLES (M67, RGN, C4) only in the building and the police station (user's request, 18 Nov 2026); melee weapons
 # stay in every theme except the pharmacy.
@@ -205,9 +213,10 @@ BARREL_ITEM_MULT = 0.5
 # recipes;
 # SNBT text so Level is an INTEGER). Chance of EACH box per chest ("1 in N", the same numbers as the backpacks:
 # Uncommon 14, Rare 20, Epic 30); hard chest = chest. TACZ is a required dependency: no mod condition.
-AMMO_BOX = dict(iron_ammo_box=dict(level=0, one_in=14, themes=("building", "police_station")),       # Uncommon
-                gold_ammo_box=dict(level=1, one_in=20, themes=("building", "police_station")),       # Rare
-                diamond_ammo_box=dict(level=2, one_in=30, themes=("building", "police_station")))    # Epic
+# `rarity` = rarity label (slot colors only); `level` = the TACZ box tier.
+AMMO_BOX = dict(iron_ammo_box=dict(level=0, rarity="Incomum", one_in=14, themes=("building", "police_station")),
+                gold_ammo_box=dict(level=1, rarity="Raro", one_in=20, themes=("building", "police_station")),
+                diamond_ammo_box=dict(level=2, rarity="Épico", one_in=30, themes=("building", "police_station")))
 
 # LEVELED ITEMS FROM OPTIONAL MODS (Sophisticated Backpacks backpacks and TCT Flashlight flashlights; user's request,
 # 17 Nov 2026; levels from the user's backpacks.nbt and flashlight.nbt structures). "1 in N" is the chance, per chest,
@@ -238,9 +247,10 @@ LEVEL_FAMILIES = {
 # VANILLA TOOLS in the workshop (user's request, 16 Nov 2026; option A: half the chance in barrels). Chance per
 # container (‰) in a chest: Rare = 1.0% (iron pickaxe and flint and steel, 40-65% durability left); Legendary = 0.05%
 # (undamaged netherite pickaxe; a new class, 10x rarer than Epic).
-TOOLS = dict(iron_pickaxe=dict(p=10, dur=(0.40, 0.65), themes=("workshop",)),
-             flint_and_steel=dict(p=10, dur=(0.40, 0.65), themes=("workshop",)),
-             netherite_pickaxe=dict(p=0.5, dur=None, themes=("workshop",)))
+# `level` = rarity label (slot colors only).
+TOOLS = dict(iron_pickaxe=dict(p=10, dur=(0.40, 0.65), themes=("workshop",), level="Raro"),
+             flint_and_steel=dict(p=10, dur=(0.40, 0.65), themes=("workshop",), level="Raro"),
+             netherite_pickaxe=dict(p=0.5, dur=None, themes=("workshop",), level="Lendário"))
 
 # JUNK: the mod overrides the 36 AMC tables (same paths) so that NO useful vanilla item is left in the containers.
 # Only near-useless items go here: name -> (weight, min, max). The same list in every theme.
@@ -735,6 +745,39 @@ def preview():
 
 
 # ---------------------------------------------------------------- writing + checks
+def rarity_map():
+    """Lookup file for the client (slot colors): which rarity level each item of the loot has.
+
+    Every number comes from the same data as the loot (GUN_LEVEL, docs/*_rarity.json, HEAL_LEVEL, FOOD, GEAR, AMMO_BOX,
+    TOOLS, LEVEL_FAMILIES), so the color can never disagree with the chance.
+    - "generic": TACZ and LesRaisins use one item id for many things; the real id is in minecraft:custom_data. Key = item id,
+      value = {"key": the custom_data field, "levels": {value: level}}.
+    - "items": items with their own id (value = level).
+    Level = index in LEVEL_NAMES."""
+    idx = {n: i for i, n in enumerate(LEVEL_NAMES)}
+    lr = {"lrtactical:" + i: idx[lv] for i, lv in HEAL_LEVEL["lr"].items()}
+    lr["lrtactical:condensed_milk"] = idx[FOOD["condensed_milk"]["level"]]
+    generic = {
+        "tacz:modern_kinetic_gun": {"key": "GunId", "levels": {"tacz:" + g: idx[GUN_LEVEL[g][1]] for g in sorted(eligible_guns())}},
+        "tacz:ammo": {"key": "AmmoId", "levels": {"tacz:" + r["id"]: idx[r["level"]] for r in load("docs/ammo_rarity.json")}},
+        "tacz:attachment": {"key": "AttachmentId", "levels": {"tacz:" + r["id"]: idx[r["level"]] for r in load("docs/attachments_rarity.json")}},
+        "tacz:ammo_box": {"key": "Level", "levels": {str(d["level"]): idx[d["rarity"]] for d in AMMO_BOX.values()}},
+        "lrtactical:consumable": {"key": "ConsumableId", "levels": lr},
+    }
+    for kind in ("throwable", "melee"):
+        generic["lrtactical:" + kind] = {"key": "ThrowableId" if kind == "throwable" else "MeleeWeaponId",
+                                         "levels": {"lrtactical:" + i: idx[d["level"]] for i, d in GEAR.items() if d["item"] == kind}}
+    items = {"firstaid:" + i: idx[lv] for i, lv in HEAL_LEVEL["fa"].items()}
+    items["minecraft:bread"] = idx[FOOD["bread"]["level"]]
+    for i, d in TOOLS.items():
+        items["minecraft:" + i] = idx[d["level"]]
+    for f in LEVEL_FAMILIES.values():
+        for i, (lv, _) in f["items"].items():
+            items["%s:%s" % (f["mod"], i)] = idx[lv]
+    return {"levels": [{"name": n, "color": c} for n, c in zip(LEVEL_NAMES, LEVEL_COLORS)],
+            "generic": generic, "items": dict(sorted(items.items()))}
+
+
 def write_json(path, obj):
     """Writes `obj` as indented JSON (2 spaces, UTF-8, trailing newline), creating the folders."""
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -742,8 +785,9 @@ def write_json(path, obj):
         f.write(json.dumps(obj, indent=2, ensure_ascii=False) + "\n")
 
 
-def write(out=OUT):
-    """Writes every table and loot modifier into `out` (default: src/main/resources/data) and runs check()."""
+def write(out=OUT, assets=ASSETS):
+    """Writes every table and loot modifier into `out` (default: src/main/resources/data), rarity.json into `assets`
+    and runs check()."""
     base = os.path.join(out, MOD)
     amc_dir = os.path.join(out, AMC)
     for d in (base, amc_dir):
@@ -774,6 +818,7 @@ def write(out=OUT):
     for n, g in glms.items():
         write_json("%s/loot_modifiers/%s.json" % (base, n), g)
     write_json(gl, {"replace": False, "entries": ["%s:%s" % (MOD, n) for n in glms]})
+    write_json(os.path.join(assets, MOD, "rarity.json"), rarity_map())
     check(base, gl, tables, glms, junk)
     print("written: %d tables, %d loot modifiers, %d overridden AMC tables (junk only)"
           % (len(tables), len(glms), len(junk)))

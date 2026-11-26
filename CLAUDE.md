@@ -76,7 +76,7 @@ nothing from the mod. The history of every decision (13 to 18 Nov 2026) is in `d
   not, and it merges equal stacks.
 
 ## How to test
-- **Automated tests (no server):** `python3 -m unittest -v` (`tests/test_loot.py`: files = generator, determinism,
+- **Automated tests (no server):** `python3 -m unittest -v` (`tests/test_loot.py`: files (data + rarity.json) = generator, determinism, every loot item has exactly one rarity level,
   table structure, optional-mod conditions, loot modifiers, the 36 AMC tables, IDs in the catalogs, chance of each item
   = configuration, 9-slot overflow below 1 in 2,000).
 - **Generator:** `python3 -I tools/gen_loot.py` (preview), `--write` (rewrites the data and runs `check()`).
@@ -102,6 +102,11 @@ nothing from the mod. The history of every decision (13 to 18 Nov 2026) is in `d
   `<tier>_firstaid.json`, `house/<tier>_backpacks.json`, `house/<tier>_flashlight.json`, the pick tables in `pick/`,
   one loot modifier per table, and the 36 junk tables in `data/abandonedmoderncity/loot_table/chests/`. Tiers chest,
   chest_hard, barrel, barrel_hard (no pot). 47 tables, 44 loot modifiers.
+- Also writes `assets/amctaczloot/rarity.json` (`rarity_map()`): the 7 levels with their color (official dye-concrete hex) and the level
+  of EVERY item the mod can drop, for the planned client-side slot colors (visual rarity, stage 1 of 5, 26 Nov 2026; no Java yet).
+  Generic items (`tacz:modern_kinetic_gun`, `tacz:ammo`, `tacz:attachment`, `tacz:ammo_box`, `lrtactical:*`) are keyed by the `custom_data`
+  field + value, the others by item id. Levels come from the same data as the loot (`level`/`rarity` fields in GEAR, AMMO_BOX, TOOLS).
+  Agreed design: gradient style, Comum also colored, not configurable, implemented here first and ported to the Personal repository later.
 - Inputs in `docs/`: `tacz_catalog.json` (`tools/tacz_catalog.py <tacz.jar>`), `ammo_rarity.json` and
   `attachments_rarity.json` (`tools/att_from_nbt.py <structures folder>`), `containers.json` (preview only;
   `tools/measure_containers.py <AMC index.txt> run/world [names [offset]]`; for structures with drawn chests the file
