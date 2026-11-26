@@ -1,5 +1,6 @@
-# Data-only mod: "lowcodefml" is the loader for mods without Java code.
-modLoader="lowcodefml"
+# "javafml" since the visual rarity (stage 2): a small CLIENT-ONLY Java part (@Mod with dist = Dist.CLIENT) next to the
+# loot data. On a dedicated server the Java class is never loaded.
+modLoader="javafml"
 loaderVersion="${loader_version_range}"
 license="${mod_license}"
 

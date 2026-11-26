@@ -12,7 +12,8 @@
 The user is not a programmer: explain in plain language. The user's own global rules (`~/.claude/CLAUDE.md`) also apply.
 
 ## What it is
-A **data-only** mod (NeoForge 1.21.1, `modLoader="lowcodefml"`, no Java), mod id `amctaczloot`, that adds loot to the
+A loot mod whose loot is **data-only** (NeoForge 1.21.1, `modLoader="javafml"` since 26 Nov 2026: a small CLIENT-ONLY Java part in
+`src/main/java/com/amctaczloot/`, `@Mod(dist = Dist.CLIENT)`, never loaded on a dedicated server), mod id `amctaczloot`, that adds loot to the
 Abandoned Modern City (AMC) container tables (`abandonedmoderncity:chests/<theme>/<chest|barrel|pot>[_hard]`): TACZ
 guns, ammo, attachments and ammo boxes; LesRaisins healing, grenades, C4 and melee weapons; optional items from First
 Aid, Sophisticated Backpacks and TCT Flashlight. It also **overrides the 36 AMC tables with junk only**, so no useful
@@ -97,13 +98,22 @@ nothing from the mod. The history of every decision (13 to 18 Nov 2026) is in `d
   or with `/amcs spawn`.
 - Known unrelated warning: `Couldn't load tag minecraft:placeable ... tacz:blood_strike_1`.
 
+## Visual rarity (client-only Java; stage 2 of 5 done, 26 Nov 2026)
+- `AmcTaczLootClient` (entry point, client only), `RarityData` (reads `rarity.json` on every resource reload, `RarityData.of(stack)` = level or
+  null), `Rarity` (name + color). Stage 2 = tooltip line "Raridade: X" (`assets/amctaczloot/lang/`, `tooltip.amctaczloot.rarity`) below the item name and
+  the tooltip border in the level color (gradient to 60% brightness). Missing/broken `rarity.json`: one log warning, no colors, no crash.
+- Verified (26 Nov 2026): compiles; the dedicated server (`runServer`, NeoForge 21.1.264 + all mods) starts normally and loot samples are normal;
+  NeoForge source: a connection is refused only for missing NON-optional network payloads (`NetworkRegistry`), and this mod registers none, so
+  a player without the mod can join (read in the source, NOT tested with a real client). The tooltip itself: NOT tested in game yet.
+- Next: stage 3 (slot colors in container screens, via `ContainerScreenEvent.Render.Background`), 4 (hotbar), 5 (docs).
+
 ## Generator (`tools/gen_loot.py`) and data
 - Writes `data/amctaczloot/loot_table/<theme>/<tier>_core.json` (gun, attachment and ammo pools + one pool per item),
   `<tier>_firstaid.json`, `house/<tier>_backpacks.json`, `house/<tier>_flashlight.json`, the pick tables in `pick/`,
   one loot modifier per table, and the 36 junk tables in `data/abandonedmoderncity/loot_table/chests/`. Tiers chest,
   chest_hard, barrel, barrel_hard (no pot). 47 tables, 44 loot modifiers.
 - Also writes `assets/amctaczloot/rarity.json` (`rarity_map()`): the 7 levels with their color (official dye-concrete hex) and the level
-  of EVERY item the mod can drop, for the planned client-side slot colors (visual rarity, stage 1 of 5, 26 Nov 2026; no Java yet).
+  of EVERY item the mod can drop, for the client-side rarity display (visual rarity, 26 Nov 2026).
   Generic items (`tacz:modern_kinetic_gun`, `tacz:ammo`, `tacz:attachment`, `tacz:ammo_box`, `lrtactical:*`) are keyed by the `custom_data`
   field + value, the others by item id. Levels come from the same data as the loot (`level`/`rarity` fields in GEAR, AMMO_BOX, TOOLS).
   Agreed design: gradient style, Comum also colored, not configurable, implemented here first and ported to the Personal repository later.

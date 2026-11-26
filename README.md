@@ -1,6 +1,7 @@
 # AMC TACZ Loot
 
-A data-only mod for **NeoForge 1.21.1** that fills the containers of
+A **loot** mod for **NeoForge 1.21.1** (the loot itself is data-only; since the visual-rarity work it also has a small
+client-only Java part that shows the rarity of each item, see below) that fills the containers of
 Abandoned Modern City (AMC) with loot from **TACZ** (guns, ammo, attachments, ammo
 boxes) and **LesRaisins Tactical Equipments** (healing, grenades, C4, melee weapons), plus optional items from
 **First Aid**, **Sophisticated Backpacks** and **TCT Flashlight**.

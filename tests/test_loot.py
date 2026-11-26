@@ -71,9 +71,12 @@ class Generated(unittest.TestCase):
                     # write() runs check() and exits with an error if anything is wrong
                     G.write(os.path.join(d, "data"), os.path.join(d, "assets"))
             for d in (a, b):
-                for sub, repo in (("data", DATA), ("assets", ASSETS)):
-                    cmp = filecmp.dircmp(os.path.join(d, sub), repo)
-                    self.assertEqual(self._diff(cmp), [], "files differ from the repository (run gen_loot.py --write)")
+                cmp = filecmp.dircmp(os.path.join(d, "data"), DATA)
+                self.assertEqual(self._diff(cmp), [], "files differ from the repository (run gen_loot.py --write)")
+                # assets/ also holds hand-written files (lang/); the generator owns only rarity.json
+                self.assertTrue(filecmp.cmp(os.path.join(d, "assets", G.MOD, "rarity.json"),
+                                            os.path.join(ASSETS, G.MOD, "rarity.json"), shallow=False),
+                                "rarity.json differs from the repository (run gen_loot.py --write)")
 
     def _diff(self, cmp):
         out = cmp.left_only + cmp.right_only + cmp.diff_files + cmp.funny_files

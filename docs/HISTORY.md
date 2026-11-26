@@ -757,3 +757,15 @@ Lendario de municao de 1/134 para 1/100 baus".)
 - Tests (12, were 9): the `Generated` test also compares `assets/`; new `Rarity` tests: valid levels/colors, every item in the loot tables resolves
   to exactly one level and no entry is left over, spot checks. Checked that the test fails when an entry is removed or added (mutation).
   Not tested in game (no Java yet; the jar only carries the extra JSON, which Minecraft ignores).
+
+## 26 Nov 2026 — visual rarity, stage 2 of 5: Java skeleton + tooltip
+- The jar stops being data-only: `modLoader` `lowcodefml` -> `javafml` (`src/main/templates/META-INF/neoforge.mods.toml`), `mod_description` no longer
+  says "Data-only". Java in `src/main/java/com/amctaczloot/`: `AmcTaczLootClient` (`@Mod(value, dist = Dist.CLIENT)`: `Mod.dist()` confirmed in
+  FML 4.0.42), `RarityData` (client reload listener, `RegisterClientReloadListenersEvent`), `Rarity`.
+- Tooltip: `ItemTooltipEvent` adds "Raridade: X" at index 1 (en_us "Rarity: X"), `RenderTooltipEvent.Color` sets the border (level color -> 60% brightness).
+  Generic items are resolved through `minecraft:custom_data` (`GunId`, `AmmoId`, `AttachmentId`, `ConsumableId`, `ThrowableId`, `MeleeWeaponId`,
+  integer `Level` of ammo boxes); the others by item id.
+- Evidence: `./gradlew build` OK; `runServer` (21.1.264, all mods): "Done", no error besides the known `minecraft:placeable` warning, `sample_items
+  building/chest 300` normal, class not loaded on the server (no "Rarity" log line); stopped with `rcon.py stop`, port 25575 free.
+  Joining without the mod: read in `NetworkRegistry` (only missing non-optional payloads refuse a connection; we register none). NOT tested with a client.
+- Not tested: the tooltip in game (the user's check); `getUnsafe()` of `CustomData` is deprecated in 1.21.1 (compiler note), works.

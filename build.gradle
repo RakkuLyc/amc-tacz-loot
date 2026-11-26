@@ -37,7 +37,8 @@ neoForge {
     }
 }
 
-// Data-only mod: there is no Java code; the jar holds only data/ and META-INF/neoforge.mods.toml.
+// The jar holds data/ (loot, server side), assets/ (rarity colors, client side), the small client-only Java part and
+// META-INF/neoforge.mods.toml.
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
     var replaceProperties = [
             minecraft_version      : minecraft_version,
