@@ -114,6 +114,7 @@ nothing from the mod. The history of every decision (13 to 18 Nov 2026) is in `d
   chest_hard, barrel, barrel_hard (no pot). 47 tables, 44 loot modifiers.
 - Also writes `assets/amctaczloot/rarity.json` (`rarity_map()`): the 7 levels with their color (official dye-concrete hex) and the level
   of EVERY item the mod can drop, for the client-side rarity display (visual rarity, 26 Nov 2026).
+  No vanilla item is rated (user's decision, 26 Nov 2026: bread and the 3 tools would show a rarity everywhere in the game; their `level` in FOOD/TOOLS stays a label).
   Generic items (`tacz:modern_kinetic_gun`, `tacz:ammo`, `tacz:attachment`, `tacz:ammo_box`, `lrtactical:*`) are keyed by the `custom_data`
   field + value, the others by item id. Levels come from the same data as the loot (`level`/`rarity` fields in GEAR, AMMO_BOX, TOOLS).
   Agreed design: gradient style, Comum also colored, not configurable, implemented here first and ported to the Personal repository later.

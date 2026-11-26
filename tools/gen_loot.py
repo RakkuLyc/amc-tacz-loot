@@ -753,7 +753,7 @@ def rarity_map():
     TOOLS, LEVEL_FAMILIES), so the color can never disagree with the chance.
     - "generic": TACZ and LesRaisins use one item id for many things; the real id is in minecraft:custom_data. Key = item id,
       value = {"key": the custom_data field, "levels": {value: level}}.
-    - "items": items with their own id (value = level).
+    - "items": items from mods with their own id (value = level). No vanilla item (see below).
     Level = index in LEVEL_NAMES."""
     idx = {n: i for i, n in enumerate(LEVEL_NAMES)}
     lr = {"lrtactical:" + i: idx[lv] for i, lv in HEAL_LEVEL["lr"].items()}
@@ -769,9 +769,8 @@ def rarity_map():
         generic["lrtactical:" + kind] = {"key": "ThrowableId" if kind == "throwable" else "MeleeWeaponId",
                                          "levels": {"lrtactical:" + i: idx[d["level"]] for i, d in GEAR.items() if d["item"] == kind}}
     items = {"firstaid:" + i: idx[lv] for i, lv in HEAL_LEVEL["fa"].items()}
-    items["minecraft:bread"] = idx[FOOD["bread"]["level"]]
-    for i, d in TOOLS.items():
-        items["minecraft:" + i] = idx[d["level"]]
+    # Vanilla items (bread, iron pickaxe, flint and steel, netherite pickaxe) are NOT listed (user's decision, 26 Nov 2026): the
+    # client cannot tell a looted bread from any other bread, so every one in the game would get a rarity. Their `level` stays a label.
     for f in LEVEL_FAMILIES.values():
         for i, (lv, _) in f["items"].items():
             items["%s:%s" % (f["mod"], i)] = idx[lv]

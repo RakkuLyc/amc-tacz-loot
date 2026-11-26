@@ -769,3 +769,7 @@ Lendario de municao de 1/134 para 1/100 baus".)
   building/chest 300` normal (the Java class is not loaded on a server by design, `dist = CLIENT`; that was NOT checked separately); stopped with `rcon.py stop`, port 25575 free.
   Joining without the mod: read in `NetworkRegistry` (only missing non-optional payloads refuse a connection; we register none). NOT tested with a client.
 - Not tested: the tooltip in game (the user's check); `getUnsafe()` of `CustomData` is deprecated in 1.21.1 (compiler note), works.
+- Decision (user, 26 Nov 2026, after the stage 2 report): **vanilla items are not rated**. `rarity.json` no longer has `minecraft:bread`, the iron pickaxe,
+  flint and steel or the netherite pickaxe (the client cannot tell a looted bread from a farmed one, so every one in the game would show a rarity). Their
+  `level` in FOOD/TOOLS stays as a label only. `rarity.json` now has 20 own-id items; test `test_no_vanilla_item_has_a_rarity` added (13 tests).
+  Other options offered and not chosen: keep them; mark looted items through `custom_data` (the looted bread would stop stacking with normal bread).

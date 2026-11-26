@@ -238,13 +238,14 @@ class Rarity(unittest.TestCase):
 
     def test_every_loot_item_has_exactly_one_level_and_nothing_is_left_over(self):
         junk = {"minecraft:" + i for i in G.JUNK}
+        vanilla = {"minecraft:bread"} | {"minecraft:" + i for i in G.TOOLS}   # on purpose NOT in rarity.json (see the next test)
         used, missing = set(), []
         for name, t in TABLES.items():
             if "/" + G.AMC + "/" in "/" + name:      # overridden AMC tables: junk only
                 continue
             for p in t["pools"]:
                 for e in p["entries"]:
-                    if e["type"] != "minecraft:item" or e["name"] in junk:
+                    if e["type"] != "minecraft:item" or e["name"] in junk | vanilla:
                         continue
                     cd = self._custom(e)
                     g = self.R["generic"].get(e["name"])
@@ -256,6 +257,11 @@ class Rarity(unittest.TestCase):
         have = {(n, None) for n in self.R["items"]} | {(n, v) for n, g in self.R["generic"].items() for v in g["levels"]}
         self.assertEqual(sorted(have - used, key=str), [], "entries in rarity.json that the loot never drops")
 
+    def test_no_vanilla_item_has_a_rarity(self):
+        """User's decision (26 Nov 2026): a looted bread or iron pickaxe looks like any other one, so no vanilla item is rated."""
+        self.assertEqual([n for n in self.R["items"] if n.startswith("minecraft:")], [])
+        self.assertEqual([n for n in self.R["generic"] if n.startswith("minecraft:")], [])
+
     def test_level_matches_the_source_data(self):
         """Spot checks of the source of each family (the full coverage is the test above)."""
         L = {n: i for i, n in enumerate(G.LEVEL_NAMES)}
@@ -265,7 +271,6 @@ class Rarity(unittest.TestCase):
         self.assertEqual(gen["lrtactical:consumable"]["levels"]["lrtactical:ai2"], L["Muito raro"])
         self.assertEqual(gen["tacz:ammo_box"]["levels"], {"0": L["Incomum"], "1": L["Raro"], "2": L["Épico"]})
         self.assertEqual(self.R["items"]["firstaid:morphine_injector"], L["Lendário"])
-        self.assertEqual(self.R["items"]["minecraft:netherite_pickaxe"], L["Lendário"])
         self.assertEqual(self.R["items"]["sophisticatedbackpacks:netherite_backpack"], L["Lendário"])
 
 
