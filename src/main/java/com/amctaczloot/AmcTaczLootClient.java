@@ -24,6 +24,7 @@ public final class AmcTaczLootClient {
         modBus.addListener(RegisterClientReloadListenersEvent.class, e -> e.registerReloadListener(new RarityData()));
         NeoForge.EVENT_BUS.addListener(AmcTaczLootClient::onItemTooltip);
         NeoForge.EVENT_BUS.addListener(AmcTaczLootClient::onTooltipColor);
+        NeoForge.EVENT_BUS.addListener(SlotColors::onContainerBackground);
     }
 
     /** Adds the line "Raridade: X" (X in the color of the level) right below the item name. */

@@ -777,3 +777,12 @@ Lendario de municao de 1/134 para 1/100 baus".)
   `id` (`LEVEL_IDS`) and the client shows `Component.translatable("rarity.amctaczloot.level.<id>")`; `en_us` = Common, Uncommon, Rare, Very Rare, Epic, Legendary, Mythic;
   `pt_br` = the old names. Other languages fall back to en_us (Minecraft default). Test `test_level_names_are_translated` (14 tests). The Portuguese names remain the
   keys of the data (`docs/*.json`, generator) and are not shown to the player.
+
+## 26 Nov 2026 — visual rarity, stage 3 of 5: slot colors in container screens
+- `SlotColors` (listens to `ContainerScreenEvent.Render.Background`): for each active slot with a rated item, `fillGradient` over the lower 13 of the 16 px, from
+  alpha 0 (top) to alpha 0xF2 (bottom) in the level color (the mockup's gradient: `to top, color 0%, transparent 78%`, opacity .95). Every level colored, Comum included; not configurable.
+- Found in the bytecode (Sophisticated Core 1.5.35.2473, `StorageScreenBase` / `InventoryScrollPanel`): backpack storage slots are drawn by a `ScrollPanel` widget after the Background
+  event, which calls `drawSlotBg` first (covers our color) and scissors the rest; slots scrolled out of view stay `isActive()` with positions outside the panel, so drawing them in the event
+  would leak squares over the title/player inventory. Decision (mine, to be confirmed by the user): on a screen that has a `ScrollPanel` child, only slots whose `container` is the player
+  `Inventory` are colored; backpack storage and upgrade slots are left uncolored. No access transformer needed (public API only).
+- Evidence: build OK; `runServer` regression (all mods) "Done", `sample_items police_station/chest 100` normal, port 25575 freed. NOT tested in game (the user's check).

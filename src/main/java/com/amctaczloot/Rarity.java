@@ -18,6 +18,11 @@ public record Rarity(String id, int color) {
         return Component.translatable("rarity." + AmcTaczLootClient.MOD_ID + ".level." + id);
     }
 
+    /** The color with another alpha (0-255), for the gradient. */
+    public int colorWithAlpha(int alpha) {
+        return (alpha << 24) | (color & 0xFFFFFF);
+    }
+
     /** The color with a different brightness (1.0 = same, 0.6 = darker); alpha stays opaque. */
     public int colorScaled(float factor) {
         int r = Math.min(255, Math.round(((color >> 16) & 0xFF) * factor));

@@ -75,7 +75,8 @@ Chances below are **per container, at Luck 0**. "Hard" containers are the AMC co
 Every item the mod can drop has one of 7 rarity levels (Common, Uncommon, Rare, Very Rare, Epic, Legendary, Mythic; shown in the game
 language: English and Brazilian Portuguese are included, other languages fall back to English). The player's
 game shows it: the tooltip has a line "Rarity: X" (pt_br: "Raridade: X") under the item name and a border in the level color.
-Coloring the inventory slots and the hotbar is planned. It only needs the mod on the client; a dedicated server does not load it.
+The slots of the inventory, chests and other container screens are colored by rarity (gradient, strongest at the bottom of the slot).
+Not colored yet: the hotbar (planned) and the storage slots of Sophisticated Backpacks. It only needs the mod on the client; a dedicated server does not load it.
 It is not configurable.
 
 ## Tuning and regenerating
