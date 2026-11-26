@@ -796,3 +796,7 @@ Lendario de municao de 1/134 para 1/100 baus".)
   the feature is cosmetic and must never crash the game. `Rarity.displayName()` (used Minecraft's `Component`) became `translationKey()`.
 - New test `tests/java/RarityTableCheck.java` runs the lookup without the game on the real `rarity.json` (null fields for all 7 generic types, known and unknown values, broken files).
   Checked: with the guard removed it fails with the SAME error message as the crash; with the fix it passes.
+- Also found while checking (TACZ 1.2.0 bytecode, `AmmoBoxItemDataAccessor.getAmmoLevel`): an ammo box WITHOUT `Level` counts as level 0 (iron). `rarity.json` has `"default": "0"` for
+  `tacz:ammo_box` so a crafted iron box gets the same rarity as a looted one; `RarityTable` uses it (tests: Python + Java). Known oddity, not handled: TACZ creative boxes (`Creative`
+  flag) also show as iron. `tests/test_rarity_lookup.py` runs the Java check inside `python3 -m unittest` (15 tests).
+- My earlier statement that the only crash risk was the `getUnsafe()` deprecation was WRONG (the real one was the null lookup above).

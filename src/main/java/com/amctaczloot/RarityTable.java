@@ -20,8 +20,8 @@ import java.util.function.UnaryOperator;
 final class RarityTable {
     static final RarityTable EMPTY = new RarityTable(List.of(), Map.of(), Map.of());
 
-    /** The generic items of one item id: which custom_data field holds the real id, and the level of each value. */
-    private record Generic(String key, Map<String, Integer> levels) {}
+    /** The generic items of one item id: which custom_data field holds the real id, the value to assume when the field is missing (or null), and the level of each value. */
+    private record Generic(String key, String defaultValue, Map<String, Integer> levels) {}
 
     private final List<Rarity> levels;
     private final Map<String, Generic> generic;
@@ -44,7 +44,8 @@ final class RarityTable {
         Map<String, Generic> generic = new HashMap<>();
         for (Map.Entry<String, JsonElement> e : root.getAsJsonObject("generic").entrySet()) {
             JsonObject g = e.getValue().getAsJsonObject();
-            generic.put(e.getKey(), new Generic(g.get("key").getAsString(), readLevels(g.getAsJsonObject("levels"))));
+            generic.put(e.getKey(), new Generic(g.get("key").getAsString(),
+                    g.has("default") ? g.get("default").getAsString() : null, readLevels(g.getAsJsonObject("levels"))));
         }
         return new RarityTable(List.copyOf(levels), Map.copyOf(generic), readLevels(root.getAsJsonObject("items")));
     }
@@ -76,6 +77,9 @@ final class RarityTable {
         Generic g = generic.get(itemId);
         if (g != null) {
             String value = customValue.apply(g.key);
+            if (value == null) {
+                value = g.defaultValue;   // only the ammo box has one: TACZ itself reads a missing Level as 0
+            }
             // an item such as an empty TACZ gun from the creative tab has no GunId: not rated (and Map.get(null) would throw)
             level = value == null ? null : g.levels.get(value);
         } else {

@@ -37,7 +37,7 @@ public final class RarityTableCheck {
         java.util.function.Function<Map<String, String>, java.util.function.UnaryOperator<String>> cd = m -> m::get;
 
         // --- the crash: generic item WITHOUT its id field, for every generic type in the file
-        for (String id : new String[]{"tacz:modern_kinetic_gun", "tacz:ammo", "tacz:attachment", "tacz:ammo_box",
+        for (String id : new String[]{"tacz:modern_kinetic_gun", "tacz:ammo", "tacz:attachment",
                 "lrtactical:consumable", "lrtactical:throwable", "lrtactical:melee"}) {
             Rarity r = null;
             try {
@@ -52,6 +52,9 @@ public final class RarityTableCheck {
         check("common".equals(idOf(t.find("tacz:modern_kinetic_gun", cd.apply(Map.of("GunId", "tacz:glock_17"))))), "glock_17 common");
         check("very_rare".equals(idOf(t.find("lrtactical:consumable", cd.apply(Map.of("ConsumableId", "lrtactical:ai2"))))), "ai2 very rare");
         check("rare".equals(idOf(t.find("tacz:ammo_box", cd.apply(Map.of("Level", "1"))))), "ammo box Level 1 rare");
+        // TACZ reads an ammo box without Level as level 0 (iron): same rarity as {Level:0}
+        check("uncommon".equals(idOf(t.find("tacz:ammo_box", cd.apply(none)))), "ammo box without Level = iron = uncommon");
+        check("uncommon".equals(idOf(t.find("tacz:ammo_box", cd.apply(Map.of("Level", "0"))))), "ammo box Level 0 uncommon");
         check("legendary".equals(idOf(t.find("firstaid:morphine_injector", cd.apply(none)))), "plain id item");
         check("legendary".equals(idOf(t.find("sophisticatedbackpacks:netherite_backpack", cd.apply(none)))), "backpack");
         // --- not rated

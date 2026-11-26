@@ -244,6 +244,7 @@
     },
     "tacz:ammo_box": {
       "key": "Level",
+      "default": "0",
       "levels": {
         "0": 1,
         "1": 2,

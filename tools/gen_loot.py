@@ -755,7 +755,7 @@ def rarity_map():
     Every number comes from the same data as the loot (GUN_LEVEL, docs/*_rarity.json, HEAL_LEVEL, FOOD, GEAR, AMMO_BOX,
     TOOLS, LEVEL_FAMILIES), so the color can never disagree with the chance.
     - "generic": TACZ and LesRaisins use one item id for many things; the real id is in minecraft:custom_data. Key = item id,
-      value = {"key": the custom_data field, "levels": {value: level}}.
+      value = {"key": the custom_data field, "levels": {value: level}, optional "default": value to use when the stack has no such field}.
     - "items": items from mods with their own id (value = level). No vanilla item (see below).
     Level = index in LEVEL_NAMES."""
     idx = {n: i for i, n in enumerate(LEVEL_NAMES)}
@@ -765,7 +765,9 @@ def rarity_map():
         "tacz:modern_kinetic_gun": {"key": "GunId", "levels": {"tacz:" + g: idx[GUN_LEVEL[g][1]] for g in sorted(eligible_guns())}},
         "tacz:ammo": {"key": "AmmoId", "levels": {"tacz:" + r["id"]: idx[r["level"]] for r in load("docs/ammo_rarity.json")}},
         "tacz:attachment": {"key": "AttachmentId", "levels": {"tacz:" + r["id"]: idx[r["level"]] for r in load("docs/attachments_rarity.json")}},
-        "tacz:ammo_box": {"key": "Level", "levels": {str(d["level"]): idx[d["rarity"]] for d in AMMO_BOX.values()}},
+        # "default": TACZ reads an ammo box WITHOUT the Level field as level 0 (iron; AmmoBoxItemDataAccessor.getAmmoLevel, TACZ 1.2.0), so a
+        # crafted iron box (no Level) must get the same rarity as a looted one ({Level:0}).
+        "tacz:ammo_box": {"key": "Level", "default": "0", "levels": {str(d["level"]): idx[d["rarity"]] for d in AMMO_BOX.values()}},
         "lrtactical:consumable": {"key": "ConsumableId", "levels": lr},
     }
     for kind in ("throwable", "melee"):
