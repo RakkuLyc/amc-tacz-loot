@@ -72,8 +72,9 @@ Chances below are **per container, at Luck 0**. "Hard" containers are the AMC co
 
 ## Tuning and regenerating
 
-All numbers live in the block at the top of `tools/gen_loot.py`. The JSON files in `src/main/resources/data` are
-generated; do not edit them by hand.
+All numbers live in the block at the top of `tools/gen_loot.py`. The JSON files in `src/main/resources/data` and
+`src/main/resources/assets/amctaczloot/rarity.json` (the rarity level and color of every item, for the planned inventory slot colors)
+are generated; do not edit them by hand.
 
 ```sh
 python3 -I tools/gen_loot.py             # preview: expected loot per AMC structure, Luck 0 to 3

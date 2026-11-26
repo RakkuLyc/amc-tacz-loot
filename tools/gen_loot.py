@@ -4,7 +4,8 @@
   python3 -I tools/gen_loot.py            -> only prints the PREVIEW (expected loot per structure, Luck 0 to 3)
   python3 -I tools/gen_loot.py --write    -> deletes and rewrites src/main/resources/data/amctaczloot,
                                              src/main/resources/data/abandonedmoderncity and global_loot_modifiers.json
-                                             (the generator owns these files)
+                                             (the generator owns these files) and src/main/resources/assets/amctaczloot/rarity.json (level
+                                             and color of every item, for the client-side slot colors)
 
 Input data (in docs/):
   tacz_catalog.json        TACZ guns, ammo and attachments (tools/tacz_catalog.py)
