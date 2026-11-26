@@ -1,10 +1,11 @@
 # AMC TACZ Loot
 
-A **loot** mod for **NeoForge 1.21.1** (the loot itself is data-only; since the visual-rarity work it also has a small
-client-only Java part that shows the rarity of each item, see "Rarity display") that fills the containers of
-Abandoned Modern City (AMC) with loot from **TACZ** (guns, ammo, attachments, ammo
-boxes) and **LesRaisins Tactical Equipments** (healing, grenades, C4, melee weapons), plus optional items from
-**First Aid**, **Sophisticated Backpacks** and **TCT Flashlight**.
+A loot mod for **NeoForge 1.21.1** that fills the containers of Abandoned Modern City (AMC) with loot from **TACZ**
+(guns, ammo, attachments, ammo boxes) and **LesRaisins Tactical Equipments** (healing, grenades, C4, melee weapons), plus
+optional items from **First Aid**, **Sophisticated Backpacks** and **TCT Flashlight**.
+
+The loot itself is plain data (loot tables and global loot modifiers). On top of that the mod has a small **client-only**
+part that shows the rarity of each item with colors (see "Rarity display").
 
 **Version 1.0.0**, the first public release (requires AMC 1.0.0). License: MIT (see `LICENSE`).
 
@@ -24,7 +25,8 @@ Only the TACZ default gun pack is used (70 guns). The game refuses to load this 
 
 ## Installation
 
-1. Install the required mods above, then put `amctaczloot-1.0.0.jar` in the `mods` folder (client and server).
+1. Install the required mods above, then put `amctaczloot-1.0.0.jar` in the `mods` folder of the **server** (the loot) and of every **client**
+   that should see the rarity colors. The mod registers no network packets and its Java part is never loaded on a dedicated server.
 2. Optional mods can be added or removed at any time: their loot is behind a `neoforge:mod_loaded` condition, so
    without them nothing from them appears and nothing breaks.
 3. Use a **new world**, or newly generated areas. Containers keep the loot table id they got when they were placed,
@@ -72,13 +74,33 @@ Chances below are **per container, at Luck 0**. "Hard" containers are the AMC co
   high Luck. The `/loot` console command does not apply Luck.
 
 ## Rarity display (client only)
-Every item the mod can drop has one of 7 rarity levels (Common, Uncommon, Rare, Very Rare, Epic, Legendary, Mythic; shown in the game
-language: English and Brazilian Portuguese are included, other languages fall back to English). The player's
-game shows it: the tooltip has a line "Rarity: X" (pt_br: "Raridade: X") under the item name and a border in the level color.
-The slots of the inventory, chests and other container screens are colored by rarity (gradient, strongest at the bottom of the slot).
-The hotbar (and the offhand slot) gets exactly the same gradient, over the bar and behind the item.
-Not colored: the storage slots of Sophisticated Backpacks. It only needs the mod on the client; a dedicated server does not load it.
-It is not configurable.
+Every item the mod can drop has one of 7 rarity levels, the author's rating of the item. For guns, ammo, attachments and healing items
+the level also sets how often they appear in the loot; the other items (backpacks, flashlights, melee weapons, ammo boxes, ...) have
+their own chances and the level is only the label. The player sees the level as a color:
+
+| Level | Color | pt_br name |
+|---|---|---|
+| Common | white `#CFD5D6` | Comum |
+| Uncommon | lime `#80C71F` | Incomum |
+| Rare | light blue `#3AB3DA` | Raro |
+| Very Rare | blue `#3C44AA` | Muito raro |
+| Epic | magenta `#C74EBD` | Épico |
+| Legendary | yellow `#FED83D` | Lendário |
+| Mythic | orange `#F9801D` | Mítico |
+
+- **Tooltip:** a line "Rarity: X" under the item name (in the level color) and a border in the same color.
+- **Slots:** the slot of every rated item gets a gradient in the level color (strongest at the bottom, behind the item) in the inventory,
+  chests, the creative inventory and other container screens, and in the **hotbar** (including the offhand).
+- Names follow the game language: English and Brazilian Portuguese are included, other languages fall back to English.
+- Not configurable. The colors are the dye-concrete colors the author uses to classify the items (Common uses white concrete so it shows on the gray slot).
+
+Good to know:
+- **Backpack storage is not colored.** The storage slots of Sophisticated Backpacks are drawn by that mod over the area where this mod draws,
+  so only the slots of your own inventory (and the hotbar) are colored on a backpack screen.
+- **Only items of mods are rated** (TACZ, LesRaisins, First Aid, Sophisticated Backpacks, TCT Flashlight). Vanilla items (stick, bread, tools) have no
+  rarity. The rarity belongs to the item, not to the loot: a gun you craft shows its level too.
+- If `rarity.json` is missing or broken, or a drawing error happens, the game keeps running without colors (one message in the log).
+- Resource packs that replace the hotbar or slot textures change how the colors look. Other mods' own screens were not tested.
 
 ## Tuning and regenerating
 
@@ -89,9 +111,10 @@ are generated; do not edit them by hand.
 ```sh
 python3 -I tools/gen_loot.py             # preview: expected loot per AMC structure, Luck 0 to 3
 python3 -I tools/gen_loot.py --write     # rewrite the tables and loot modifiers (runs consistency checks)
-python3 -m unittest -v                   # automated tests (no server needed)
+python3 -m unittest -v                   # automated tests (no server needed; includes a Java check of the rarity lookup)
 JAVA_HOME=/usr/lib/jvm/java-21-openjdk ./gradlew build -Dorg.gradle.java.installations.paths=$JAVA_HOME
                                          # builds build/libs/amctaczloot-<version>.jar (needs Java 21)
+./gradlew runClient -Pneo_version=21.1.264   # test client to look at the rarity colors (same pattern: runServer)
 ```
 
 Tools for a local test server (RCON on 127.0.0.1:25575; password from `AMC_RCON_PASSWORD`, default `teste`):

@@ -102,30 +102,34 @@ nothing from the mod. The history of every decision (13 to 18 Nov 2026) is in `d
   or with `/amcs spawn`.
 - Known unrelated warning: `Couldn't load tag minecraft:placeable ... tacz:blood_strike_1`.
 
-## Visual rarity (client-only Java; stages 2, 3 and 4 of 5 done, 26 Nov 2026)
-- Level names the PLAYER sees come from `assets/amctaczloot/lang/*.json` (`rarity.amctaczloot.level.<id>`, ids in `LEVEL_IDS`: common, uncommon, rare,
-  very_rare, epic, legendary, mythic; en_us is the fallback, pt_br included). The Portuguese names stay only as keys in the data/generator (user's fix, 26 Nov 2026:
-  the public release must not show Portuguese names in an English game). Any new level or language needs the lang keys (a test checks en_us and pt_br).
-- `AmcTaczLootClient` (entry point, client only), `RarityData` (Minecraft side: reads `rarity.json` on every resource reload, `RarityData.of(stack)` = level or
-  null, catches errors), `RarityTable` (pure lookup logic + JSON parsing, testable without the game), `Rarity` (id + color), `SlotColors` (stage 3). Stage 2 = tooltip line "Raridade: X" (`assets/amctaczloot/lang/`, `tooltip.amctaczloot.rarity`) below the item name and
-  the tooltip border in the level color (gradient to 60% brightness). Missing/broken `rarity.json`: one log warning, no colors, no crash.
-- Verified (26 Nov 2026): compiles; the dedicated server (`runServer`, NeoForge 21.1.264 + all mods) starts normally and loot samples are normal;
-  NeoForge source: a connection is refused only for missing NON-optional network payloads (`NetworkRegistry`), and this mod registers none, so
-  a player without the mod can join (read in the source, NOT tested with a real client). The tooltip itself: NOT tested in game yet.
-- Stage 3 (`SlotColors`): gradient (bottom 95% -> transparent at 22% of the slot height, `fillGradient`), Comum colored, drawn in `ContainerScreenEvent.Render.Background`
-  (after the screen texture, before the items; absolute coordinates: `getGuiLeft()+slot.x`). Applies to every `AbstractContainerScreen` (inventory, chests, creative, ...).
-  **Sophisticated Backpacks storage is NOT colored (verified in the bytecode of Sophisticated Core 1.5.35):** its `InventoryScrollPanel` draws the slots inside a
-  scissor AFTER the event and its `drawBackground` calls `drawSlotBg` (opaque slot texture) over them, and rows scrolled out of view keep active slots outside the panel.
-  So on a screen with a `ScrollPanel` child only slots of the player `Inventory` are colored (SB upgrade slots too are left out). Options for later: translucent overlay in
-  `Render.Foreground` (tints the item) or an `ItemDecorator` (z-order behind the item untested). Do NOT touch `StorageScreenBase.setSlotDecorationRenderer` (single static slot).
-- Stage 4 (`HotbarColors`): the hotbar (9 slots + offhand) gets EXACTLY the inventory gradient (user: "deixe o degradê e as cores igual a do inventário"; the two earlier versions drawn BEHIND the bar
-  with alpha 0 -> 0xFF and then 0x80 -> 0xFF were "fracas demais", the bar texture darkens them). Now `RenderGuiLayerEvent.Post` of `VanillaGuiLayers.HOTBAR`, z -50 relative to the layer: nearer than the
-  bar sprite (z -90), farther than the items (about +150), depth test is on during the HUD (`Gui.render`), so the depth buffer should hide the gradient behind item pixels. HYPOTHESIS until the user sees
-  it; if the gradient tints the item instead, draw the item again over it. Geometry from `Gui.renderItemHotbar`. `SlotColors` and `HotbarColors` catch `RuntimeException`, log once and switch themselves off.
-  `./gradlew runClient -Pneo_version=21.1.264` opens a test client (user `Dev`, `run/`, same mods as the server; no IPN/ImmediatelyFast/resource packs). Never `kill` after `pgrep -f` of a pattern that is in your own
-  shell command line (it matches the shell itself): use `ps -eo pid,args | grep "[p]attern"`.
-- Comum is the WHITE concrete color `CFD5D6` (was light gray `9D9D97`, almost the slot's own gray `8B8B8B`; user: "deixar o Comum visível", 26 Nov 2026). Items without rarity still get no color.
-- Next: 5 (docs: README/CLAUDE.md/Modrinth text no longer "data-only"), then port to the Personal repository.
+## Visual rarity (client-only Java; DONE in this repository, 26 Nov 2026; to be ported to the Personal repository)
+What the player sees: tooltip line "Rarity: X" + border in the level color; gradient in the slot of every rated item (inventory, chests, creative, ...) and in the hotbar.
+Style chosen by the user: gradient, Comum also colored, NOT configurable. Only mod items are rated (no vanilla: bread, iron/netherite pickaxe, flint and steel are labels in the generator only).
+- **Data:** `tools/gen_loot.py` writes `assets/amctaczloot/rarity.json` (`rarity_map()`, from the same data as the loot). Generic items (TACZ guns/ammo/attachments/ammo boxes, LesRaisins) are
+  looked up by a `custom_data` field, the others by item id; ammo box without `Level` = level 0 (`"default"`, as TACZ reads it). Colors: official dye-concrete hex, except Comum = WHITE concrete `CFD5D6`
+  (light gray `9D9D97` was almost the slot's own gray `8B8B8B`; user: "deixar o Comum visível").
+- **Names the player sees** come from `assets/amctaczloot/lang/{en_us,pt_br}.json` (`rarity.amctaczloot.level.<id>`, ids in `LEVEL_IDS`; en_us is the fallback). The Portuguese names stay only as keys of
+  the data/generator (user: the public release must not show Portuguese in an English game). A new level/language needs the lang keys (a test checks en_us and pt_br).
+- **Classes** (`src/main/java/com/amctaczloot/`): `AmcTaczLootClient` (`@Mod(dist = CLIENT)`, registers everything; not loaded on a dedicated server by design; `modLoader="javafml"`), `RarityData` (reads
+  `rarity.json` on every resource reload, `RarityData.of(stack)`, catches errors), `RarityTable` (pure lookup + JSON, no Minecraft classes: testable without the game), `Rarity` (id + color),
+  `SlotColors` (container screens), `HotbarColors` (hotbar). Missing/broken `rarity.json`: one log warning, no colors, no crash. `RarityData.of`, `SlotColors` and `HotbarColors` catch
+  `RuntimeException`, log once and switch off (cosmetic, must not crash the game).
+- **Slots** (`SlotColors`, `ContainerScreenEvent.Render.Background`): after the screen texture, BEFORE the items, absolute coordinates `getGuiLeft()+slot.x`; gradient alpha 0 at 3 px from the top -> 0xF2 at the bottom.
+  **Sophisticated Backpacks storage is NOT colored (bytecode of Sophisticated Core 1.5.35):** its `InventoryScrollPanel` draws the slots in a scissor AFTER the event and `drawBackground` -> `drawSlotBg`
+  paints an opaque slot texture over them; rows scrolled out of view keep active slots outside the panel. So on a screen with a `ScrollPanel` child only slots of the player `Inventory` are colored
+  (SB upgrade slots too are left out). The user left it that way (option 1). Alternatives not done: translucent overlay in `Render.Foreground` (tints the item), `ItemDecorator` (z-order untested).
+  Do NOT touch `StorageScreenBase.setSlotDecorationRenderer` (single static slot shared with other mods).
+- **Hotbar** (`HotbarColors`, 9 slots + offhand): EXACTLY the inventory gradient. `RenderGuiLayerEvent.Post` of `VanillaGuiLayers.HOTBAR`, z -50: nearer than the bar sprite (z -90), farther than the items
+  (about +150); the depth test is on during the HUD (`Gui.render`), so the depth buffer hides the gradient behind the item (confirmed by the user in the dev client). Earlier versions drawn BEFORE the layer
+  (behind the bar sprite) looked too weak. Geometry copied from `Gui.renderItemHotbar` (1.21.1).
+- **Tooltip:** `ItemTooltipEvent` adds the line at index 1; `RenderTooltipEvent.Color` sets the border (level color -> 60% brightness).
+- **Verified:** build; `runServer` (all mods) starts and loot samples are normal; Python tests + `tests/java/RarityTableCheck.java` (lookup without the game; reproduced the crash of 26 Nov 2026). In game (the user):
+  tooltip and slot colors in his own instance (which has InventoryProfilesNext and ImmediatelyFast), first hotbar version in his instance, final hotbar in the `runClient` dev client (no IPN/ImmediatelyFast/packs).
+  **Not tested:** the FINAL hotbar with ImmediatelyFast/resource packs; other mods' own screens (JEI/EMI, TACZ gun screens); a real client WITHOUT the mod joining a server WITH it (read in the source:
+  `NetworkRegistry` refuses only missing NON-optional payloads and this mod registers none).
+- **Pitfalls found:** a null key in a `Map.copyOf` map throws (crashed the game: generic item without `GunId`); `pgrep -f` matches your own shell command line (use `ps -eo pid,args | grep "[p]attern"` before
+  `kill`); `./gradlew runClient -Pneo_version=21.1.264` opens a test client (user `Dev`, `run/`, same mods as the server) and shares `run/` with the server, so do not run both at once.
+- **Pending:** port to the Personal repository (user's decision); `docs/MODRINTH.md` (the user's own untracked file) still says "data-only (no Java code)".
 
 ## Generator (`tools/gen_loot.py`) and data
 - Writes `data/amctaczloot/loot_table/<theme>/<tier>_core.json` (gun, attachment and ammo pools + one pool per item),

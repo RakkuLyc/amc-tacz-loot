@@ -820,3 +820,11 @@ Lendario de municao de 1/134 para 1/100 baus".)
 - Effect: the weights INSIDE the shotgun category are shared by one more Raro gun, so every other shotgun gets ~10% less (db_short 6854 -> 6113, db_long 3427 -> 3056, m870 1713 -> 1528, aa12/spas_12 857 -> 764,
   m1014 428 -> 382) and m1897 gets 1528 (same as m870). Files changed: `pick/gun_default.json` and `assets/amctaczloot/rarity.json` only.
 - Evidence: unittest 15 OK; `runServer` + `sample_items police_station/chest 3000`: m1897 in 17 containers (0.567%), m870 18 (0.600%) = same level, same chance within noise. Port 25575 freed. m1897 has `rarity` 2 (Raro).
+
+## 26 Nov 2026 — visual rarity, stage 5 of 5: documentation
+- `README.md`: intro no longer says "data-only" without context (loot = data; client-only Java part for the rarity display); installation (server for the loot, clients for the colors; no network packets);
+  new "Rarity display" section (levels with colors and names, tooltip, slots, hotbar, language, limits: backpack storage not colored, only mod items rated, resource packs, other mods' screens not tested);
+  test and `runClient` commands.
+- `CLAUDE.md`: "Visual rarity" section rewritten as a final description (what, data, classes, slots, backpacks, hotbar, tooltip, what was verified and NOT tested, pitfalls, pending).
+- NOT touched: `docs/MODRINTH.md` (the user's untracked file; still says "data-only (no Java code)"): proposed new wording given to the user. Pending: port to the Personal repository.
+- The in-game approvals the user gave: stage 3 (slot colors) in his instance, hotbar final version in the dev client, m1897 as Raro.
