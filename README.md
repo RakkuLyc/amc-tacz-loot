@@ -76,7 +76,7 @@ Every item the mod can drop has one of 7 rarity levels (Common, Uncommon, Rare, 
 language: English and Brazilian Portuguese are included, other languages fall back to English). The player's
 game shows it: the tooltip has a line "Rarity: X" (pt_br: "Raridade: X") under the item name and a border in the level color.
 The slots of the inventory, chests and other container screens are colored by rarity (gradient, strongest at the bottom of the slot).
-The hotbar (and the offhand slot) gets the same gradient, drawn behind the hotbar texture.
+The hotbar (and the offhand slot) gets exactly the same gradient, over the bar and behind the item.
 Not colored: the storage slots of Sophisticated Backpacks. It only needs the mod on the client; a dedicated server does not load it.
 It is not configurable.
 

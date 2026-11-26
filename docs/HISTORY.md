@@ -810,3 +810,6 @@ Lendario de municao de 1/134 para 1/100 baus".)
 - User's test of the hotbar: it works (so the z -100 trick and the order of drawing are confirmed in the game, with ImmediatelyFast installed), but "cores fracas demais". Change: the hotbar
   gradient no longer fades to nothing at the top: alpha 0x80 (top) -> 0xFF (bottom) (`HotbarColors.MIN_ALPHA`); `SlotColors.gradient` takes `minAlpha`. Inventory slots unchanged (still 0 -> 0xF2).
   The bottom was already fully opaque, so the only way to get stronger behind the bar is the upper part. Not tested in game.
+- Second hotbar round: still "não gostando" after the 0x80 floor; user asked for the hotbar gradient and colors IDENTICAL to the inventory. Behind the bar this is impossible (the sprite darkens it), so
+  `HotbarColors` now draws in `RenderGuiLayerEvent.Post` at z -50 with the inventory's parameters (`SlotColors.TOP_OFFSET`, alpha 0 -> `MAX_ALPHA` 0xF2). Relies on the depth test to keep it behind the items
+  (hypothesis). New `runClient` in build.gradle (commit 30c819d) so the user can look at a test client. Not yet confirmed by the user.

@@ -22,9 +22,9 @@ import net.neoforged.neoforge.client.gui.widget.ScrollPanel;
 final class SlotColors {
     private static final int SLOT = 16;
     /** Where the gradient starts, from the top of the slot (22% of 16, the mockup's "transparent at 78%"). */
-    private static final int TOP_OFFSET = 3;
+    static final int TOP_OFFSET = 3;
     /** 0.95 of 255. */
-    private static final int MAX_ALPHA = 0xF2;
+    static final int MAX_ALPHA = 0xF2;
 
     private SlotColors() {}
 

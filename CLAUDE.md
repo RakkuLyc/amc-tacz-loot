@@ -117,9 +117,12 @@ nothing from the mod. The history of every decision (13 to 18 Nov 2026) is in `d
   scissor AFTER the event and its `drawBackground` calls `drawSlotBg` (opaque slot texture) over them, and rows scrolled out of view keep active slots outside the panel.
   So on a screen with a `ScrollPanel` child only slots of the player `Inventory` are colored (SB upgrade slots too are left out). Options for later: translucent overlay in
   `Render.Foreground` (tints the item) or an `ItemDecorator` (z-order behind the item untested). Do NOT touch `StorageScreenBase.setSlotDecorationRenderer` (single static slot).
-- Stage 4 (`HotbarColors`, user's choice "atrás da barra, mais forte"): `RenderGuiLayerEvent.Pre` of `VanillaGuiLayers.HOTBAR`, 9 slots + offhand, gradient over the whole 16 px, alpha 0x80 at the top (does NOT fade out; first version faded to 0 and the user found it too weak) to 0xFF at the bottom,
-  drawn at z -100 (the vanilla hotbar sprite is at z -90 inside the layer, `GuiLayerManager` posts Pre inside the same pose), geometry from `Gui.renderItemHotbar`. Whether the sprite fades it as expected is a
-  HYPOTHESIS until the user sees it (constants `TOP_OFFSET`, `MIN_ALPHA`, `MAX_ALPHA`, `Z` in `HotbarColors`). `SlotColors` and `HotbarColors` catch `RuntimeException`, log once and switch themselves off (cosmetic, must not crash).
+- Stage 4 (`HotbarColors`): the hotbar (9 slots + offhand) gets EXACTLY the inventory gradient (user: "deixe o degradê e as cores igual a do inventário"; the two earlier versions drawn BEHIND the bar
+  with alpha 0 -> 0xFF and then 0x80 -> 0xFF were "fracas demais", the bar texture darkens them). Now `RenderGuiLayerEvent.Post` of `VanillaGuiLayers.HOTBAR`, z -50 relative to the layer: nearer than the
+  bar sprite (z -90), farther than the items (about +150), depth test is on during the HUD (`Gui.render`), so the depth buffer should hide the gradient behind item pixels. HYPOTHESIS until the user sees
+  it; if the gradient tints the item instead, draw the item again over it. Geometry from `Gui.renderItemHotbar`. `SlotColors` and `HotbarColors` catch `RuntimeException`, log once and switch themselves off.
+  `./gradlew runClient -Pneo_version=21.1.264` opens a test client (user `Dev`, `run/`, same mods as the server; no IPN/ImmediatelyFast/resource packs). Never `kill` after `pgrep -f` of a pattern that is in your own
+  shell command line (it matches the shell itself): use `ps -eo pid,args | grep "[p]attern"`.
 - Comum is the WHITE concrete color `CFD5D6` (was light gray `9D9D97`, almost the slot's own gray `8B8B8B`; user: "deixar o Comum visível", 26 Nov 2026). Items without rarity still get no color.
 - Next: 5 (docs: README/CLAUDE.md/Modrinth text no longer "data-only"), then port to the Personal repository.
 
