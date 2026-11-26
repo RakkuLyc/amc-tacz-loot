@@ -31,7 +31,7 @@ public final class AmcTaczLootClient {
     private static void onItemTooltip(ItemTooltipEvent event) {
         Rarity r = RarityData.of(event.getItemStack());
         if (r != null && !event.getToolTip().isEmpty()) {
-            MutableComponent level = r.displayName().copy().setStyle(Style.EMPTY.withColor(r.color() & 0xFFFFFF));
+            MutableComponent level = Component.translatable(r.translationKey()).setStyle(Style.EMPTY.withColor(r.color() & 0xFFFFFF));
             event.getToolTip().add(1, Component.translatable("tooltip.amctaczloot.rarity", level));
         }
     }

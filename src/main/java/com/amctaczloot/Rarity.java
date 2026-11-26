@@ -1,7 +1,5 @@
 package com.amctaczloot;
 
-import net.minecraft.network.chat.Component;
-
 /**
  * One rarity level (for example "common" or "epic") with its color.
  *
@@ -13,9 +11,9 @@ import net.minecraft.network.chat.Component;
  */
 public record Rarity(String id, int color) {
 
-    /** The level name in the language of the game ("Common" in English, "Comum" in pt_br). */
-    public Component displayName() {
-        return Component.translatable("rarity." + AmcTaczLootClient.MOD_ID + ".level." + id);
+    /** Language key of the level name ("Common" in English, "Comum" in pt_br): see assets/amctaczloot/lang. */
+    public String translationKey() {
+        return "rarity.amctaczloot.level." + id;
     }
 
     /** The color with another alpha (0-255), for the gradient. */

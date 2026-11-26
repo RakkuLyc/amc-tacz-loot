@@ -80,6 +80,9 @@ nothing from the mod. The history of every decision (13 to 18 Nov 2026) is in `d
 - **Automated tests (no server):** `python3 -m unittest -v` (`tests/test_loot.py`: files (data + rarity.json) = generator, determinism, every loot item has exactly one rarity level,
   table structure, optional-mod conditions, loot modifiers, the 36 AMC tables, IDs in the catalogs, chance of each item
   = configuration, 9-slot overflow below 1 in 2,000).
+- **Java lookup test (no game):** `RarityTable` (pure logic, no Minecraft classes) is run on the real `rarity.json` by `tests/java/RarityTableCheck.java`:
+  `G=$(find ~/.gradle -name 'gson-2*.jar' ! -name '*sources*' | head -1); O=$(mktemp -d); JH=/usr/lib/jvm/java-21-openjdk; $JH/bin/javac -cp $G -d $O src/main/java/com/amctaczloot/Rarity.java src/main/java/com/amctaczloot/RarityTable.java tests/java/RarityTableCheck.java && $JH/bin/java -cp $G:$O com.amctaczloot.RarityTableCheck src/main/resources/assets/amctaczloot/rarity.json`
+  (prints "all passed"). Run it after ANY change to `RarityTable`/`Rarity`/`rarity.json`. Everything that touches Minecraft classes (`RarityData`, `SlotColors`, tooltip) can only be checked in game.
 - **Generator:** `python3 -I tools/gen_loot.py` (preview), `--write` (rewrites the data and runs `check()`).
 - **Build:** `JAVA_HOME=/usr/lib/jvm/java-21-openjdk ./gradlew build -Dorg.gradle.java.installations.paths=$JAVA_HOME`
   (the system's default Java is 27, too new for Gradle). Never ship a jar built right after a `-Pneo_version` run

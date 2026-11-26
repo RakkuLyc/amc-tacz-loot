@@ -1,8 +1,5 @@
 package com.amctaczloot;
 
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -19,9 +16,6 @@ import org.slf4j.LoggerFactory;
 
 import java.io.BufferedReader;
 import java.io.IOException;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 
 /**
  * Loads {@code assets/amctaczloot/rarity.json} and answers "what rarity does this item stack have?".
@@ -37,35 +31,33 @@ import java.util.Map;
  *   <li>items with their own id: looked up by the id directly.</li>
  * </ul>
  */
-public final class RarityData extends SimplePreparableReloadListener<RarityData.Loaded> {
+public final class RarityData extends SimplePreparableReloadListener<RarityTable> {
     private static final Logger LOGGER = LoggerFactory.getLogger(AmcTaczLootClient.MOD_ID);
     private static final ResourceLocation FILE = ResourceLocation.fromNamespaceAndPath(AmcTaczLootClient.MOD_ID, "rarity.json");
 
-    /** The generic items of one item id: which custom_data field holds the real id, and the level of each value. */
-    private record Generic(String key, Map<String, Integer> levels) {}
-
     /** What was read from the file; replaced as a whole on each reload (the game thread reads it, so it is volatile). */
-    record Loaded(List<Rarity> levels, Map<String, Generic> generic, Map<String, Integer> items) {
-        static final Loaded EMPTY = new Loaded(List.of(), Map.of(), Map.of());
-    }
+    private static volatile RarityTable current = RarityTable.EMPTY;
+    private static volatile boolean lookupFailureLogged;
 
-    private static volatile Loaded current = Loaded.EMPTY;
-
-    /** Level of the stack, or {@code null} if the mod does not rate this item. */
+    /**
+     * Level of the stack, or {@code null} if the mod does not rate this item.
+     *
+     * <p>Purely cosmetic, so it must never take the game down: any unexpected error is logged ONCE and the item gets no rarity.
+     */
     public static Rarity of(ItemStack stack) {
-        Loaded d = current;
-        if (stack.isEmpty() || d.levels.isEmpty()) {
+        RarityTable t = current;
+        if (stack.isEmpty() || t.isEmpty()) {
             return null;
         }
-        String id = BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
-        Integer level;
-        Generic g = d.generic.get(id);
-        if (g != null) {
-            level = g.levels.get(customValue(stack, g.key));
-        } else {
-            level = d.items.get(id);
+        try {
+            return t.find(BuiltInRegistries.ITEM.getKey(stack.getItem()).toString(), key -> customValue(stack, key));
+        } catch (RuntimeException ex) {
+            if (!lookupFailureLogged) {
+                lookupFailureLogged = true;
+                LOGGER.error("Rarity lookup failed for {} (further failures are not logged)", stack, ex);
+            }
+            return null;
         }
-        return level == null || level < 0 || level >= d.levels.size() ? null : d.levels.get(level);
     }
 
     /** The value of a field of minecraft:custom_data as text ("tacz:glock_17", or "1" for the number 1), or null. */
@@ -84,37 +76,18 @@ public final class RarityData extends SimplePreparableReloadListener<RarityData.
 
     // ------------------------------------------------------------------ loading
     @Override
-    protected Loaded prepare(ResourceManager manager, ProfilerFiller profiler) {
+    protected RarityTable prepare(ResourceManager manager, ProfilerFiller profiler) {
         try (BufferedReader r = manager.openAsReader(FILE)) {
-            JsonObject root = JsonParser.parseReader(r).getAsJsonObject();
-            List<Rarity> levels = new java.util.ArrayList<>();
-            for (JsonElement e : root.getAsJsonArray("levels")) {
-                JsonObject l = e.getAsJsonObject();
-                levels.add(new Rarity(l.get("id").getAsString(), 0xFF000000 | Integer.parseInt(l.get("color").getAsString(), 16)));
-            }
-            Map<String, Generic> generic = new HashMap<>();
-            for (Map.Entry<String, JsonElement> e : root.getAsJsonObject("generic").entrySet()) {
-                JsonObject g = e.getValue().getAsJsonObject();
-                generic.put(e.getKey(), new Generic(g.get("key").getAsString(), readLevels(g.getAsJsonObject("levels"))));
-            }
-            return new Loaded(List.copyOf(levels), Map.copyOf(generic), readLevels(root.getAsJsonObject("items")));
+            return RarityTable.parse(r);
         } catch (IOException | RuntimeException ex) {   // missing file, bad JSON, missing field, bad color
             LOGGER.warn("Could not read {}: items will have no rarity colors. {}", FILE, ex.toString());
-            return Loaded.EMPTY;
+            return RarityTable.EMPTY;
         }
-    }
-
-    private static Map<String, Integer> readLevels(JsonObject o) {
-        Map<String, Integer> m = new HashMap<>();
-        for (Map.Entry<String, JsonElement> e : o.entrySet()) {
-            m.put(e.getKey(), e.getValue().getAsInt());
-        }
-        return Map.copyOf(m);
     }
 
     @Override
-    protected void apply(Loaded loaded, ResourceManager manager, ProfilerFiller profiler) {
+    protected void apply(RarityTable loaded, ResourceManager manager, ProfilerFiller profiler) {
         current = loaded;
-        LOGGER.info("Rarity: {} levels, {} generic item types, {} items", loaded.levels.size(), loaded.generic.size(), loaded.items.size());
+        LOGGER.info("Rarity: {}", loaded.summary());
     }
 }

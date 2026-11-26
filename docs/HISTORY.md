@@ -786,3 +786,13 @@ Lendario de municao de 1/134 para 1/100 baus".)
   would leak squares over the title/player inventory. Decision (mine, to be confirmed by the user): on a screen that has a `ScrollPanel` child, only slots whose `container` is the player
   `Inventory` are colored; backpack storage and upgrade slots are left uncolored. No access transformer needed (public API only).
 - Evidence: build OK; `runServer` regression (all mods) "Done", `sample_items police_station/chest 100` normal, port 25575 freed. NOT tested in game (the user's check).
+
+## 26 Nov 2026 — fix: crash in the user's game (stages 2/3)
+- The user's game crashed twice (`crash-2026-11-26_22.31.07-client.txt` in the "charTyped" creative search, `..._22.33.17-client.txt` rendering the creative screen):
+  `NullPointerException: Cannot invoke "Object.hashCode()" because "pk" is null` at `RarityData.of` line 64. **Cause (confirmed by reproducing the same message):**
+  a generic item without its id field (e.g. a `tacz:modern_kinetic_gun` of the creative tab with no `GunId`) made `customValue` return null, and `Map.copyOf` maps throw on
+  `get(null)`. Not covered by my earlier checks because the Java was never run before the user's test (I only compiled and started a server, where the client code does not run).
+- Fix: the lookup moved to `RarityTable` (no Minecraft classes) with an explicit null guard; `RarityData.of` also catches any `RuntimeException` (logs ONCE, item gets no rarity), because
+  the feature is cosmetic and must never crash the game. `Rarity.displayName()` (used Minecraft's `Component`) became `translationKey()`.
+- New test `tests/java/RarityTableCheck.java` runs the lookup without the game on the real `rarity.json` (null fields for all 7 generic types, known and unknown values, broken files).
+  Checked: with the guard removed it fails with the SAME error message as the crash; with the fix it passes.
