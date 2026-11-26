@@ -25,6 +25,12 @@ neoForge {
             server()
             programArgument '--nogui'
         }
+        // Test client (for looking at the rarity colors): ./gradlew runClient -Pneo_version=21.1.264  (same run/ folder and mods as the server)
+        client {
+            client()
+            programArgument '--username'
+            programArgument 'Dev'
+        }
         configureEach {
             logLevel = org.slf4j.event.Level.INFO
         }
