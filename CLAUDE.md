@@ -42,7 +42,7 @@ nothing from the mod. The history of every decision (13 to 18 Nov 2026) is in `d
 - **Source of the levels (26 Nov 2026):** the user's rarity structures (concrete color above each chest; a DOUBLE chest counts
   as one block) are in `~/.local/share/ElyPrismLauncher/instances/MAZ_2.0.0/minecraft/saves/Loot eu/generated/minecraft/structures/`
   (`pistols rifles shotguns smgs snipers machinegun heavy ammo attachments miras`; `cura` and `base` hold the healing items and the
-  color legend). `python3 -I tools/att_from_nbt.py <folder>` is a dry run (prints the diff and the `GUN_LEVELS` block); `--write`
+  color legend). `python3 -I tools/att_from_nbt.py <folder>` is a dry run (prints the diff and the `GUN_LEVELS` and `HEAL_LEVEL` blocks; needs `cura.nbt` too); `--write`
   rewrites `docs/ammo_rarity.json` and `docs/attachments_rarity.json`. The `.nbt` are NOT in the repository (a copy was lost once on
   19 Nov 2026; the JSON are the fallback). `blue_concrete` = the new level "Muito raro" (between Rare and Epic), only in `cura.nbt`, which sets the healing levels (`HEAL_LEVEL`). Removed from the loot on 26 Nov 2026 (not in the files): guns m1897, taurus943 (`GUN_EXCLUDED`), ammo 22wmr,
   5 lasers, muzzle_brake_cthulhu, scopes 1866_4x/1873_6x/98k/retro_2x; new: stock_moe (Uncommon). No attachment is unrated any more.

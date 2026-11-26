@@ -14,7 +14,7 @@ The level names are written in Portuguese (Comum, Incomum, Raro, Épico, Lendár
 tools/gen_loot.py reads them.
 Usage: python3 -I tools/att_from_nbt.py <structures folder>           (dry run: prints what would change)
        python3 -I tools/att_from_nbt.py <structures folder> --write   (rewrites the two docs/*.json)
-The GUN_LEVELS block is only printed: paste it into tools/gen_loot.py."""
+The GUN_LEVELS and HEAL_LEVEL blocks are only printed: paste them into tools/gen_loot.py."""
 import glob, gzip, json, os, struct, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # project root: writes into docs/ from any folder
