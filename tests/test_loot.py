@@ -134,7 +134,8 @@ class Structure(unittest.TestCase):
             for kind, iid in re.findall(pattern, json.dumps(t)):
                 found += 1
                 self.assertIn(iid, known[kind], "%s: %s=%s missing from the catalog" % (name, kind, iid))
-        self.assertGreater(found, 400, "the internal ID search found almost nothing: broken pattern?")
+        # sanity check of the search pattern, not a correctness limit: 390 IDs on 26 Nov 2026 (was >400 before 12 items left the loot)
+        self.assertGreater(found, 300, "the internal ID search found almost nothing: broken pattern?")
 
     def test_all_36_amc_tables_overridden(self):
         """The 36 AMC tables (6 themes x 6 tiers, fixed list here) exist as junk.

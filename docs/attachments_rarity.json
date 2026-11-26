@@ -87,461 +87,416 @@
  {
   "id": "grip_cobra",
   "family": "grip",
-  "level": "Sem raridade"
+  "level": "Incomum"
  },
  {
   "id": "grip_magpul_afg",
   "family": "grip",
-  "level": "Sem raridade"
+  "level": "Incomum"
  },
  {
   "id": "grip_magpul_afg_2",
   "family": "grip",
-  "level": "Sem raridade"
+  "level": "Incomum"
  },
  {
   "id": "grip_osovets_black",
   "family": "grip",
-  "level": "Sem raridade"
+  "level": "Incomum"
  },
  {
   "id": "grip_rk0",
   "family": "grip",
-  "level": "Sem raridade"
+  "level": "Incomum"
  },
  {
   "id": "grip_rk1_b25u",
   "family": "grip",
-  "level": "Sem raridade"
+  "level": "Incomum"
  },
  {
   "id": "grip_rk6",
   "family": "grip",
-  "level": "Sem raridade"
+  "level": "Incomum"
  },
  {
   "id": "grip_se_5",
   "family": "grip",
-  "level": "Sem raridade"
+  "level": "Incomum"
  },
  {
   "id": "grip_td",
   "family": "grip",
-  "level": "Sem raridade"
+  "level": "Incomum"
  },
  {
   "id": "grip_troy",
   "family": "grip",
-  "level": "Sem raridade"
+  "level": "Incomum"
  },
  {
   "id": "grip_vertical_military",
   "family": "grip",
-  "level": "Sem raridade"
+  "level": "Incomum"
  },
  {
   "id": "grip_vertical_ranger",
   "family": "grip",
-  "level": "Sem raridade"
+  "level": "Incomum"
  },
  {
   "id": "grip_vertical_talon",
   "family": "grip",
-  "level": "Sem raridade"
- },
- {
-  "id": "laser_compact",
-  "family": "laser",
-  "level": "Sem raridade"
- },
- {
-  "id": "laser_lopro",
-  "family": "laser",
-  "level": "Sem raridade"
- },
- {
-  "id": "laser_ngal",
-  "family": "laser",
-  "level": "Sem raridade"
- },
- {
-  "id": "laser_nightstick",
-  "family": "laser",
-  "level": "Sem raridade"
- },
- {
-  "id": "laser_peq6",
-  "family": "laser",
-  "level": "Sem raridade"
+  "level": "Incomum"
  },
  {
   "id": "bayonet_6h3",
   "family": "muzzle",
-  "level": "Sem raridade"
+  "level": "Incomum"
  },
  {
   "id": "bayonet_m9",
   "family": "muzzle",
-  "level": "Sem raridade"
+  "level": "Incomum"
  },
  {
   "id": "deagle_golden_long_barrel",
   "family": "muzzle",
-  "level": "Sem raridade"
- },
- {
-  "id": "muzzle_brake_cthulhu",
-  "family": "muzzle",
-  "level": "Sem raridade"
+  "level": "Incomum"
  },
  {
   "id": "muzzle_brake_cyclone_d2",
   "family": "muzzle",
-  "level": "Sem raridade"
+  "level": "Incomum"
  },
  {
   "id": "muzzle_brake_mastiff_sg",
   "family": "muzzle",
-  "level": "Sem raridade"
+  "level": "Incomum"
  },
  {
   "id": "muzzle_brake_pioneer",
   "family": "muzzle",
-  "level": "Sem raridade"
+  "level": "Incomum"
  },
  {
   "id": "muzzle_brake_timeless50",
   "family": "muzzle",
-  "level": "Sem raridade"
+  "level": "Incomum"
  },
  {
   "id": "muzzle_brake_trex",
   "family": "muzzle",
-  "level": "Sem raridade"
+  "level": "Incomum"
  },
  {
   "id": "muzzle_choke_sg",
   "family": "muzzle",
-  "level": "Sem raridade"
+  "level": "Incomum"
  },
  {
   "id": "muzzle_compensator_trident",
   "family": "muzzle",
-  "level": "Sem raridade"
+  "level": "Incomum"
  },
  {
   "id": "muzzle_silencer_knight_qd",
   "family": "muzzle",
-  "level": "Raro"
+  "level": "Incomum"
  },
  {
   "id": "muzzle_silencer_mirage",
   "family": "muzzle",
-  "level": "Raro"
+  "level": "Incomum"
  },
  {
   "id": "muzzle_silencer_phantom_s1",
   "family": "muzzle",
-  "level": "Raro"
+  "level": "Incomum"
  },
  {
   "id": "muzzle_silencer_ptilopsis",
   "family": "muzzle",
-  "level": "Raro"
+  "level": "Incomum"
  },
  {
   "id": "muzzle_silencer_sg",
   "family": "muzzle",
-  "level": "Raro"
+  "level": "Incomum"
  },
  {
   "id": "muzzle_silencer_socom_rc1",
   "family": "muzzle",
-  "level": "Raro"
+  "level": "Incomum"
  },
  {
   "id": "muzzle_silencer_ursus",
   "family": "muzzle",
-  "level": "Raro"
+  "level": "Incomum"
  },
  {
   "id": "muzzle_silencer_vulture",
   "family": "muzzle",
-  "level": "Raro"
+  "level": "Incomum"
  },
  {
   "id": "muzzle_silencer_wraith",
   "family": "muzzle",
-  "level": "Raro"
- },
- {
-  "id": "scope_1866_4x",
-  "family": "scopes",
-  "level": "Sem raridade"
- },
- {
-  "id": "scope_1873_6x",
-  "family": "scopes",
-  "level": "Sem raridade"
- },
- {
-  "id": "scope_98k",
-  "family": "scopes",
-  "level": "Sem raridade"
+  "level": "Incomum"
  },
  {
   "id": "scope_acog_ta31",
   "family": "scopes",
-  "level": "Sem raridade"
+  "level": "Raro"
  },
  {
   "id": "scope_amg_10",
   "family": "scopes",
-  "level": "Sem raridade"
+  "level": "Épico"
  },
  {
   "id": "scope_c79",
   "family": "scopes",
-  "level": "Sem raridade"
+  "level": "Raro"
  },
  {
   "id": "scope_contender",
   "family": "scopes",
-  "level": "Sem raridade"
+  "level": "Incomum"
  },
  {
   "id": "scope_elcan_4x",
   "family": "scopes",
-  "level": "Sem raridade"
+  "level": "Raro"
  },
  {
   "id": "scope_hamr",
   "family": "scopes",
-  "level": "Sem raridade"
+  "level": "Raro"
  },
  {
   "id": "scope_lpvo_1_6",
   "family": "scopes",
-  "level": "Sem raridade"
+  "level": "Épico"
  },
  {
   "id": "scope_mk4ert",
   "family": "scopes",
-  "level": "Sem raridade"
+  "level": "Épico"
  },
  {
   "id": "scope_mk5hd",
   "family": "scopes",
-  "level": "Sem raridade"
+  "level": "Épico"
  },
  {
   "id": "scope_qmk152",
   "family": "scopes",
-  "level": "Sem raridade"
+  "level": "Raro"
  },
  {
   "id": "scope_reap_ir",
   "family": "scopes",
-  "level": "Sem raridade"
- },
- {
-  "id": "scope_retro_2x",
-  "family": "scopes",
-  "level": "Sem raridade"
+  "level": "Épico"
  },
  {
   "id": "scope_standard_8x",
   "family": "scopes",
-  "level": "Sem raridade"
+  "level": "Raro"
  },
  {
   "id": "scope_vudu",
   "family": "scopes",
-  "level": "Sem raridade"
+  "level": "Épico"
  },
  {
   "id": "scope_xl50",
   "family": "scopes",
-  "level": "Sem raridade"
+  "level": "Épico"
  },
  {
   "id": "scope_xm157",
   "family": "scopes",
-  "level": "Sem raridade"
+  "level": "Épico"
  },
  {
   "id": "sight_1p87",
   "family": "scopes",
-  "level": "Sem raridade"
+  "level": "Incomum"
  },
  {
   "id": "sight_552",
   "family": "scopes",
-  "level": "Sem raridade"
+  "level": "Incomum"
  },
  {
   "id": "sight_acro_pistol",
   "family": "scopes",
-  "level": "Sem raridade"
+  "level": "Comum"
  },
  {
   "id": "sight_acro_rifle",
   "family": "scopes",
-  "level": "Sem raridade"
+  "level": "Comum"
  },
  {
   "id": "sight_apm4s",
   "family": "scopes",
-  "level": "Sem raridade"
+  "level": "Incomum"
  },
  {
   "id": "sight_coyote",
   "family": "scopes",
-  "level": "Sem raridade"
+  "level": "Incomum"
  },
  {
   "id": "sight_deltapoint_pistol",
   "family": "scopes",
-  "level": "Sem raridade"
+  "level": "Incomum"
  },
  {
   "id": "sight_deltapoint_rifle",
   "family": "scopes",
-  "level": "Sem raridade"
+  "level": "Comum"
  },
  {
   "id": "sight_exp3",
   "family": "scopes",
-  "level": "Sem raridade"
+  "level": "Incomum"
  },
  {
   "id": "sight_fastfire_pistol",
   "family": "scopes",
-  "level": "Sem raridade"
+  "level": "Comum"
  },
  {
   "id": "sight_fastfire_rifle",
   "family": "scopes",
-  "level": "Sem raridade"
+  "level": "Comum"
  },
  {
   "id": "sight_infitac_fmp13",
   "family": "scopes",
-  "level": "Sem raridade"
+  "level": "Incomum"
  },
  {
   "id": "sight_okp7",
   "family": "scopes",
-  "level": "Sem raridade"
+  "level": "Incomum"
  },
  {
   "id": "sight_pk06_pistol",
   "family": "scopes",
-  "level": "Sem raridade"
+  "level": "Comum"
  },
  {
   "id": "sight_pk06_rifle",
   "family": "scopes",
-  "level": "Sem raridade"
+  "level": "Comum"
  },
  {
   "id": "sight_rmr_dot",
   "family": "scopes",
-  "level": "Sem raridade"
+  "level": "Comum"
  },
  {
   "id": "sight_sro_dot",
   "family": "scopes",
-  "level": "Sem raridade"
+  "level": "Comum"
  },
  {
   "id": "sight_srs_02",
   "family": "scopes",
-  "level": "Sem raridade"
+  "level": "Comum"
  },
  {
   "id": "sight_t1",
   "family": "scopes",
-  "level": "Sem raridade"
+  "level": "Incomum"
  },
  {
   "id": "sight_t2",
   "family": "scopes",
-  "level": "Sem raridade"
+  "level": "Incomum"
  },
  {
   "id": "sight_uh1",
   "family": "scopes",
-  "level": "Sem raridade"
+  "level": "Incomum"
  },
  {
   "id": "oem_stock_light",
   "family": "stock",
-  "level": "Sem raridade"
+  "level": "Incomum"
  },
  {
   "id": "oem_stock_removed",
   "family": "stock",
-  "level": "Sem raridade"
+  "level": "Incomum"
  },
  {
   "id": "oem_stock_tactical",
   "family": "stock",
-  "level": "Sem raridade"
+  "level": "Incomum"
  },
  {
   "id": "oem_stock_unfolded",
   "family": "stock",
-  "level": "Sem raridade"
+  "level": "Incomum"
  },
  {
   "id": "stock_ak12",
   "family": "stock",
-  "level": "Sem raridade"
+  "level": "Incomum"
  },
  {
   "id": "stock_carbon_bone_c5",
   "family": "stock",
-  "level": "Sem raridade"
+  "level": "Incomum"
  },
  {
   "id": "stock_heavy_ctr",
   "family": "stock",
-  "level": "Sem raridade"
+  "level": "Incomum"
  },
  {
   "id": "stock_hk_slim_line",
   "family": "stock",
-  "level": "Sem raridade"
+  "level": "Incomum"
  },
  {
   "id": "stock_m4ss",
   "family": "stock",
-  "level": "Sem raridade"
+  "level": "Incomum"
  },
  {
   "id": "stock_militech_b5",
   "family": "stock",
-  "level": "Sem raridade"
+  "level": "Incomum"
+ },
+ {
+  "id": "stock_moe",
+  "family": "stock",
+  "level": "Incomum"
  },
  {
   "id": "stock_psg",
   "family": "stock",
-  "level": "Sem raridade"
+  "level": "Incomum"
  },
  {
   "id": "stock_ripstock",
   "family": "stock",
-  "level": "Sem raridade"
+  "level": "Incomum"
  },
  {
   "id": "stock_sba3",
   "family": "stock",
-  "level": "Sem raridade"
+  "level": "Incomum"
  },
  {
   "id": "stock_tactical_ar",
   "family": "stock",
-  "level": "Sem raridade"
+  "level": "Incomum"
  }
 ]

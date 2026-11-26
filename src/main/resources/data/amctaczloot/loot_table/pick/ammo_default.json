@@ -29,30 +29,7 @@
               }
             }
           ],
-          "weight": 800
-        },
-        {
-          "type": "minecraft:item",
-          "name": "tacz:ammo",
-          "functions": [
-            {
-              "function": "minecraft:set_components",
-              "components": {
-                "minecraft:custom_data": {
-                  "AmmoId": "tacz:22wmr"
-                }
-              }
-            },
-            {
-              "function": "minecraft:set_count",
-              "count": {
-                "type": "minecraft:uniform",
-                "min": 26,
-                "max": 53
-              }
-            }
-          ],
-          "weight": 1600
+          "weight": 400
         },
         {
           "type": "minecraft:item",
@@ -75,7 +52,7 @@
               }
             }
           ],
-          "weight": 200
+          "weight": 400
         },
         {
           "type": "minecraft:item",
@@ -121,7 +98,7 @@
               }
             }
           ],
-          "weight": 200
+          "weight": 400
         },
         {
           "type": "minecraft:item",
@@ -144,7 +121,7 @@
               }
             }
           ],
-          "weight": 400
+          "weight": 200
         },
         {
           "type": "minecraft:item",
@@ -213,7 +190,7 @@
               }
             }
           ],
-          "weight": 400
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -236,7 +213,7 @@
               }
             }
           ],
-          "weight": 1600
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -282,7 +259,7 @@
               }
             }
           ],
-          "weight": 200
+          "weight": 400
         },
         {
           "type": "minecraft:item",
@@ -305,7 +282,7 @@
               }
             }
           ],
-          "weight": 200
+          "weight": 400
         },
         {
           "type": "minecraft:item",
@@ -351,7 +328,7 @@
               }
             }
           ],
-          "weight": 400
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -397,7 +374,7 @@
               }
             }
           ],
-          "weight": 400
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -420,7 +397,7 @@
               }
             }
           ],
-          "weight": 400
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -489,7 +466,7 @@
               }
             }
           ],
-          "weight": 800
+          "weight": 400
         },
         {
           "type": "minecraft:item",

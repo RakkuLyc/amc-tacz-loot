@@ -35,13 +35,18 @@ nothing from the mod. The history of every decision (13 to 18 Nov 2026) is in `d
   (house; category Common) (the category of the food is a label only, `FOOD[...]["level"]`, no weight); workshop tools 1.0/1.0/0.05%; backpacks 1 in 20.8/32/51.2/72/91.2 (upgrades 1 in 26 to 79) and flashlights 1 in 10/16/16 (houses). Barrels:
   per-item chances halved, except backpacks (same as chests); guns/ammo/attachments much rarer (RATES).
 - Gun rarity: 7 categories (`GUN_CAT_ONE_IN`) x 5 levels (`GUN_LEVELS`, `LEVEL_W` 16/8/4/2/1). Calibers by level
-  (`docs/ammo_rarity.json`, `AMMO_LEVEL_W`, .50 BMG moved to Epic and 40mm to Rare, 21-30 rounds for the .50 BMG; no Legendary ammo left); attachments by level (109 items,
+  (`docs/ammo_rarity.json`, `AMMO_LEVEL_W`, 22 calibers, .50 BMG 21-30 rounds; no Legendary ammo); attachments by level (100 items,
   `docs/attachments_rarity.json`, `ATT_LEVEL_W`). Guns spawn with half a magazine (minigun 0).
 - The level names in the data stay in Portuguese (Comum, Incomum, Raro, Épico, Lendário, Mítico, Sem raridade =
   Common, Uncommon, Rare, Epic, Legendary, Mythic, unrated): the generator reads them from `docs/*.json`.
-- The user's source `.nbt` structures (for `tools/att_from_nbt.py`) no longer exist anywhere (searched the whole disk and both
-  trash bins on 19 Nov 2026; the user has no backup). `docs/ammo_rarity.json` and `docs/attachments_rarity.json` are the only
-  copies (safe in git): to change a level, edit the JSON directly. The normal path of `att_from_nbt.py` was never re-tested.
+- **Source of the levels (26 Nov 2026):** the user's rarity structures (concrete color above each chest; a DOUBLE chest counts
+  as one block) are in `~/.local/share/ElyPrismLauncher/instances/MAZ_2.0.0/minecraft/saves/Loot eu/generated/minecraft/structures/`
+  (`pistols rifles shotguns smgs snipers machinegun heavy ammo attachments miras`; `cura` and `base` hold the healing items and the
+  color legend). `python3 -I tools/att_from_nbt.py <folder>` is a dry run (prints the diff and the `GUN_LEVELS` block); `--write`
+  rewrites `docs/ammo_rarity.json` and `docs/attachments_rarity.json`. The `.nbt` are NOT in the repository (a copy was lost once on
+  19 Nov 2026; the JSON are the fallback). New color `blue_concrete` = a level between Rare and Epic, only in `cura.nbt` (healing
+  levels not applied yet). Removed from the loot on 26 Nov 2026 (not in the files): guns m1897, taurus943 (`GUN_EXCLUDED`), ammo 22wmr,
+  5 lasers, muzzle_brake_cthulhu, scopes 1866_4x/1873_6x/98k/retro_2x; new: stock_moe (Uncommon). No attachment is unrated any more.
 - **Pre-release review (18 Nov 2026)**, branch `revisao-pre-lancamento`, not merged or pushed: bugs fixed (RCON reading
   of long replies, sampler with exact counts, tools writing `docs/` from any folder), automated tests, Gradle
   distribution checksum, dead code removed, `gen_loot.py` reorganized and translated, containers re-measured with AMC

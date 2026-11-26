@@ -713,3 +713,19 @@ Lendario de municao de 1/134 para 1/100 baus".)
   barrels half). The 128 generated files are identical (`git status` shows no change in `src/`); `python3 -m unittest` OK (9).
 - Remark given to the user: the Rare milk (1 in 25) is far more common than the other Rare items (backpack 1 in 51.2, the 13 Rare
   attachments 1 in 981); the label does not match the chance.
+
+## 26 Nov 2026 — guns, ammo and attachments reclassified from the user's structures
+- User's files (world "Loot eu", `.../structures/`): `pistols rifles shotguns smgs snipers machinegun heavy ammo attachments` (+ `miras`, which
+  the user did not list but holds the 36 sights/scopes; included on the user's answer). Same concrete-color rule; user's clarification:
+  the two chests of a double chest are ONE block (the concrete above either counts for both), so the 20 grips/stocks that looked
+  without concrete are Uncommon like the rest of that block. No item is unrated any more.
+- Result: 31 of 68 guns, 12 of 22 calibers and 82 of 100 attachments changed level (the 49 changes copied from the Personal repository
+  earlier the same day were overwritten). Rifles and snipers have no Legendary left (only m1014 and the minigun). Category chances
+  (`GUN_CAT_ONE_IN`), `RATES`, stacks and amounts did NOT change: only `pick/gun_default`, `pick/ammo_default` and `pick/att` changed.
+- Removed from the loot (user's choice, because they are not in the files): guns m1897 and taurus943 (new `GUN_EXCLUDED`; taurus943 was
+  the only user of 22wmr, so the caliber left too), 5 lasers, muzzle_brake_cthulhu, scopes 1866_4x, 1873_6x, 98k, retro_2x. Added: stock_moe (Uncommon).
+- `tools/att_from_nbt.py` rewritten for the new files: dry run by default, `--write`, double chests, stops on an unknown color (the new
+  `blue_concrete`) or an id outside the catalog. `tests/test_loot.py`: the ID-search sanity check lowered from >400 to >300 (390 IDs now).
+- Check: the generator and the `.nbt` give identical levels and weights (68 guns, 22 calibers, 100 attachments); `python3 -m unittest` OK (9).
+  Not tested in game.
+- Pending (step B): healing levels (`cura.nbt`, with the new blue level) and the user's decision about how a level maps to a chance.

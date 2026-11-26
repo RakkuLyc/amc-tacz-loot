@@ -1,15 +1,11 @@
 [
  {
   "id": "12g",
-  "level": "Incomum"
- },
- {
-  "id": "22wmr",
-  "level": "Comum"
+  "level": "Raro"
  },
  {
   "id": "300blk",
-  "level": "Épico"
+  "level": "Raro"
  },
  {
   "id": "308",
@@ -17,11 +13,11 @@
  },
  {
   "id": "30_06",
-  "level": "Épico"
+  "level": "Raro"
  },
  {
   "id": "338",
-  "level": "Raro"
+  "level": "Épico"
  },
  {
   "id": "357mag",
@@ -33,11 +29,11 @@
  },
  {
   "id": "45_70",
-  "level": "Raro"
+  "level": "Incomum"
  },
  {
   "id": "45acp",
-  "level": "Comum"
+  "level": "Incomum"
  },
  {
   "id": "46x30",
@@ -45,11 +41,11 @@
  },
  {
   "id": "500mag",
-  "level": "Épico"
+  "level": "Raro"
  },
  {
   "id": "50ae",
-  "level": "Épico"
+  "level": "Raro"
  },
  {
   "id": "50bmg",
@@ -57,7 +53,7 @@
  },
  {
   "id": "545x39",
-  "level": "Raro"
+  "level": "Incomum"
  },
  {
   "id": "556x45",
@@ -65,11 +61,11 @@
  },
  {
   "id": "57x28",
-  "level": "Raro"
+  "level": "Incomum"
  },
  {
   "id": "58x42",
-  "level": "Raro"
+  "level": "Incomum"
  },
  {
   "id": "762x39",
@@ -81,7 +77,7 @@
  },
  {
   "id": "792x57",
-  "level": "Incomum"
+  "level": "Raro"
  },
  {
   "id": "9mm",

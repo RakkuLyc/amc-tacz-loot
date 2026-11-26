@@ -462,81 +462,6 @@
               "function": "minecraft:set_components",
               "components": {
                 "minecraft:custom_data": {
-                  "AttachmentId": "tacz:laser_compact"
-                }
-              }
-            }
-          ],
-          "weight": 800
-        },
-        {
-          "type": "minecraft:item",
-          "name": "tacz:attachment",
-          "functions": [
-            {
-              "function": "minecraft:set_components",
-              "components": {
-                "minecraft:custom_data": {
-                  "AttachmentId": "tacz:laser_lopro"
-                }
-              }
-            }
-          ],
-          "weight": 800
-        },
-        {
-          "type": "minecraft:item",
-          "name": "tacz:attachment",
-          "functions": [
-            {
-              "function": "minecraft:set_components",
-              "components": {
-                "minecraft:custom_data": {
-                  "AttachmentId": "tacz:laser_ngal"
-                }
-              }
-            }
-          ],
-          "weight": 800
-        },
-        {
-          "type": "minecraft:item",
-          "name": "tacz:attachment",
-          "functions": [
-            {
-              "function": "minecraft:set_components",
-              "components": {
-                "minecraft:custom_data": {
-                  "AttachmentId": "tacz:laser_nightstick"
-                }
-              }
-            }
-          ],
-          "weight": 800
-        },
-        {
-          "type": "minecraft:item",
-          "name": "tacz:attachment",
-          "functions": [
-            {
-              "function": "minecraft:set_components",
-              "components": {
-                "minecraft:custom_data": {
-                  "AttachmentId": "tacz:laser_peq6"
-                }
-              }
-            }
-          ],
-          "weight": 800
-        },
-        {
-          "type": "minecraft:item",
-          "name": "tacz:attachment",
-          "functions": [
-            {
-              "function": "minecraft:set_components",
-              "components": {
-                "minecraft:custom_data": {
                   "AttachmentId": "tacz:bayonet_6h3"
                 }
               }
@@ -568,21 +493,6 @@
               "components": {
                 "minecraft:custom_data": {
                   "AttachmentId": "tacz:deagle_golden_long_barrel"
-                }
-              }
-            }
-          ],
-          "weight": 800
-        },
-        {
-          "type": "minecraft:item",
-          "name": "tacz:attachment",
-          "functions": [
-            {
-              "function": "minecraft:set_components",
-              "components": {
-                "minecraft:custom_data": {
-                  "AttachmentId": "tacz:muzzle_brake_cthulhu"
                 }
               }
             }
@@ -707,7 +617,7 @@
               }
             }
           ],
-          "weight": 400
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -722,7 +632,7 @@
               }
             }
           ],
-          "weight": 400
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -737,7 +647,7 @@
               }
             }
           ],
-          "weight": 400
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -752,7 +662,7 @@
               }
             }
           ],
-          "weight": 400
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -767,7 +677,7 @@
               }
             }
           ],
-          "weight": 400
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -782,7 +692,7 @@
               }
             }
           ],
-          "weight": 400
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -797,7 +707,7 @@
               }
             }
           ],
-          "weight": 400
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -812,7 +722,7 @@
               }
             }
           ],
-          "weight": 400
+          "weight": 800
         },
         {
           "type": "minecraft:item",
@@ -823,51 +733,6 @@
               "components": {
                 "minecraft:custom_data": {
                   "AttachmentId": "tacz:muzzle_silencer_wraith"
-                }
-              }
-            }
-          ],
-          "weight": 400
-        },
-        {
-          "type": "minecraft:item",
-          "name": "tacz:attachment",
-          "functions": [
-            {
-              "function": "minecraft:set_components",
-              "components": {
-                "minecraft:custom_data": {
-                  "AttachmentId": "tacz:scope_1866_4x"
-                }
-              }
-            }
-          ],
-          "weight": 800
-        },
-        {
-          "type": "minecraft:item",
-          "name": "tacz:attachment",
-          "functions": [
-            {
-              "function": "minecraft:set_components",
-              "components": {
-                "minecraft:custom_data": {
-                  "AttachmentId": "tacz:scope_1873_6x"
-                }
-              }
-            }
-          ],
-          "weight": 800
-        },
-        {
-          "type": "minecraft:item",
-          "name": "tacz:attachment",
-          "functions": [
-            {
-              "function": "minecraft:set_components",
-              "components": {
-                "minecraft:custom_data": {
-                  "AttachmentId": "tacz:scope_98k"
                 }
               }
             }
@@ -887,7 +752,7 @@
               }
             }
           ],
-          "weight": 800
+          "weight": 400
         },
         {
           "type": "minecraft:item",
@@ -902,7 +767,7 @@
               }
             }
           ],
-          "weight": 800
+          "weight": 200
         },
         {
           "type": "minecraft:item",
@@ -917,7 +782,7 @@
               }
             }
           ],
-          "weight": 800
+          "weight": 400
         },
         {
           "type": "minecraft:item",
@@ -947,7 +812,7 @@
               }
             }
           ],
-          "weight": 800
+          "weight": 400
         },
         {
           "type": "minecraft:item",
@@ -962,7 +827,7 @@
               }
             }
           ],
-          "weight": 800
+          "weight": 400
         },
         {
           "type": "minecraft:item",
@@ -977,7 +842,7 @@
               }
             }
           ],
-          "weight": 800
+          "weight": 200
         },
         {
           "type": "minecraft:item",
@@ -992,7 +857,7 @@
               }
             }
           ],
-          "weight": 800
+          "weight": 200
         },
         {
           "type": "minecraft:item",
@@ -1007,7 +872,7 @@
               }
             }
           ],
-          "weight": 800
+          "weight": 200
         },
         {
           "type": "minecraft:item",
@@ -1022,7 +887,7 @@
               }
             }
           ],
-          "weight": 800
+          "weight": 400
         },
         {
           "type": "minecraft:item",
@@ -1037,22 +902,7 @@
               }
             }
           ],
-          "weight": 800
-        },
-        {
-          "type": "minecraft:item",
-          "name": "tacz:attachment",
-          "functions": [
-            {
-              "function": "minecraft:set_components",
-              "components": {
-                "minecraft:custom_data": {
-                  "AttachmentId": "tacz:scope_retro_2x"
-                }
-              }
-            }
-          ],
-          "weight": 800
+          "weight": 200
         },
         {
           "type": "minecraft:item",
@@ -1067,7 +917,7 @@
               }
             }
           ],
-          "weight": 800
+          "weight": 400
         },
         {
           "type": "minecraft:item",
@@ -1082,7 +932,7 @@
               }
             }
           ],
-          "weight": 800
+          "weight": 200
         },
         {
           "type": "minecraft:item",
@@ -1097,7 +947,7 @@
               }
             }
           ],
-          "weight": 800
+          "weight": 200
         },
         {
           "type": "minecraft:item",
@@ -1112,7 +962,7 @@
               }
             }
           ],
-          "weight": 800
+          "weight": 200
         },
         {
           "type": "minecraft:item",
@@ -1157,7 +1007,7 @@
               }
             }
           ],
-          "weight": 800
+          "weight": 1600
         },
         {
           "type": "minecraft:item",
@@ -1172,7 +1022,7 @@
               }
             }
           ],
-          "weight": 800
+          "weight": 1600
         },
         {
           "type": "minecraft:item",
@@ -1232,7 +1082,7 @@
               }
             }
           ],
-          "weight": 800
+          "weight": 1600
         },
         {
           "type": "minecraft:item",
@@ -1262,7 +1112,7 @@
               }
             }
           ],
-          "weight": 800
+          "weight": 1600
         },
         {
           "type": "minecraft:item",
@@ -1277,7 +1127,7 @@
               }
             }
           ],
-          "weight": 800
+          "weight": 1600
         },
         {
           "type": "minecraft:item",
@@ -1322,7 +1172,7 @@
               }
             }
           ],
-          "weight": 800
+          "weight": 1600
         },
         {
           "type": "minecraft:item",
@@ -1337,7 +1187,7 @@
               }
             }
           ],
-          "weight": 800
+          "weight": 1600
         },
         {
           "type": "minecraft:item",
@@ -1352,7 +1202,7 @@
               }
             }
           ],
-          "weight": 800
+          "weight": 1600
         },
         {
           "type": "minecraft:item",
@@ -1367,7 +1217,7 @@
               }
             }
           ],
-          "weight": 800
+          "weight": 1600
         },
         {
           "type": "minecraft:item",
@@ -1382,7 +1232,7 @@
               }
             }
           ],
-          "weight": 800
+          "weight": 1600
         },
         {
           "type": "minecraft:item",
@@ -1573,6 +1423,21 @@
               "components": {
                 "minecraft:custom_data": {
                   "AttachmentId": "tacz:stock_militech_b5"
+                }
+              }
+            }
+          ],
+          "weight": 800
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:stock_moe"
                 }
               }
             }
