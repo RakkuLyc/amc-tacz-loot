@@ -72,7 +72,8 @@ Chances below are **per container, at Luck 0**. "Hard" containers are the AMC co
   high Luck. The `/loot` console command does not apply Luck.
 
 ## Rarity display (client only)
-Every item the mod can drop has one of 7 rarity levels (Comum, Incomum, Raro, Muito raro, Épico, Lendário, Mítico). The player's
+Every item the mod can drop has one of 7 rarity levels (Common, Uncommon, Rare, Very Rare, Epic, Legendary, Mythic; shown in the game
+language: English and Brazilian Portuguese are included, other languages fall back to English). The player's
 game shows it: the tooltip has a line "Rarity: X" (pt_br: "Raridade: X") under the item name and a border in the level color.
 Coloring the inventory slots and the hotbar is planned. It only needs the mod on the client; a dedicated server does not load it.
 It is not configurable.

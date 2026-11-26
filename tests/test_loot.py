@@ -227,8 +227,20 @@ class Rarity(unittest.TestCase):
             return g["levels"].get(cd.get(g["key"]))
         return self.R["items"].get(name)
 
+    def test_level_names_are_translated(self):
+        """The player sees the level name from the language files, never the Portuguese name of the data."""
+        en = load(os.path.join(ASSETS, G.MOD, "lang/en_us.json"))
+        pt = load(os.path.join(ASSETS, G.MOD, "lang/pt_br.json"))
+        for l in self.R["levels"]:
+            k = "rarity.amctaczloot.level." + l["id"]
+            self.assertIn(k, en)
+            self.assertIn(k, pt)
+        self.assertEqual([en["rarity.amctaczloot.level." + i] for i in G.LEVEL_IDS],
+                         ["Common", "Uncommon", "Rare", "Very Rare", "Epic", "Legendary", "Mythic"])
+
     def test_levels_table(self):
         self.assertEqual([l["name"] for l in self.R["levels"]], list(G.LEVEL_NAMES))
+        self.assertEqual([l["id"] for l in self.R["levels"]], list(G.LEVEL_IDS))
         for l in self.R["levels"]:
             self.assertRegex(l["color"], r"^[0-9A-F]{6}$")
         n = len(self.R["levels"])

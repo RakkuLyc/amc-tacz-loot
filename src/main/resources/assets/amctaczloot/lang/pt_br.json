@@ -1,3 +1,10 @@
 {
-  "tooltip.amctaczloot.rarity": "Raridade: %s"
+  "tooltip.amctaczloot.rarity": "Raridade: %s",
+  "rarity.amctaczloot.level.common": "Comum",
+  "rarity.amctaczloot.level.uncommon": "Incomum",
+  "rarity.amctaczloot.level.rare": "Raro",
+  "rarity.amctaczloot.level.very_rare": "Muito raro",
+  "rarity.amctaczloot.level.epic": "Épico",
+  "rarity.amctaczloot.level.legendary": "Lendário",
+  "rarity.amctaczloot.level.mythic": "Mítico"
 }

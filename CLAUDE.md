@@ -99,6 +99,9 @@ nothing from the mod. The history of every decision (13 to 18 Nov 2026) is in `d
 - Known unrelated warning: `Couldn't load tag minecraft:placeable ... tacz:blood_strike_1`.
 
 ## Visual rarity (client-only Java; stage 2 of 5 done, 26 Nov 2026)
+- Level names the PLAYER sees come from `assets/amctaczloot/lang/*.json` (`rarity.amctaczloot.level.<id>`, ids in `LEVEL_IDS`: common, uncommon, rare,
+  very_rare, epic, legendary, mythic; en_us is the fallback, pt_br included). The Portuguese names stay only as keys in the data/generator (user's fix, 26 Nov 2026:
+  the public release must not show Portuguese names in an English game). Any new level or language needs the lang keys (a test checks en_us and pt_br).
 - `AmcTaczLootClient` (entry point, client only), `RarityData` (reads `rarity.json` on every resource reload, `RarityData.of(stack)` = level or
   null), `Rarity` (name + color). Stage 2 = tooltip line "Raridade: X" (`assets/amctaczloot/lang/`, `tooltip.amctaczloot.rarity`) below the item name and
   the tooltip border in the level color (gradient to 60% brightness). Missing/broken `rarity.json`: one log warning, no colors, no crash.

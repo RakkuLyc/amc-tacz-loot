@@ -98,6 +98,9 @@ LEVEL_W = dict(Comum=16, Incomum=8, Raro=4, Épico=2, Lendário=1)   # Common, U
 # official Minecraft dye-concrete colors, the same ones the user used above the chests in his structures. Names in Portuguese,
 # as in the data. Used only by the client-side slot colors (rarity_map).
 LEVEL_NAMES = ("Comum", "Incomum", "Raro", "Muito raro", "Épico", "Lendário", "Mítico")
+# Stable ids of the levels (same order): the client shows the name through the language files (rarity.amctaczloot.level.<id>), so the
+# player sees it in the game language (English by default); `LEVEL_NAMES` (Portuguese) stay the keys of the data.
+LEVEL_IDS = ("common", "uncommon", "rare", "very_rare", "epic", "legendary", "mythic")
 LEVEL_COLORS = ("9D9D97", "80C71F", "3AB3DA", "3C44AA", "C74EBD", "FED83D", "F9801D")
 GUN_LEVELS = {
     "pistol": dict(Comum="glock_17 cz75", Incomum="b93r m1911 lonetrail m9a4 tec_9", Raro="p320 rhino357 hk_mk23", Épico="deagle deagle_golden timeless50 taurus500"),
@@ -774,7 +777,7 @@ def rarity_map():
     for f in LEVEL_FAMILIES.values():
         for i, (lv, _) in f["items"].items():
             items["%s:%s" % (f["mod"], i)] = idx[lv]
-    return {"levels": [{"name": n, "color": c} for n, c in zip(LEVEL_NAMES, LEVEL_COLORS)],
+    return {"levels": [{"id": i, "name": n, "color": c} for i, n, c in zip(LEVEL_IDS, LEVEL_NAMES, LEVEL_COLORS)],
             "generic": generic, "items": dict(sorted(items.items()))}
 
 

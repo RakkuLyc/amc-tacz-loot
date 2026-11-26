@@ -90,7 +90,7 @@ public final class RarityData extends SimplePreparableReloadListener<RarityData.
             List<Rarity> levels = new java.util.ArrayList<>();
             for (JsonElement e : root.getAsJsonArray("levels")) {
                 JsonObject l = e.getAsJsonObject();
-                levels.add(new Rarity(l.get("name").getAsString(), 0xFF000000 | Integer.parseInt(l.get("color").getAsString(), 16)));
+                levels.add(new Rarity(l.get("id").getAsString(), 0xFF000000 | Integer.parseInt(l.get("color").getAsString(), 16)));
             }
             Map<String, Generic> generic = new HashMap<>();
             for (Map.Entry<String, JsonElement> e : root.getAsJsonObject("generic").entrySet()) {

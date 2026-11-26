@@ -773,3 +773,7 @@ Lendario de municao de 1/134 para 1/100 baus".)
   flint and steel or the netherite pickaxe (the client cannot tell a looted bread from a farmed one, so every one in the game would show a rarity). Their
   `level` in FOOD/TOOLS stays as a label only. `rarity.json` now has 20 own-id items; test `test_no_vanilla_item_has_a_rarity` added (13 tests).
   Other options offered and not chosen: keep them; mark looted items through `custom_data` (the looted bread would stop stacking with normal bread).
+- Fix (user's test with the game in English, 26 Nov 2026): the tooltip said "Rarity: Épico" (label in English, level name in Portuguese). Now `rarity.json` levels have an
+  `id` (`LEVEL_IDS`) and the client shows `Component.translatable("rarity.amctaczloot.level.<id>")`; `en_us` = Common, Uncommon, Rare, Very Rare, Epic, Legendary, Mythic;
+  `pt_br` = the old names. Other languages fall back to en_us (Minecraft default). Test `test_level_names_are_translated` (14 tests). The Portuguese names remain the
+  keys of the data (`docs/*.json`, generator) and are not shown to the player.
