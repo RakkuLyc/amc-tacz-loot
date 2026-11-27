@@ -838,3 +838,8 @@ Lendario de municao de 1/134 para 1/100 baus".)
 ## 26 Nov 2026 — melee weapons rarer by level
 - User's request: melee chance 1 in N chests per level: incomum 50, raro 82, épico 124, lendário 180. Only Incomum (dagger, karambit) and Raro (baseball bat) exist in this repository: the bat goes from 1 in 72
   to **1 in 82** (building chest 1.39% -> 1.22%; barrels half); Épico and Lendário only exist in the Personal repository (katanas) and were applied there.
+
+## 27 Nov 2026 — pharmacy healing by level
+- User's request: healing in the pharmacy "1 in N barrels" by level: Comum 21, Incomum 25, Raro 25, Muito raro 27, Épico 50, Lendário 58; chests twice as likely ("rarity reduced by half": chest = 1 in N/2, i.e. 10.5 / 12.5 / 12.5 / 13.5 / 25 / 29).
+  Replaces the values frozen since 17 Nov 2026 (`HEAL_PHARMACY_FIXED`, removed): 4.0% to 15% per item, set item by item (plaster 15%, most 9.2%, down to 4.0%), not by level. New table `HEAL_PHARMACY_BARREL_ONE_IN` in `gen_loot.py`; the barrel multiplier (x0.5) is the generic one.
+  Effect in the chest (before -> now): Comum 1 in 10.9 -> 10.5 (plaster 1 in 6.7 -> 10.5, rarer); Incomum 1 in 11 -> 12.5; Raro 1 in 12 -> 12.5; Muito raro 1 in 12.5/14.3 -> 13.5; morphine 1 in 12.2 -> 25; surv12 25 -> 25; morphine injector 25 -> 29. Exact values checked with the table calculator.

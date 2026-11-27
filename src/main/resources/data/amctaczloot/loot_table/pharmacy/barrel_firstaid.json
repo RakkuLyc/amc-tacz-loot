@@ -23,13 +23,13 @@
               }
             }
           ],
-          "weight": 7500,
-          "quality": 1875
+          "weight": 4762,
+          "quality": 1190
         },
         {
           "type": "minecraft:empty",
-          "weight": 92500,
-          "quality": -1875
+          "weight": 95238,
+          "quality": -1190
         }
       ],
       "bonus_rolls": 0.0
@@ -50,13 +50,13 @@
               }
             }
           ],
-          "weight": 4600,
-          "quality": 1150
+          "weight": 4762,
+          "quality": 1190
         },
         {
           "type": "minecraft:empty",
-          "weight": 95400,
-          "quality": -1150
+          "weight": 95238,
+          "quality": -1190
         }
       ],
       "bonus_rolls": 0.0
@@ -68,13 +68,13 @@
           "type": "minecraft:item",
           "name": "firstaid:adrenaline_injector",
           "functions": [],
-          "weight": 4600,
-          "quality": 1150
+          "weight": 4762,
+          "quality": 1190
         },
         {
           "type": "minecraft:empty",
-          "weight": 95400,
-          "quality": -1150
+          "weight": 95238,
+          "quality": -1190
         }
       ],
       "bonus_rolls": 0.0
@@ -86,13 +86,13 @@
           "type": "minecraft:item",
           "name": "firstaid:painkillers",
           "functions": [],
-          "weight": 4600,
-          "quality": 1150
+          "weight": 4762,
+          "quality": 1190
         },
         {
           "type": "minecraft:empty",
-          "weight": 95400,
-          "quality": -1150
+          "weight": 95238,
+          "quality": -1190
         }
       ],
       "bonus_rolls": 0.0
@@ -104,13 +104,13 @@
           "type": "minecraft:item",
           "name": "firstaid:morphine",
           "functions": [],
-          "weight": 4100,
-          "quality": 1025
+          "weight": 2000,
+          "quality": 500
         },
         {
           "type": "minecraft:empty",
-          "weight": 95900,
-          "quality": -1025
+          "weight": 98000,
+          "quality": -500
         }
       ],
       "bonus_rolls": 0.0
@@ -122,13 +122,13 @@
           "type": "minecraft:item",
           "name": "firstaid:defibrillator",
           "functions": [],
-          "weight": 4100,
-          "quality": 1025
+          "weight": 4000,
+          "quality": 1000
         },
         {
           "type": "minecraft:empty",
-          "weight": 95900,
-          "quality": -1025
+          "weight": 96000,
+          "quality": -1000
         }
       ],
       "bonus_rolls": 0.0
@@ -140,13 +140,13 @@
           "type": "minecraft:item",
           "name": "firstaid:morphine_injector",
           "functions": [],
-          "weight": 2000,
-          "quality": 500
+          "weight": 1724,
+          "quality": 431
         },
         {
           "type": "minecraft:empty",
-          "weight": 98000,
-          "quality": -500
+          "weight": 98276,
+          "quality": -431
         }
       ],
       "bonus_rolls": 0.0

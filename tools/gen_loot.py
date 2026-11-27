@@ -38,7 +38,7 @@ MOD = "amctaczloot"
 # NUMBERS (everything that can be tuned lives here, down to the "=" line at the end of the block).
 #
 # Two ways of writing a chance, matching how the user gave the numbers (both stay in use):
-#   - in ‰ (per mille) per container, at Luck 0: 92 = 9.2%    -> RATES, HEAL_PHARMACY_FIXED, FOOD, GEAR, TOOLS
+#   - in ‰ (per mille) per container, at Luck 0: 92 = 9.2%    -> RATES, FOOD, GEAR, TOOLS
 #   - "1 in N" chests: 14 = 1/14 = 7.1%                       -> GUN_CAT_ONE_IN, AMMO_BOX, LEVEL_FAMILIES
 # In the RATES categories the rest (1000 - sum) is the `empty` entry: the container gets nothing from that category.
 # =====================================================================================================================
@@ -151,7 +151,7 @@ ATT_LEVEL_W = {"Comum": 16, "Incomum": 8, "Raro": 4, "Épico": 2, "Lendário": 1
 # HEALING BY LEVEL (LesRaisins and First Aid; user, 26 Nov 2026, from his structure cura.nbt: concrete color above each
 # chest). Each item is an INDEPENDENT draw with its own chance, "1 in N" chests, by LEVEL (like the melee weapons: no shared
 # weight, an item's chance does not depend on the others). Same table for LesRaisins and First Aid, the same in every theme and
-# container type (barrels: x BARREL_ITEM_MULT), except the pharmacy (HEAL_PHARMACY_FIXED, kept as it was). The level of each
+# container type (barrels: x BARREL_ITEM_MULT), except the pharmacy (HEAL_PHARMACY_BARREL_ONE_IN). The level of each
 # item comes from cura.nbt (tools/att_from_nbt.py prints HEAL_LEVEL); blue_concrete = "Muito raro", a level between Raro and Épico.
 # Before (until 26 Nov 2026) the chance of each item was typed by hand in ‰ (history of the old values in docs/HISTORY.md).
 # Comum/Incomum keep the EXACT old values (4.6% and 2.3%); Raro 1 in 70 (user's proposal), Muito raro 1 in 100, Épico 1 in 200,
@@ -164,13 +164,10 @@ HEAL_LEVEL = dict(
             defibrillator="Raro", morphine_injector="Lendário"))
 # Themes WITHOUT healing items (LesRaisins and First Aid), user's request on 16 Nov 2026. Condensed milk (food) stays.
 HEAL_EXCLUDED_THEMES = ("workshop", "gas_station", "police_station")
-# PHARMACY "as it is" (user's request): values FROZEN at the numbers from before the reclassification and the factors
-# (‰).
-HEAL_PHARMACY_FIXED = dict(
-    lr=dict(vaseline=92, ibuprofen=92, amoxycillin=92, goldenstar=92, blood_pack=90, carfak=85, ai2=80, cms=70,
-            surv12=40),
-    fa=dict(plaster=150, bandage=92, adrenaline_injector=92, painkillers=92, morphine=82, defibrillator=82,
-            morphine_injector=40))
+# PHARMACY, healing BY LEVEL (user, 27 Nov 2026; before: the values frozen from before the reclassification, up to 15% per item):
+# "1 in N BARRELS" per item, by level; the chest is twice as likely (N x BARREL_ITEM_MULT, i.e. 1 in N/2: "the chests have the rarity
+# reduced by half"). Same table for LesRaisins and First Aid. Barrels and hard barrels = 1 in N; chests and hard chests = 1 in N/2.
+HEAL_PHARMACY_BARREL_ONE_IN = {"Comum": 21, "Incomum": 25, "Raro": 25, "Muito raro": 27, "Épico": 50, "Lendário": 58}
 
 # FOOD: chance per container (‰) and amount; themes=None = every theme. Bread is vanilla (an explicit exception from the
 # user) and only in houses. 17 Nov 2026: milk 8% -> 4%, bread 20% -> 16% and 4-12 -> 1-5 (chest; barrel = half).
@@ -181,7 +178,7 @@ FOOD = dict(condensed_milk=dict(p=40, lo=1, hi=3, themes=("building", "house"), 
 
 # FIRST AID (optional; separate table with neoforge:mod_loaded): chance of EACH item by LEVEL (HEAL_LEVEL["fa"], HEAL_ONE_IN
 # above; before 26 Nov 2026 typed by hand: plaster 7.5% "very common", bandage/adrenaline/painkillers 4.6%, defibrillator 2.1%,
-# morphine 1.0%, morphine injector 0.5%). The pharmacy keeps the frozen HEAL_PHARMACY_FIXED values.
+# morphine 1.0%, morphine injector 0.5%). The pharmacy has its own table by level (HEAL_PHARMACY_BARREL_ONE_IN, 27 Nov 2026).
 # amount per stack (user's request: plaster 4-14 and bandage 2-10; the max stack of both in First Aid is 16)
 FA_COUNT = dict(plaster=(4, 14), bandage=(2, 10), painkillers=(1, 1), morphine=(1, 1), morphine_injector=(1, 1),
                 adrenaline_injector=(1, 1), defibrillator=(1, 1))
@@ -520,7 +517,7 @@ def item_chances(theme, tier="chest"):
     Pharmacy: healing with fixed values; barrels: x BARREL_ITEM_MULT."""
     out = []
     for i, lv in ({} if theme in HEAL_EXCLUDED_THEMES else HEAL_LEVEL["lr"]).items():
-        v = HEAL_PHARMACY_FIXED["lr"][i] if theme == "pharmacy" else PER_MILLE / HEAL_ONE_IN[lv]
+        v = PER_MILLE / (HEAL_PHARMACY_BARREL_ONE_IN[lv] * BARREL_ITEM_MULT if theme == "pharmacy" else HEAL_ONE_IN[lv])
         out.append(("lr", i, round(max(1, min(PER_MILLE, v)), 4)))
     for i, f in FOOD.items():
         if f["themes"] is None or theme in f["themes"]:
@@ -545,13 +542,13 @@ def item_chances(theme, tier="chest"):
 def fa_chances(theme, tier="chest"):
     """First Aid in this theme/tier: list of (item, p in ‰).
 
-    Pharmacy: frozen values (HEAL_PHARMACY_FIXED); elsewhere, the chance of its level (HEAL_ONE_IN);
+    Pharmacy: HEAL_PHARMACY_BARREL_ONE_IN (chest = N x BARREL_ITEM_MULT); elsewhere, the chance of its level (HEAL_ONE_IN);
     barrels: x BARREL_ITEM_MULT."""
     if theme in HEAL_EXCLUDED_THEMES:
         return []
     out = []
     for i, lv in HEAL_LEVEL["fa"].items():
-        v = HEAL_PHARMACY_FIXED["fa"][i] if theme == "pharmacy" else PER_MILLE / HEAL_ONE_IN[lv]
+        v = PER_MILLE / (HEAL_PHARMACY_BARREL_ONE_IN[lv] * BARREL_ITEM_MULT if theme == "pharmacy" else HEAL_ONE_IN[lv])
         out.append((i, round(max(1, min(PER_MILLE, v)), 4)))
     if tier.startswith("barrel"):
         out = [(i, p * BARREL_ITEM_MULT) for i, p in out]

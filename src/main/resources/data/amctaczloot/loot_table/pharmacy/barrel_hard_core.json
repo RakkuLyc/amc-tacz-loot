@@ -17,13 +17,13 @@
               }
             }
           ],
-          "weight": 4600,
-          "quality": 1150
+          "weight": 4762,
+          "quality": 1190
         },
         {
           "type": "minecraft:empty",
-          "weight": 95400,
-          "quality": -1150
+          "weight": 95238,
+          "quality": -1190
         }
       ],
       "bonus_rolls": 0.0
@@ -40,141 +40,6 @@
               "components": {
                 "minecraft:custom_data": {
                   "ConsumableId": "lrtactical:ibuprofen"
-                }
-              }
-            }
-          ],
-          "weight": 4600,
-          "quality": 1150
-        },
-        {
-          "type": "minecraft:empty",
-          "weight": 95400,
-          "quality": -1150
-        }
-      ],
-      "bonus_rolls": 0.0
-    },
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "lrtactical:consumable",
-          "functions": [
-            {
-              "function": "minecraft:set_components",
-              "components": {
-                "minecraft:custom_data": {
-                  "ConsumableId": "lrtactical:amoxycillin"
-                }
-              }
-            }
-          ],
-          "weight": 4600,
-          "quality": 1150
-        },
-        {
-          "type": "minecraft:empty",
-          "weight": 95400,
-          "quality": -1150
-        }
-      ],
-      "bonus_rolls": 0.0
-    },
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "lrtactical:consumable",
-          "functions": [
-            {
-              "function": "minecraft:set_components",
-              "components": {
-                "minecraft:custom_data": {
-                  "ConsumableId": "lrtactical:goldenstar"
-                }
-              }
-            }
-          ],
-          "weight": 4600,
-          "quality": 1150
-        },
-        {
-          "type": "minecraft:empty",
-          "weight": 95400,
-          "quality": -1150
-        }
-      ],
-      "bonus_rolls": 0.0
-    },
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "lrtactical:consumable",
-          "functions": [
-            {
-              "function": "minecraft:set_components",
-              "components": {
-                "minecraft:custom_data": {
-                  "ConsumableId": "lrtactical:blood_pack"
-                }
-              }
-            }
-          ],
-          "weight": 4500,
-          "quality": 1125
-        },
-        {
-          "type": "minecraft:empty",
-          "weight": 95500,
-          "quality": -1125
-        }
-      ],
-      "bonus_rolls": 0.0
-    },
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "lrtactical:consumable",
-          "functions": [
-            {
-              "function": "minecraft:set_components",
-              "components": {
-                "minecraft:custom_data": {
-                  "ConsumableId": "lrtactical:carfak"
-                }
-              }
-            }
-          ],
-          "weight": 4250,
-          "quality": 1062
-        },
-        {
-          "type": "minecraft:empty",
-          "weight": 95750,
-          "quality": -1062
-        }
-      ],
-      "bonus_rolls": 0.0
-    },
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "lrtactical:consumable",
-          "functions": [
-            {
-              "function": "minecraft:set_components",
-              "components": {
-                "minecraft:custom_data": {
-                  "ConsumableId": "lrtactical:ai2"
                 }
               }
             }
@@ -201,18 +66,153 @@
               "function": "minecraft:set_components",
               "components": {
                 "minecraft:custom_data": {
+                  "ConsumableId": "lrtactical:amoxycillin"
+                }
+              }
+            }
+          ],
+          "weight": 4762,
+          "quality": 1190
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 95238,
+          "quality": -1190
+        }
+      ],
+      "bonus_rolls": 0.0
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "lrtactical:consumable",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "ConsumableId": "lrtactical:goldenstar"
+                }
+              }
+            }
+          ],
+          "weight": 4762,
+          "quality": 1190
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 95238,
+          "quality": -1190
+        }
+      ],
+      "bonus_rolls": 0.0
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "lrtactical:consumable",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "ConsumableId": "lrtactical:blood_pack"
+                }
+              }
+            }
+          ],
+          "weight": 4000,
+          "quality": 1000
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 96000,
+          "quality": -1000
+        }
+      ],
+      "bonus_rolls": 0.0
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "lrtactical:consumable",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "ConsumableId": "lrtactical:carfak"
+                }
+              }
+            }
+          ],
+          "weight": 4000,
+          "quality": 1000
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 96000,
+          "quality": -1000
+        }
+      ],
+      "bonus_rolls": 0.0
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "lrtactical:consumable",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "ConsumableId": "lrtactical:ai2"
+                }
+              }
+            }
+          ],
+          "weight": 3704,
+          "quality": 926
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 96296,
+          "quality": -926
+        }
+      ],
+      "bonus_rolls": 0.0
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "lrtactical:consumable",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
                   "ConsumableId": "lrtactical:cms"
                 }
               }
             }
           ],
-          "weight": 3500,
-          "quality": 875
+          "weight": 3704,
+          "quality": 926
         },
         {
           "type": "minecraft:empty",
-          "weight": 96500,
-          "quality": -875
+          "weight": 96296,
+          "quality": -926
         }
       ],
       "bonus_rolls": 0.0

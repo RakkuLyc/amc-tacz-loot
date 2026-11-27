@@ -31,7 +31,7 @@ nothing from the mod. The history of every decision (13 to 18 Nov 2026) is in `d
   Main values (per container, Luck 0, chest / hard chest): guns building 16.8% / 28.1%, police station 33.6% / 56.2%;
   attachments = 1.2x guns; ammo 65% / 100% in building and police station (1 to 5 stacks), workshop 5% / 8.8%; ammo boxes
   1 in 14 / 20 / 30 (building, police station); healing (LesRaisins + First Aid, 16 items) BY LEVEL, 1 in 21.7 / 43.5 / 70 / 100 / 200 / 250 per item (Comum / Incomum / Raro / Muito raro / Épico / Lendário;
-  `HEAL_ONE_IN`, `HEAL_LEVEL`; pharmacy frozen at 4.0-15%), none in workshop, gas station, police station; M67/RGN/C4 9.2/4.1/4.1% in buildings (C4 1 to 4),
+  `HEAL_ONE_IN`, `HEAL_LEVEL`; pharmacy has its own table by level since 27 Nov 2026: `HEAL_PHARMACY_BARREL_ONE_IN`, 1 in 21/25/25/27/50/58 per BARREL, chest = twice as likely), none in workshop, gas station, police station; M67/RGN/C4 9.2/4.1/4.1% in buildings (C4 1 to 4),
   2x in the police station; melee 1 in 50/50/82 (dagger, karambit, bat; bat 1 in 72 until 26 Nov 2026) everywhere except the pharmacy; milk 4% (building, house; category Rare), bread 16%
   (house; category Common) (the category of the food is a label only, `FOOD[...]["level"]`, no weight); workshop tools 1.0/1.0/0.05%; backpacks 1 in 20.8/32/51.2/72/91.2 (upgrades 1 in 26 to 79) and flashlights 1 in 10/16/16 (houses). Barrels:
   per-item chances halved, except backpacks (same as chests); guns/ammo/attachments much rarer (RATES).

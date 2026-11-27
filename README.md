@@ -52,9 +52,9 @@ Chances below are **per container, at Luck 0**. "Hard" containers are the AMC co
 | | workshop | 5% / 8.8% |
 | Ammo boxes (TACZ, empty): iron, gold, diamond | building, police station | 1 in 14, 1 in 20, 1 in 30 each |
 | LesRaisins healing (9 items) | building, house | 0.5% to 4.6% per item |
-| | pharmacy | 4.0% to 9.2% per item |
+| | pharmacy (chest; barrel half) | 3.4% to 9.5% per item (by rarity level: 1 in 29 to 1 in 10.5) |
 | First Aid healing (7 items, optional) | building, house | 0.4% to 4.6% per item |
-| | pharmacy | 4.0% to 15% per item |
+| | pharmacy (chest; barrel half) | 3.4% to 9.5% per item (same table) |
 | M67 (3 to 5), RGN (2 to 4), C4 (1 to 4) | building | 9.2%, 4.1%, 4.1% |
 | | police station | 18.4%, 8.2%, 8.2% |
 | Dagger, karambit, baseball bat | every theme except the pharmacy | 1 in 50, 1 in 50, 1 in 82 |
@@ -76,7 +76,7 @@ Chances below are **per container, at Luck 0**. "Hard" containers are the AMC co
 
 ## Rarity display (client only)
 Every item of the mods that the mod can drop has one of 7 rarity levels, the author's rating of the item. For guns, ammo, attachments,
-healing items (outside the pharmacy, whose chances are fixed) and melee weapons the level also sets how often they appear in the loot; the
+healing items (the pharmacy has its own, higher table by level) and melee weapons the level also sets how often they appear in the loot; the
 other items (backpacks, flashlights, grenades, ammo boxes, ...) have their own chances and the level is only the label. The player sees the level as a color:
 
 | Level | Color | pt_br name |
