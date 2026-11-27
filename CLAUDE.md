@@ -32,7 +32,7 @@ nothing from the mod. The history of every decision (13 to 18 Nov 2026) is in `d
   attachments = 1.2x guns; ammo 65% / 100% in building and police station (1 to 5 stacks), workshop 5% / 8.8%; ammo boxes
   1 in 14 / 20 / 30 (building, police station); healing (LesRaisins + First Aid, 16 items) BY LEVEL, 1 in 21.7 / 43.5 / 70 / 100 / 200 / 250 per item (Comum / Incomum / Raro / Muito raro / Épico / Lendário;
   `HEAL_ONE_IN`, `HEAL_LEVEL`; pharmacy frozen at 4.0-15%), none in workshop, gas station, police station; M67/RGN/C4 9.2/4.1/4.1% in buildings (C4 1 to 4),
-  2x in the police station; melee 1 in 50/50/72 (dagger, karambit, bat) everywhere except the pharmacy; milk 4% (building, house; category Rare), bread 16%
+  2x in the police station; melee 1 in 50/50/82 (dagger, karambit, bat; bat 1 in 72 until 26 Nov 2026) everywhere except the pharmacy; milk 4% (building, house; category Rare), bread 16%
   (house; category Common) (the category of the food is a label only, `FOOD[...]["level"]`, no weight); workshop tools 1.0/1.0/0.05%; backpacks 1 in 20.8/32/51.2/72/91.2 (upgrades 1 in 26 to 79) and flashlights 1 in 10/16/16 (houses). Barrels:
   per-item chances halved, except backpacks (same as chests); guns/ammo/attachments much rarer (RATES).
 - Gun rarity: 7 categories (`GUN_CAT_ONE_IN`; machine gun 1 in 70 and launcher 1 in 65 since 26 Nov 2026, swapped by the user) x 5 levels (`GUN_LEVELS`, `LEVEL_W` 16/8/4/2/1). Calibers by level

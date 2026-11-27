@@ -57,7 +57,7 @@ Chances below are **per container, at Luck 0**. "Hard" containers are the AMC co
 | | pharmacy | 4.0% to 15% per item |
 | M67 (3 to 5), RGN (2 to 4), C4 (1 to 4) | building | 9.2%, 4.1%, 4.1% |
 | | police station | 18.4%, 8.2%, 8.2% |
-| Dagger, karambit, baseball bat | every theme except the pharmacy | 1 in 50, 1 in 50, 1 in 72 |
+| Dagger, karambit, baseball bat | every theme except the pharmacy | 1 in 50, 1 in 50, 1 in 82 |
 | Condensed milk (1 to 3) | building, house | 4% |
 | Bread (1 to 5) | house | 16% |
 | Iron pickaxe, flint and steel (worn), netherite pickaxe | workshop | 1.0%, 1.0%, 0.05% |

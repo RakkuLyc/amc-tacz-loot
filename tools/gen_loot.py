@@ -195,7 +195,8 @@ FA_COUNT = dict(plaster=(4, 14), bandage=(2, 10), painkillers=(1, 1), morphine=(
 # smoke/flash/molotov/flash shield. All copied from the Personal repository on 26 Nov 2026 (only items that already exist here).
 # MELEE WEAPONS BY LEVEL (user, 25 Nov 2026, Personal repository): 1 in N chests per item. Incomum = dagger, karambit;
 # Raro = baseball bat. (Before: dagger/karambit 2.0% = 1 in 50, bat 1.5% = 1 in 66.7.) Barrels: half (BARREL_ITEM_MULT).
-MELEE_ONE_IN = {"Incomum": 50, "Raro": 72}
+# 26 Nov 2026 (user): Raro 72 -> 82 (the baseball bat). The user also set Épico 124 and Lendário 180; they only matter for the katanas of the Personal repository.
+MELEE_ONE_IN = {"Incomum": 50, "Raro": 82}
 # `level` = rarity LABEL (only used by the slot colors, assets/amctaczloot/rarity.json; the chance stays in `p`): by the
 # chance of the item (9.2% Comum, 4.1% Incomum, 2.0% Incomum/Raro as in MELEE_ONE_IN).
 def _melee(level):

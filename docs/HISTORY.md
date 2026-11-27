@@ -835,3 +835,6 @@ Lendario de municao de 1/134 para 1/100 baus".)
 - `GUN_CAT_ONE_IN`: mg 65 -> 70, rpg 70 -> 65 (building chest: machine gun 1 in 65 -> 1 in 70, launcher 1 in 70 -> 1 in 65). The sum of 1/N is the same, so the total gun chance (16.8% in the building chest) did not change;
   only the pick table `pick/gun_default.json` changed (the weights of the 5 machine guns went down, those of m320 and rpg7 up).
 
+## 26 Nov 2026 — melee weapons rarer by level
+- User's request: melee chance 1 in N chests per level: incomum 50, raro 82, épico 124, lendário 180. Only Incomum (dagger, karambit) and Raro (baseball bat) exist in this repository: the bat goes from 1 in 72
+  to **1 in 82** (building chest 1.39% -> 1.22%; barrels half); Épico and Lendário only exist in the Personal repository (katanas) and were applied there.
