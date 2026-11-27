@@ -207,8 +207,8 @@ FA_COUNT = dict(plaster=(4, 14), bandage=(2, 10), painkillers=(1, 1), morphine=(
 # LESRAISINS EQUIPMENT (grenades, C4 and melee weapons), user's request on 16 Nov 2026: chance of EACH item per
 # container, based on the LesRaisins healing chances (already x0.5): Common = 9.2% (M67), Uncommon = 4.1% (RGN, mean of
 # the healing Uncommon items), C4 = 4.1% as well (was 3.0% = midpoint between Uncommon and Rare; same as the RGN since
-# 25 Nov 2026), Rare = 2.0% each (Dagger, Karambit; same as SURV12). M67 always 3 to 5, RGN 2 to 4 and C4 1 to 4
-# (25 Nov 2026; C4 stack 1 = one stack per unit) (grenade max stack = 3: Minecraft splits the excess into
+# 25 Nov 2026), Rare = 2.0% each (Dagger, Karambit; same as SURV12). M67 always 3 to 5, RGN 2 to 4 and C4 always 1
+# (1 to 4 only from 25 to 27 Nov 2026; user: back to 1, non-stackable) (grenade max stack = 3: Minecraft splits the excess into
 # another stack). The detonator is NOT included: the C4 gives it when thrown (confirmed by the user in game). No
 # smoke/flash/molotov/flash shield. All copied from the Personal repository on 26 Nov 2026 (only items that already exist here).
 # MELEE WEAPONS BY LEVEL (user, 25 Nov 2026, Personal repository): 1 in N chests per item. Incomum = dagger, karambit;
@@ -224,7 +224,7 @@ def _melee(level):
 
 GEAR = dict(m67=dict(item="throwable", key="ThrowableId", p=92, lo=3, hi=5, level="Comum"),
             rgn=dict(item="throwable", key="ThrowableId", p=41, lo=2, hi=4, level="Incomum"),
-            c4=dict(item="throwable", key="ThrowableId", p=41, lo=1, hi=4, level="Incomum"),
+            c4=dict(item="throwable", key="ThrowableId", p=41, lo=1, hi=1, level="Incomum"),
             dagger=_melee("Incomum"), karambit=_melee("Incomum"), baseball_bat=_melee("Raro"))
 GEAR_EXCLUDED_THEMES = ("pharmacy",)
 # THROWABLES (M67, RGN, C4) only in the building and the police station (user's request, 18 Nov 2026); melee weapons
@@ -244,9 +244,9 @@ BARREL_ITEM_MULT = 0.5
 # recipes;
 # SNBT text so Level is an INTEGER). Chance of EACH box per chest ("1 in N", the same numbers as the backpacks:
 # Uncommon 14, Rare 20, Epic 30); hard chest = chest. TACZ is a required dependency: no mod condition.
-# `rarity` = rarity label (slot colors only); `level` = the TACZ box tier.
-AMMO_BOX = dict(iron_ammo_box=dict(level=0, rarity="Incomum", one_in=14, themes=("building", "police_station")),
-                gold_ammo_box=dict(level=1, rarity="Raro", one_in=20, themes=("building", "police_station")),
+# `rarity` = rarity label (slot colors only; raised on 27 Nov 2026 by the user: iron Raro, gold Muito raro, diamond Épico; the chances 14/20/30 did NOT change); `level` = the TACZ box tier.
+AMMO_BOX = dict(iron_ammo_box=dict(level=0, rarity="Raro", one_in=14, themes=("building", "police_station")),
+                gold_ammo_box=dict(level=1, rarity="Muito raro", one_in=20, themes=("building", "police_station")),
                 diamond_ammo_box=dict(level=2, rarity="Épico", one_in=30, themes=("building", "police_station")))
 
 # LEVELED ITEMS FROM OPTIONAL MODS (Sophisticated Backpacks backpacks and TCT Flashlight flashlights; user's request,

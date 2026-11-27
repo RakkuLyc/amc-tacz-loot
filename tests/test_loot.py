@@ -281,7 +281,7 @@ class Rarity(unittest.TestCase):
         self.assertEqual(gen["tacz:modern_kinetic_gun"]["levels"]["tacz:glock_17"], L["Comum"])
         self.assertEqual(gen["tacz:modern_kinetic_gun"]["levels"]["tacz:m1014"], L["Lendário"])
         self.assertEqual(gen["lrtactical:consumable"]["levels"]["lrtactical:ai2"], L["Muito raro"])
-        self.assertEqual(gen["tacz:ammo_box"]["levels"], {"0": L["Incomum"], "1": L["Raro"], "2": L["Épico"]})
+        self.assertEqual(gen["tacz:ammo_box"]["levels"], {"0": L["Raro"], "1": L["Muito raro"], "2": L["Épico"]})
         self.assertEqual(gen["tacz:ammo_box"]["default"], "0")      # TACZ reads a box without Level as level 0
         self.assertEqual([k for k, g in gen.items() if "default" in g], ["tacz:ammo_box"])
         self.assertEqual(self.R["items"]["firstaid:morphine_injector"], L["Lendário"])

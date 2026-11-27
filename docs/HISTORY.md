@@ -866,3 +866,7 @@ Lendario de municao de 1/134 para 1/100 baus".)
 ## 27 Nov 2026 — Workshop ammo = building ammo
 - User's request: the workshop gets the same ammo as the buildings. The caliber split by rarity level (`pick/ammo_default`, `AMMO_LEVEL_W`) and the number of stacks (1 to 5) were already shared by all themes; what changed is the CHANCE of ammo per container: workshop 5 / 8.8 / 1.9 / 3.8% -> 65 / 100 / 7.8 / 14.2% (chest, hard chest, barrel, hard barrel), now copied from the building in the generator.
 - Measured on the dev server (public): workshop chest 60000 containers, every caliber within noise of the exact value (sum of z^2 = 17.1 for 22 calibers); an earlier sample of 20000 gave 34.5 and was resampled. The Personal README said 4% / 7% before (stale; the code had 5 / 8.8). Personal not measured in the engine.
+
+## 27 Nov 2026 — C4 non-stackable again; ammo box rarity labels raised
+- User's request (applied in both repositories): C4 back to non-stackable: amount 1 (the 1 to 4 of 25 Nov is gone; `c4` `lo=1, hi=1`); chance unchanged (4.1%).
+- User's request: "raise the rarity level" of the ammo boxes: iron Incomum -> Raro, gold Raro -> Muito raro, diamond stays Épico. Visual label only (`AMMO_BOX[...]["rarity"]`, tooltip and slot color in `rarity.json`); the chances 1 in 14 / 20 / 30 did NOT change. Tests updated.

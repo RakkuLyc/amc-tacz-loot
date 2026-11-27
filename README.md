@@ -60,7 +60,7 @@ Chances below are **per container, at Luck 0**. "Hard" containers are the AMC co
 | | pharmacy (chest; barrel half) | 3.4% to 9.5% per item (by rarity level: 1 in 29 to 1 in 10.5) |
 | First Aid healing (7 items, optional) | building, house | 0.5% to 4.6% per item |
 | | pharmacy (chest; barrel half) | 3.4% to 9.5% per item (same table) |
-| M67 (3 to 5), RGN (2 to 4), C4 (1 to 4) | building | 9.2%, 4.1%, 4.1% |
+| M67 (3 to 5), RGN (2 to 4), C4 (1) | building | 9.2%, 4.1%, 4.1% |
 | | police station | 18.4%, 8.2%, 8.2% |
 | Dagger, karambit, baseball bat | every theme except the pharmacy | 1 in 50, 1 in 50, 1 in 82 |
 | Condensed milk (1 to 3) | building, house | 4% |

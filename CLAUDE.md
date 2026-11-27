@@ -110,7 +110,7 @@ nothing from the mod. The history of every decision (13 to 18 Nov 2026) is in `d
 What the player sees: tooltip line "Rarity: X" + border in the level color; gradient in the slot of every rated item (inventory, chests, creative, ...) and in the hotbar.
 Style chosen by the user: gradient, Comum also colored, NOT configurable. Only mod items are rated (no vanilla: bread, iron/netherite pickaxe, flint and steel are labels in the generator only).
 - **Data:** `tools/gen_loot.py` writes `assets/amctaczloot/rarity.json` (`rarity_map()`, from the same data as the loot). Generic items (TACZ guns/ammo/attachments/ammo boxes, LesRaisins) are
-  looked up by a `custom_data` field, the others by item id; ammo box without `Level` = level 0 (`"default"`, as TACZ reads it). Colors: official dye-concrete hex, except Comum = WHITE concrete `CFD5D6`
+  looked up by a `custom_data` field, the others by item id; ammo box without `Level` = level 0 (`"default"`, as TACZ reads it). Ammo boxes (label only, chances 1 in 14/20/30 unchanged) since 27 Nov 2026: iron Raro, gold Muito raro, diamond Épico. C4 amount is 1 again since 27 Nov 2026 (it was 1 to 4 from 25 Nov). Colors: official dye-concrete hex, except Comum = WHITE concrete `CFD5D6`
   (light gray `9D9D97` was almost the slot's own gray `8B8B8B`; user: "deixar o Comum visível").
 - **Names the player sees** come from `assets/amctaczloot/lang/{en_us,pt_br}.json` (`rarity.amctaczloot.level.<id>`, ids in `LEVEL_IDS`; en_us is the fallback). The Portuguese names stay only as keys of
   the data/generator (user: the public release must not show Portuguese in an English game). A new level/language needs the lang keys (a test checks en_us and pt_br).

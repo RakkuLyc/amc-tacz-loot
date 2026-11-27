@@ -51,10 +51,10 @@ public final class RarityTableCheck {
         check("legendary".equals(idOf(t.find("tacz:modern_kinetic_gun", cd.apply(Map.of("GunId", "tacz:m1014"))))), "m1014 legendary");
         check("common".equals(idOf(t.find("tacz:modern_kinetic_gun", cd.apply(Map.of("GunId", "tacz:glock_17"))))), "glock_17 common");
         check("very_rare".equals(idOf(t.find("lrtactical:consumable", cd.apply(Map.of("ConsumableId", "lrtactical:ai2"))))), "ai2 very rare");
-        check("rare".equals(idOf(t.find("tacz:ammo_box", cd.apply(Map.of("Level", "1"))))), "ammo box Level 1 rare");
+        check("very_rare".equals(idOf(t.find("tacz:ammo_box", cd.apply(Map.of("Level", "1"))))), "ammo box Level 1 very rare");
         // TACZ reads an ammo box without Level as level 0 (iron): same rarity as {Level:0}
-        check("uncommon".equals(idOf(t.find("tacz:ammo_box", cd.apply(none)))), "ammo box without Level = iron = uncommon");
-        check("uncommon".equals(idOf(t.find("tacz:ammo_box", cd.apply(Map.of("Level", "0"))))), "ammo box Level 0 uncommon");
+        check("rare".equals(idOf(t.find("tacz:ammo_box", cd.apply(none)))), "ammo box without Level = iron = rare");
+        check("rare".equals(idOf(t.find("tacz:ammo_box", cd.apply(Map.of("Level", "0"))))), "ammo box Level 0 rare");
         check("legendary".equals(idOf(t.find("firstaid:morphine_injector", cd.apply(none)))), "plain id item");
         check("legendary".equals(idOf(t.find("sophisticatedbackpacks:netherite_backpack", cd.apply(none)))), "backpack");
         // --- not rated
