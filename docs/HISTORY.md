@@ -870,3 +870,6 @@ Lendario de municao de 1/134 para 1/100 baus".)
 ## 27 Nov 2026 — C4 non-stackable again; ammo box rarity labels raised
 - User's request (applied in both repositories): C4 back to non-stackable: amount 1 (the 1 to 4 of 25 Nov is gone; `c4` `lo=1, hi=1`); chance unchanged (4.1%).
 - User's request: "raise the rarity level" of the ammo boxes: iron Incomum -> Raro, gold Raro -> Muito raro, diamond stays Épico. Visual label only (`AMMO_BOX[...]["rarity"]`, tooltip and slot color in `rarity.json`); the chances 1 in 14 / 20 / 30 did NOT change. Tests updated.
+
+## 27 Nov 2026 — Ammo box chances lowered (applied in both repositories)
+- User's request: iron 1 in 14 -> 20 (7.14% -> 5.00%), gold 1 in 20 -> 30 (5.00% -> 3.33%), diamond 1 in 30 -> 40 (3.33% -> 2.50%); barrels half (28/40/60 -> 40/60/80); hard chest = chest; building and police station. `AMMO_BOX[...]["one_in"]` in `gen_loot.py`; only the 8 `*_core.json` tables of each theme with boxes change. Tests OK. Not tested in game.

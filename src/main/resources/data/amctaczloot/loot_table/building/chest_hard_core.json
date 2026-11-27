@@ -373,31 +373,6 @@
               }
             }
           ],
-          "weight": 7143,
-          "quality": 1786
-        },
-        {
-          "type": "minecraft:empty",
-          "weight": 92857,
-          "quality": -1786
-        }
-      ],
-      "bonus_rolls": 0.0
-    },
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "tacz:ammo_box",
-          "functions": [
-            {
-              "function": "minecraft:set_components",
-              "components": {
-                "minecraft:custom_data": "{Level:1}"
-              }
-            }
-          ],
           "weight": 5000,
           "quality": 1250
         },
@@ -419,7 +394,7 @@
             {
               "function": "minecraft:set_components",
               "components": {
-                "minecraft:custom_data": "{Level:2}"
+                "minecraft:custom_data": "{Level:1}"
               }
             }
           ],
@@ -430,6 +405,31 @@
           "type": "minecraft:empty",
           "weight": 96667,
           "quality": -833
+        }
+      ],
+      "bonus_rolls": 0.0
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "tacz:ammo_box",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": "{Level:2}"
+              }
+            }
+          ],
+          "weight": 2500,
+          "quality": 625
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 97500,
+          "quality": -625
         }
       ],
       "bonus_rolls": 0.0

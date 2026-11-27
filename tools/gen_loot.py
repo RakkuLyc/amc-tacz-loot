@@ -243,11 +243,11 @@ BARREL_ITEM_MULT = 0.5
 # same chances"): empty tacz:ammo_box; the level is custom_data Level (0 iron, 1 gold, 2 diamond, as in the TACZ
 # recipes;
 # SNBT text so Level is an INTEGER). Chance of EACH box per chest ("1 in N", the same numbers as the backpacks:
-# Uncommon 14, Rare 20, Epic 30); hard chest = chest. TACZ is a required dependency: no mod condition.
-# `rarity` = rarity label (slot colors only; raised on 27 Nov 2026 by the user: iron Raro, gold Muito raro, diamond Épico; the chances 14/20/30 did NOT change); `level` = the TACZ box tier.
-AMMO_BOX = dict(iron_ammo_box=dict(level=0, rarity="Raro", one_in=14, themes=("building", "police_station")),
-                gold_ammo_box=dict(level=1, rarity="Muito raro", one_in=20, themes=("building", "police_station")),
-                diamond_ammo_box=dict(level=2, rarity="Épico", one_in=30, themes=("building", "police_station")))
+# 27 Nov 2026 (user): iron 20, gold 30, diamond 40; before: 14, 20, 30); hard chest = chest. TACZ is a required dependency: no mod condition.
+# `rarity` = rarity label (slot colors only; raised on 27 Nov 2026 by the user: iron Raro, gold Muito raro, diamond Épico); `level` = the TACZ box tier.
+AMMO_BOX = dict(iron_ammo_box=dict(level=0, rarity="Raro", one_in=20, themes=("building", "police_station")),
+                gold_ammo_box=dict(level=1, rarity="Muito raro", one_in=30, themes=("building", "police_station")),
+                diamond_ammo_box=dict(level=2, rarity="Épico", one_in=40, themes=("building", "police_station")))
 
 # LEVELED ITEMS FROM OPTIONAL MODS (Sophisticated Backpacks backpacks and TCT Flashlight flashlights; user's request,
 # 17 Nov 2026; levels from the user's backpacks.nbt and flashlight.nbt structures). "1 in N" is the chance, per chest,
