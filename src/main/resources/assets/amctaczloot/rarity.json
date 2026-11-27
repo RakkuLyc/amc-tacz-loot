@@ -240,7 +240,13 @@
         "tacz:stock_psg": 1,
         "tacz:stock_ripstock": 1,
         "tacz:stock_sba3": 1,
-        "tacz:stock_tactical_ar": 1
+        "tacz:stock_tactical_ar": 1,
+        "tacz:laser_compact": 2,
+        "tacz:laser_lopro": 2,
+        "tacz:laser_ngal": 2,
+        "tacz:laser_nightstick": 2,
+        "tacz:laser_peq6": 2,
+        "tacz:muzzle_brake_cthulhu": 1
       }
     },
     "tacz:ammo_box": {

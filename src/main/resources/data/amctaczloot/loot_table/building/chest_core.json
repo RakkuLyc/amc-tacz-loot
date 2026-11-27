@@ -23,14 +23,48 @@
       "entries": [
         {
           "type": "minecraft:loot_table",
-          "value": "amctaczloot:pick/att",
-          "weight": 202,
-          "quality": 50
+          "value": "amctaczloot:pick/att_scope",
+          "weight": 17117,
+          "quality": 4279
         },
         {
           "type": "minecraft:empty",
-          "weight": 798,
-          "quality": -50
+          "weight": 82883,
+          "quality": -4279
+        }
+      ],
+      "bonus_rolls": 0.2
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "amctaczloot:pick/att_mag",
+          "weight": 9164,
+          "quality": 2291
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 90836,
+          "quality": -2291
+        }
+      ],
+      "bonus_rolls": 0.2
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "amctaczloot:pick/att_other",
+          "weight": 7966,
+          "quality": 1992
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 92034,
+          "quality": -1992
         }
       ],
       "bonus_rolls": 0.2

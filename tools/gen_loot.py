@@ -10,7 +10,7 @@
 Input data (in docs/):
   tacz_catalog.json        TACZ guns, ammo and attachments (tools/tacz_catalog.py)
   ammo_rarity.json         level of each caliber (tools/att_from_nbt.py, from the user's .nbt structures)
-  attachments_rarity.json  level of each attachment (tools/att_from_nbt.py)
+  attachments_rarity.json  level of each attachment (tools/att_from_nbt.py; ATT_EXTRA and the silencers are an overlay in this file)
   containers.json          containers per AMC structure, used only by the PREVIEW (tools/measure_containers.py)
   (docs/lr_catalog.json, from tools/lr_catalog.py, is reference only: the generator does not read it)
 
@@ -50,18 +50,18 @@ LUCKS = (0, 1, 2, 3)      # Luck levels shown in the preview
 ROLLS = {"chest": (1, 0.2), "chest_hard": (1, 0.34), "barrel": (1, 0.0), "barrel_hard": (1, 0.0)}
 
 # chance (‰) per roll of each category, per theme and tier.  gun = gun (no ammo with it),
-# ammo = ammo (own pool, 1 to 3 stacks), att = attachment (computed below from gun: ATT_FRACTION_OF_GUN).
+# ammo = ammo (own pool, 1 to 3 stacks), att_<category> = attachments, one pool per category (computed below from ATT_ONE_IN).
 # LesRaisins healing, First Aid, food, equipment etc. are NOT here: each item has its own chance per container.
 RATES = {
     # BUILDING (17 Nov 2026, "Option A, keep 16.8%"): the user's categories (GUN_CAT_ONE_IN) add up to 16.84% guns per
     # chest (was 12%); the other tiers go up by the same factor (16.84/12 = 1.404).
-    # Attachments = ATT_FRACTION_OF_GUN (1.2) x gun: 202 / 337 / 7 / 12 ‰.
+    # Attachments: see ATT_ONE_IN (27 Nov 2026); they keep this tier's proportion to the building chest.
     "building":       {"chest": dict(gun=168, ammo=650),          # 1 gun in 5.95 chests; ammo in 65%
                        "chest_hard": dict(gun=281, ammo=1000),    # 1 gun in 3.6 hard chests; ammo 100%
                        "barrel": dict(gun=6, ammo=78),
                        "barrel_hard": dict(gun=10, ammo=142)},
     # POLICE STATION (17 Nov 2026): the chance of ALL guns is 2x the building's (same split by category and level; chest
-    # 33.6%, hard 56.2%, barrels 1.2% / 2.0%). Attachments = 1.2 x gun (= 2x the building's: 403 / 674 / 14 / 24 ‰).
+    # 33.6%, hard 56.2%, barrels 1.2% / 2.0%). Attachments = 2x the building's (same proportion as the guns).
     # Ammo = the SAME chance as the building. 22 Nov 2026 (copied from the Personal repository on 26 Nov 2026): all ammo
     # chances x1.25 (65 / 100 / 7.8 / 14.2%; workshop 5 / 8.8 / 1.9 / 3.8%); hard chest capped at 100%.
     "police_station": {"chest": dict(gun=336, ammo=650),          # 1 gun in 3 chests; ammo as in the building (65%)
@@ -78,7 +78,7 @@ RATES = {
                        "barrel": dict(), "barrel_hard": dict()},
 }
 # independent draws per container roll (healing, food etc. have one pool per item)
-CORE_POOLS = (("gun",), ("att",), ("ammo",))
+CORE_POOLS = (("gun",), ("att_scope",), ("att_mag",), ("att_other",), ("att_silencer",), ("ammo",))
 
 # GUN RARITY (reworked on 17 Nov 2026 at the user's request, "Option A"): 7 categories (TACZ's DMR counts as a rifle)
 # and 5 fixed levels.
@@ -140,13 +140,33 @@ AMMO_SIZE = 1.0
 # .50 BMG: user's request, 17 Nov 2026 (was 12-25, proportional to the stack of 30)
 AMMO_RANGE_OVERRIDE = {"50bmg": (21, 30)}
 
-# ATTACHMENTS (redefined on 17 Nov 2026 from the user's file "TACZ_attachments.txt" and .nbt structures): the chance of
-# ANY attachment in a container is ATT_FRACTION_OF_GUN (1.2: "about 20% more common than guns") times the gun chance of
-# the same theme and tier. Which one drops: weight by the LEVEL of each attachment (docs/attachments_rarity.json, made
-# by tools/att_from_nbt.py from the concrete color above the user's chests). "Sem raridade" (unrated) = chest without
-# concrete = the Uncommon weight (option B).
-ATT_FRACTION_OF_GUN = 1.2
-ATT_LEVEL_W = {"Comum": 16, "Incomum": 8, "Raro": 4, "Épico": 2, "Lendário": 1, "Mítico": 0.5, "Sem raridade": 8}
+# ATTACHMENTS (27 Nov 2026, user): they no longer follow the gun chance. Each CATEGORY has its own chance per LEVEL, "1 in N" building
+# chests: the chance that the container has ANY attachment of that level in that category (not per item: the N is shared by all the items of
+# the level, which are drawn with equal weight). Categories: scope (docs family "scopes"), mag (extended magazines), other (grips, stocks,
+# muzzles, lasers) and, only where ATT_SILENCER is set, silencer. Every category is its own pool, so a chest can have one of each.
+# The other themes/tiers keep their old proportion to the building chest (the gun chance ratio: police station x2, hard chest x1.67,
+# barrels x0.04), computed in the RATES loop below. The level of each item comes from docs/attachments_rarity.json (tools/att_from_nbt.py,
+# the user's .nbt) PLUS the overlay below (att_items()): the .nbt does not list them, and att_from_nbt.py --write would erase a hand edit.
+ATT_ONE_IN = {
+    "scope": {"Comum": 15, "Incomum": 20, "Raro": 32, "Épico": 43},
+    "mag": {"Comum": 22, "Raro": 43, "Épico": 65, "Lendário": 244, "Mítico": 290},
+    "other": {"Incomum": 19, "Raro": 37},
+}
+# Added to the loot on 27 Nov 2026 (id -> (family, level)): the 5 craftable TACZ lasers (laser_peq15 is not craftable and oem_side_cover is a
+# handguard cover: left out) = Raro, and the muzzle brake that was removed on 26 Nov 2026 = Incomum.
+ATT_EXTRA = {"laser_compact": ("laser", "Raro"), "laser_lopro": ("laser", "Raro"), "laser_ngal": ("laser", "Raro"),
+             "laser_nightstick": ("laser", "Raro"), "laser_peq6": ("laser", "Raro"),
+             "muzzle_brake_cthulhu": ("muzzle", "Incomum")}
+# The 9 attachments that reduce the gun noise = the ones with a "silence" field in the TACZ data (checked in tacz-neoforge-1.21.1-1.2.0.jar).
+SILENCERS = ("muzzle_silencer_knight_qd", "muzzle_silencer_mirage", "muzzle_silencer_phantom_s1", "muzzle_silencer_ptilopsis",
+             "muzzle_silencer_sg", "muzzle_silencer_socom_rc1", "muzzle_silencer_ursus", "muzzle_silencer_vulture",
+             "muzzle_silencer_wraith")
+# {level: N} of the silencers as a category of their own, or None (they stay among the "other" attachments, Incomum).
+ATT_SILENCER = None
+if ATT_SILENCER:
+    ATT_ONE_IN["silencer"] = ATT_SILENCER
+ATT_SCALE = 100            # the attachment pools use 1/100 of a per mille (a barrel has about 6 per mille of scopes: whole per mille is too coarse)
+ATT_PICK_TOTAL = 10_000_000  # sum of the weights of a pick/att_<category> table (only the proportion matters)
 
 # HEALING BY LEVEL (LesRaisins and First Aid; user, 26 Nov 2026, from his structure cura.nbt: concrete color above each
 # chest). Each item is an INDEPENDENT draw with its own chance, "1 in N" chests, by LEVEL (like the melee weapons: no shared
@@ -278,14 +298,18 @@ JUNK_SHAPE = {"chest": (1000, 2, 4), "chest_hard": (1000, 2, 4), "barrel": (300,
 ITEM_RES = 100
 # =====================================================================================================================
 
-# attachments: chance derived from the gun chance (ATT_FRACTION_OF_GUN), in every theme/tier that has guns
+# attachments: per category, the building chest chance (ATT_ONE_IN) x this tier's gun chance / the building chest's gun chance,
+# in every theme/tier that has guns. In per mille with 2 decimals (written with ATT_SCALE in weights()).
 for _th in RATES.values():
     for _r in _th.values():
-        if "gun" in _r and "att" not in _r:
-            _r["att"] = round(_r["gun"] * ATT_FRACTION_OF_GUN)
+        if "gun" in _r:
+            _k = _r["gun"] / RATES["building"]["chest"]["gun"]
+            for _c, _lv in ATT_ONE_IN.items():
+                _r["att_" + _c] = round(PER_MILLE * _k * sum(1 / _n for _n in _lv.values()), 2)
+                assert _r["att_" + _c] < PER_MILLE, "attachment category above 100%"
 
 GUN_LEVEL = {g: (cat, lv) for cat, d in GUN_LEVELS.items() for lv, gs in d.items() for g in gs.split()}
-PICK = {"gun": "gun_default", "ammo": "ammo_default", "att": "att"}   # category -> pick table (pick/...)
+PICK = {"gun": "gun_default", "ammo": "ammo_default", **{"att_" + _c: "att_" + _c for _c in ATT_ONE_IN}}   # category -> pick table (pick/...)
 
 
 def load(p):
@@ -342,13 +366,35 @@ def ammo_range(c):
     return lo, max(lo, int(hi9 * st / base * AMMO_SIZE + 0.5))
 
 
-def att_weights():
-    """Weight of each attachment by its level (docs/attachments_rarity.json), x100 to fit integers (Mythic 0.5)."""
+def att_items():
+    """Every attachment of the loot: [(id, family, level, category)]. = docs/attachments_rarity.json + ATT_EXTRA, with the silencers moved to
+    their own category and level when ATT_SILENCER is set. Fails if a (category, level) has items but no N in ATT_ONE_IN, or the reverse."""
     rar = load("docs/attachments_rarity.json")
-    ids = [r["id"] for r in rar]
-    assert len(ids) == len(set(ids)) and set(ids) <= set(TZ["attachments"]), \
-        "attachments in the file repeated or missing from the TACZ catalog"
-    return {r["id"]: round(ATT_LEVEL_W[r["level"]] * 100) for r in rar}
+    base = {r["id"]: (r["family"], r["level"]) for r in rar}
+    assert len(base) == len(rar), "attachments in the file repeated"
+    assert not set(base) & set(ATT_EXTRA), "ATT_EXTRA repeats an attachment of the file"
+    base.update(ATT_EXTRA)
+    assert set(base) <= set(TZ["attachments"]), "attachment missing from the TACZ catalog"
+    assert set(SILENCERS) <= set(base), "silencer outside the loot"
+    out = []
+    for a, (fam, lv) in base.items():
+        cat = "scope" if fam == "scopes" else "mag" if fam == "extended_mag" else "other"
+        if ATT_SILENCER and a in SILENCERS:
+            cat, lv = "silencer", next(iter(ATT_SILENCER))
+        out.append((a, fam, lv, cat))
+    have = {(c, lv) for _, _, lv, c in out}
+    want = {(c, lv) for c, d in ATT_ONE_IN.items() for lv in d}
+    assert have == want, "attachment (category, level) pairs != ATT_ONE_IN: %s" % sorted(have ^ want)
+    return out
+
+
+def att_pick_weights(cat):
+    """Weight of each attachment of the category in its pick table: the share of its level is 1/N, split equally among the items of the level."""
+    items = [(a, lv) for a, _, lv, c in att_items() if c == cat]
+    n = {}
+    for _, lv in items:
+        n[lv] = n.get(lv, 0) + 1
+    return {a: max(1, round(ATT_PICK_TOTAL / ATT_ONE_IN[cat][lv] / n[lv])) for a, lv in items}
 
 
 # ---------------------------------------------------------------- item JSON
@@ -489,7 +535,8 @@ def pick_tables():
     out["pick/ammo_default"] = (table([pool([with_w(e_ammo(c), w) for c, w in ammo_weights().items()],
                                             {"type": "minecraft:uniform",
                                              "min": AMMO_STACKS[0], "max": AMMO_STACKS[1]})]), None)
-    out["pick/att"] = (table([pool([with_w(e_att(a), w) for a, w in att_weights().items()])]), None)
+    for c in ATT_ONE_IN:
+        out["pick/att_" + c] = (table([pool([with_w(e_att(a), w) for a, w in att_pick_weights(c).items()])]), None)
     return out
 
 
@@ -588,13 +635,16 @@ def family_pool(fam, i, p):
 
 
 def weights(rates):
-    """(weight, quality) per category + empty, summing to PER_MILLE at Luck 0 and staying ~PER_MILLE with Luck
+    """(weight, quality) per category + empty, summing to PER_MILLE at Luck 0 (x ATT_SCALE for the attachment pools) and staying about the same with Luck
 
     (the empty quality is minus the sum of the others)."""
+    sc = ATT_SCALE if all(c.startswith("att_") for c in rates) else 1
     res = {}
     for c, w in rates.items():
-        res[c] = (w, max(1, round(w * LUCK_QUALITY)))
-    res["empty"] = (PER_MILLE - sum(w for w, _ in res.values()), -sum(q for _, q in res.values()))
+        wi = round(w * sc)
+        res[c] = (wi, max(1, round(wi * LUCK_QUALITY)))
+    res["empty"] = (PER_MILLE * sc - sum(w for w, _ in res.values()), -sum(q for _, q in res.values()))
+    assert res["empty"][0] >= 0, "categories above 100%%: %s" % rates
     return res
 
 
@@ -666,7 +716,7 @@ def expected(theme, tier, luck):
         for c in part:
             p = eff(*wq[c], luck) / tot if tot else 0
             avg = {"ammo": sum(AMMO_STACKS) / 2}.get(c, 1)
-            res[c] += r * p * avg
+            res["att" if c.startswith("att_") else c] += r * p * avg
     for i, p0 in fa_chances(theme, tier):             # First Aid: expected units (chance x mean amount)
         res["fa"] += item_prob(p0, luck) * sum(FA_COUNT[i]) / 2
     for kind, i, p0 in item_chances(theme, tier):     # one draw per item (single roll, no bonus)
@@ -772,7 +822,7 @@ def rarity_map():
     generic = {
         "tacz:modern_kinetic_gun": {"key": "GunId", "levels": {"tacz:" + g: idx[GUN_LEVEL[g][1]] for g in sorted(eligible_guns())}},
         "tacz:ammo": {"key": "AmmoId", "levels": {"tacz:" + r["id"]: idx[r["level"]] for r in load("docs/ammo_rarity.json")}},
-        "tacz:attachment": {"key": "AttachmentId", "levels": {"tacz:" + r["id"]: idx[r["level"]] for r in load("docs/attachments_rarity.json")}},
+        "tacz:attachment": {"key": "AttachmentId", "levels": {"tacz:" + a: idx[lv] for a, _, lv, _c in att_items()}},
         # "default": TACZ reads an ammo box WITHOUT the Level field as level 0 (iron; AmmoBoxItemDataAccessor.getAmmoLevel, TACZ 1.2.0), so a
         # crafted iron box (no Level) must get the same rarity as a looted one ({Level:0}).
         "tacz:ammo_box": {"key": "Level", "default": "0", "levels": {str(d["level"]): idx[d["rarity"]] for d in AMMO_BOX.values()}},

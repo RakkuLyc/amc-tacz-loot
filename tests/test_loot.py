@@ -172,7 +172,7 @@ class Chances(unittest.TestCase):
                 want.update({i: p / 1000 for i, p in G.fa_chances(th, ti)})
                 for fam in G.LEVEL_FAMILIES:
                     want.update({i: p / 1000 for i, _, p in G.family_chances(fam, th, ti)})
-                core = {c: v / 1000 for c, v in G.RATES[th][ti].items()}
+                core = {G.PICK[c]: v / 1000 for c, v in G.RATES[th][ti].items()}   # key = pick table name
                 got, got_core = {}, {}
                 for kind in ("core", "firstaid", "backpacks", "flashlight"):
                     t = TABLES.get(os.path.join(G.MOD, "loot_table", th, "%s_%s.json" % (ti, kind)))
@@ -180,7 +180,7 @@ class Chances(unittest.TestCase):
                         tot = sum(e["weight"] for e in p["entries"])
                         for e in p["entries"]:
                             if e["type"] == "minecraft:loot_table":
-                                got_core[e["value"].split("/")[-1].split("_")[0]] = e["weight"] / tot
+                                got_core[e["value"].split("pick/")[1]] = e["weight"] / tot
                             elif e["type"] == "minecraft:item":
                                 got[self._item_name(e)] = e["weight"] / tot
                 where = "%s/%s" % (th, ti)

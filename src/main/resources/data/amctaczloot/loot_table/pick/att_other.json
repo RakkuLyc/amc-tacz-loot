@@ -1,0 +1,805 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:grip_cobra"
+                }
+              }
+            }
+          ],
+          "weight": 10965
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:grip_magpul_afg"
+                }
+              }
+            }
+          ],
+          "weight": 10965
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:grip_magpul_afg_2"
+                }
+              }
+            }
+          ],
+          "weight": 10965
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:grip_osovets_black"
+                }
+              }
+            }
+          ],
+          "weight": 10965
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:grip_rk0"
+                }
+              }
+            }
+          ],
+          "weight": 10965
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:grip_rk1_b25u"
+                }
+              }
+            }
+          ],
+          "weight": 10965
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:grip_rk6"
+                }
+              }
+            }
+          ],
+          "weight": 10965
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:grip_se_5"
+                }
+              }
+            }
+          ],
+          "weight": 10965
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:grip_td"
+                }
+              }
+            }
+          ],
+          "weight": 10965
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:grip_troy"
+                }
+              }
+            }
+          ],
+          "weight": 10965
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:grip_vertical_military"
+                }
+              }
+            }
+          ],
+          "weight": 10965
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:grip_vertical_ranger"
+                }
+              }
+            }
+          ],
+          "weight": 10965
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:grip_vertical_talon"
+                }
+              }
+            }
+          ],
+          "weight": 10965
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:bayonet_6h3"
+                }
+              }
+            }
+          ],
+          "weight": 10965
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:bayonet_m9"
+                }
+              }
+            }
+          ],
+          "weight": 10965
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:deagle_golden_long_barrel"
+                }
+              }
+            }
+          ],
+          "weight": 10965
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:muzzle_brake_cyclone_d2"
+                }
+              }
+            }
+          ],
+          "weight": 10965
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:muzzle_brake_mastiff_sg"
+                }
+              }
+            }
+          ],
+          "weight": 10965
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:muzzle_brake_pioneer"
+                }
+              }
+            }
+          ],
+          "weight": 10965
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:muzzle_brake_timeless50"
+                }
+              }
+            }
+          ],
+          "weight": 10965
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:muzzle_brake_trex"
+                }
+              }
+            }
+          ],
+          "weight": 10965
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:muzzle_choke_sg"
+                }
+              }
+            }
+          ],
+          "weight": 10965
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:muzzle_compensator_trident"
+                }
+              }
+            }
+          ],
+          "weight": 10965
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:muzzle_silencer_knight_qd"
+                }
+              }
+            }
+          ],
+          "weight": 10965
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:muzzle_silencer_mirage"
+                }
+              }
+            }
+          ],
+          "weight": 10965
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:muzzle_silencer_phantom_s1"
+                }
+              }
+            }
+          ],
+          "weight": 10965
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:muzzle_silencer_ptilopsis"
+                }
+              }
+            }
+          ],
+          "weight": 10965
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:muzzle_silencer_sg"
+                }
+              }
+            }
+          ],
+          "weight": 10965
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:muzzle_silencer_socom_rc1"
+                }
+              }
+            }
+          ],
+          "weight": 10965
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:muzzle_silencer_ursus"
+                }
+              }
+            }
+          ],
+          "weight": 10965
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:muzzle_silencer_vulture"
+                }
+              }
+            }
+          ],
+          "weight": 10965
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:muzzle_silencer_wraith"
+                }
+              }
+            }
+          ],
+          "weight": 10965
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:oem_stock_light"
+                }
+              }
+            }
+          ],
+          "weight": 10965
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:oem_stock_removed"
+                }
+              }
+            }
+          ],
+          "weight": 10965
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:oem_stock_tactical"
+                }
+              }
+            }
+          ],
+          "weight": 10965
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:oem_stock_unfolded"
+                }
+              }
+            }
+          ],
+          "weight": 10965
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:stock_ak12"
+                }
+              }
+            }
+          ],
+          "weight": 10965
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:stock_carbon_bone_c5"
+                }
+              }
+            }
+          ],
+          "weight": 10965
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:stock_heavy_ctr"
+                }
+              }
+            }
+          ],
+          "weight": 10965
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:stock_hk_slim_line"
+                }
+              }
+            }
+          ],
+          "weight": 10965
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:stock_m4ss"
+                }
+              }
+            }
+          ],
+          "weight": 10965
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:stock_militech_b5"
+                }
+              }
+            }
+          ],
+          "weight": 10965
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:stock_moe"
+                }
+              }
+            }
+          ],
+          "weight": 10965
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:stock_psg"
+                }
+              }
+            }
+          ],
+          "weight": 10965
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:stock_ripstock"
+                }
+              }
+            }
+          ],
+          "weight": 10965
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:stock_sba3"
+                }
+              }
+            }
+          ],
+          "weight": 10965
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:stock_tactical_ar"
+                }
+              }
+            }
+          ],
+          "weight": 10965
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:laser_compact"
+                }
+              }
+            }
+          ],
+          "weight": 54054
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:laser_lopro"
+                }
+              }
+            }
+          ],
+          "weight": 54054
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:laser_ngal"
+                }
+              }
+            }
+          ],
+          "weight": 54054
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:laser_nightstick"
+                }
+              }
+            }
+          ],
+          "weight": 54054
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:laser_peq6"
+                }
+              }
+            }
+          ],
+          "weight": 54054
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:muzzle_brake_cthulhu"
+                }
+              }
+            }
+          ],
+          "weight": 10965
+        }
+      ]
+    }
+  ]
+}

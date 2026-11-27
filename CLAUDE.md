@@ -29,15 +29,15 @@ nothing from the mod. The history of every decision (13 to 18 Nov 2026) is in `d
   Flashlight 5.0+. Author `RakkuLyc`, license MIT (`LICENSE`).
 - **All numbers live in the top block of `tools/gen_loot.py`**; the loot values per item are summarized in `README.md`.
   Main values (per container, Luck 0, chest / hard chest): guns building 16.8% / 28.1%, police station 33.6% / 56.2%;
-  attachments = 1.2x guns; ammo 65% / 100% in building and police station (1 to 5 stacks), workshop 5% / 8.8%; ammo boxes
+  attachments BY CATEGORY and level (`ATT_ONE_IN`, see "Attachments" below); ammo 65% / 100% in building and police station (1 to 5 stacks), workshop 5% / 8.8%; ammo boxes
   1 in 14 / 20 / 30 (building, police station); healing (LesRaisins + First Aid, 16 items) BY LEVEL, 1 in 21.7 / 43.5 / 70 / 100 / 150 / 200 per item (Épico 200 and Lendário 250 until 27 Nov 2026) (Comum / Incomum / Raro / Muito raro / Épico / Lendário;
   `HEAL_ONE_IN`, `HEAL_LEVEL`; pharmacy has its own table by level since 27 Nov 2026: `HEAL_PHARMACY_BARREL_ONE_IN`, 1 in 21/25/25/27/50/58 per BARREL, chest = twice as likely), none in workshop, gas station, police station; M67/RGN/C4 9.2/4.1/4.1% in buildings (C4 1 to 4),
   2x in the police station; melee 1 in 50/50/82 (dagger, karambit, bat; bat 1 in 72 until 26 Nov 2026) everywhere except the pharmacy; milk 4% (building, house; category Rare), bread 16%
   (house; category Common) (the category of the food is a label only, `FOOD[...]["level"]`, no weight); workshop tools 1.0/1.0/0.05%; backpacks 1 in 20.8/32/51.2/72/91.2 (upgrades 1 in 26 to 79) and flashlights 1 in 10/16/16 (houses). Barrels:
   per-item chances halved, except backpacks (same as chests); guns/ammo/attachments much rarer (RATES).
 - Gun rarity: 7 categories (`GUN_CAT_ONE_IN`; machine gun 1 in 70 and launcher 1 in 65 since 26 Nov 2026, swapped by the user) x 5 levels (`GUN_LEVELS`, `LEVEL_W` 16/8/4/2/1). Calibers by level
-  (`docs/ammo_rarity.json`, `AMMO_LEVEL_W`, 22 calibers, .50 BMG 21-30 rounds; no Legendary ammo); attachments by level (100 items,
-  `docs/attachments_rarity.json`, `ATT_LEVEL_W`). Guns spawn with half a magazine (minigun 0).
+  (`docs/ammo_rarity.json`, `AMMO_LEVEL_W`, 22 calibers, .50 BMG 21-30 rounds; no Legendary ammo); attachments by category and level (100 items from
+  `docs/attachments_rarity.json` + the `ATT_EXTRA` overlay, `ATT_ONE_IN`). Guns spawn with half a magazine (minigun 0).
 - The level names in the data stay in Portuguese (Comum, Incomum, Raro, Épico, Lendário, Mítico, Sem raridade =
   Common, Uncommon, Rare, Epic, Legendary, Mythic, unrated): the generator reads them from `docs/*.json`.
 - **Source of the levels (26 Nov 2026):** the user's rarity structures (concrete color above each chest; a DOUBLE chest counts
@@ -46,7 +46,11 @@ nothing from the mod. The history of every decision (13 to 18 Nov 2026) is in `d
   color legend). `python3 -I tools/att_from_nbt.py <folder>` is a dry run (prints the diff and the `GUN_LEVELS` and `HEAL_LEVEL` blocks; needs `cura.nbt` too); `--write`
   rewrites `docs/ammo_rarity.json` and `docs/attachments_rarity.json`. The `.nbt` are NOT in the repository (a copy was lost once on
   19 Nov 2026; the JSON are the fallback). `blue_concrete` = the new level "Muito raro" (between Rare and Epic), only in `cura.nbt`, which sets the healing levels (`HEAL_LEVEL`). Removed from the loot on 26 Nov 2026 (not in the files): gun taurus943 (`GUN_EXCLUDED`; m1897 was removed too but the user put it back as Raro on 26 Nov 2026, see below), ammo 22wmr,
-  5 lasers, muzzle_brake_cthulhu, scopes 1866_4x/1873_6x/98k/retro_2x; new: stock_moe (Uncommon). No attachment is unrated any more.
+  5 lasers, muzzle_brake_cthulhu (both back on 27 Nov 2026, see "Attachments"), scopes 1866_4x/1873_6x/98k/retro_2x; new: stock_moe (Uncommon). No attachment is unrated any more.
+- **Attachments (27 Nov 2026, user):** they no longer follow the gun chance. `ATT_ONE_IN` in `gen_loot.py` gives each CATEGORY and LEVEL a "1 in N building chests" for ANY item of that level in the category (not per item; the N is split equally among the items of the level):
+  scopes Comum 15 / Incomum 20 / Raro 32 / Épico 43; extended magazines Comum 22 / Raro 43 / Épico 65 / Lendário 244 / Mítico 290; other attachments (grips, stocks, muzzles, lasers) Incomum 19 / Raro 37. The silencers stay inside "other" (Incomum).
+  Each category is its OWN pool (`att_scope`, `att_mag`, `att_other`; pick tables `pick/att_<category>`, weights `ATT_PICK_TOTAL`), so one chest can have one of each; written at 1/100 per mille (`ATT_SCALE`). Other themes/tiers = the building chest N x (their gun chance / the building chest gun chance): police station 2x, hard chest 1.67x, barrels about 0.04x. Checked exactly with the table calculator: every category and level = 1/N in the building chest, 2/N in the police station chest.
+  **Overlay in code, not in the JSON:** `ATT_EXTRA` adds the 5 craftable TACZ lasers (`laser_compact/lopro/ngal/nightstick/peq6`, Raro; `laser_peq15` is not craftable and `oem_side_cover` is a handguard cover: left out) and `muzzle_brake_cthulhu` (Incomum), which the user's `.nbt` do not list; `att_items()` merges them with `docs/attachments_rarity.json` and fails if a (category, level) has items without an N or the reverse. Do NOT edit `docs/attachments_rarity.json` by hand: `tools/att_from_nbt.py --write` rewrites it (same trap as m1897). `ammo_mod_overpressure_recoil` stays out (no level).
   **`tacz:m1897` (shotgun, Raro) is in `GUN_LEVELS` BY HAND**: it is not in the user's `.nbt` files (he forgot it), so `tools/att_from_nbt.py`'s printed `GUN_LEVELS` block does not list it; keep it when pasting that block.
 - **Pre-release review (18 Nov 2026)**, branch `revisao-pre-lancamento`, not merged or pushed: bugs fixed (RCON reading
   of long replies, sampler with exact counts, tools writing `docs/` from any folder), automated tests, Gradle
@@ -135,7 +139,7 @@ Style chosen by the user: gradient, Comum also colored, NOT configurable. Only m
 - Writes `data/amctaczloot/loot_table/<theme>/<tier>_core.json` (gun, attachment and ammo pools + one pool per item),
   `<tier>_firstaid.json`, `house/<tier>_backpacks.json`, `house/<tier>_flashlight.json`, the pick tables in `pick/`,
   one loot modifier per table, and the 36 junk tables in `data/abandonedmoderncity/loot_table/chests/`. Tiers chest,
-  chest_hard, barrel, barrel_hard (no pot). 47 tables, 44 loot modifiers.
+  chest_hard, barrel, barrel_hard (no pot). 49 tables, 44 loot modifiers.
 - Also writes `assets/amctaczloot/rarity.json` (`rarity_map()`): the 7 levels with their color (official dye-concrete hex) and the level
   of EVERY item the mod can drop, for the client-side rarity display (visual rarity, 26 Nov 2026).
   No vanilla item is rated (user's decision, 26 Nov 2026: bread and the 3 tools would show a rarity everywhere in the game; their `level` in FOOD/TOOLS stays a label).

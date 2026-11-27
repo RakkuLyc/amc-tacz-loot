@@ -1,0 +1,265 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:ammo_mod_fmj"
+                }
+              }
+            }
+          ],
+          "weight": 10246
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:ammo_mod_he"
+                }
+              }
+            }
+          ],
+          "weight": 34483
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:ammo_mod_hp"
+                }
+              }
+            }
+          ],
+          "weight": 10246
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:ammo_mod_i"
+                }
+              }
+            }
+          ],
+          "weight": 10246
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:ammo_mod_slug"
+                }
+              }
+            }
+          ],
+          "weight": 10246
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:extended_mag_1"
+                }
+              }
+            }
+          ],
+          "weight": 113636
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:extended_mag_2"
+                }
+              }
+            }
+          ],
+          "weight": 58140
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:extended_mag_3"
+                }
+              }
+            }
+          ],
+          "weight": 38462
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:light_extended_mag_1"
+                }
+              }
+            }
+          ],
+          "weight": 113636
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:light_extended_mag_2"
+                }
+              }
+            }
+          ],
+          "weight": 58140
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:light_extended_mag_3"
+                }
+              }
+            }
+          ],
+          "weight": 38462
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:shotgun_extended_mag_1"
+                }
+              }
+            }
+          ],
+          "weight": 113636
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:shotgun_extended_mag_2"
+                }
+              }
+            }
+          ],
+          "weight": 58140
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:shotgun_extended_mag_3"
+                }
+              }
+            }
+          ],
+          "weight": 38462
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:sniper_extended_mag_1"
+                }
+              }
+            }
+          ],
+          "weight": 113636
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:sniper_extended_mag_2"
+                }
+              }
+            }
+          ],
+          "weight": 58140
+        },
+        {
+          "type": "minecraft:item",
+          "name": "tacz:attachment",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "AttachmentId": "tacz:sniper_extended_mag_3"
+                }
+              }
+            }
+          ],
+          "weight": 38462
+        }
+      ]
+    }
+  ]
+}

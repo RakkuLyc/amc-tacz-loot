@@ -848,3 +848,11 @@ Lendario de municao de 1/134 para 1/100 baus".)
 - User's request: Épico 1 in 150 chests and Lendário 1 in 200 (`HEAL_ONE_IN`; before 200 and 250), per item, as the other levels. Épico has 2 items (morphine, surv12), so ANY Épico = 1 in 75 (was 1 in 100); Lendário has 1 item (morphine injector) = 1 in 200.
   Barrels half; hard chests the same as normal; the pharmacy has its own table (not affected). Comum to Muito raro unchanged.
 - Simulation approved by the user before the commit: opening building chests until 1 healing item of EACH level appeared: 40 runs, mean 206 chests (exact 229), median 167 (exact 173), min 40, max 708; 90% finish within 464 chests (exact). The Lendário is the bottleneck.
+
+## 27 Nov 2026 — attachments by category and level (`ATT_ONE_IN`)
+- User's request: scopes and extended magazines are separated from the other attachments and each category gets its own "1 in N building chests" per level: scopes Comum 15, Incomum 20, Raro 32, Épico 43; extended magazines Comum 22, Raro 43, Épico 65, Lendário 244, Mítico 290; the remaining attachments Incomum 19 (+ `muzzle_brake_cthulhu`) and Raro 37 (+ the 5 craftable TACZ lasers).
+  The silencers stay among the "other" attachments (Incomum) in this repository.
+- Interpretation: the N is the chance of ANY item of that level in the category (per item it would put a Comum scope in 1 of every 1.5 chests). Replaces "attachments = 1.2x the gun chance, weight by level" (`ATT_FRACTION_OF_GUN`, `ATT_LEVEL_W`, pick table `pick/att`: removed).
+  Old building chest -> new (any item of the level, all categories): Comum 1 in 16.9 -> 9.2, Incomum 1 in 8.0 -> 10.0, Raro 1 in 95 -> 12.6, Épico 1 in 158 -> 26.1, Lendário 1 in 946 -> 244, Mítico 1 in 7,576 -> 290; any attachment 1 in 5.0 -> 1 in 3.26 (calculated exactly).
+  Other containers keep their old proportion to the building chest (guns ratio): police station 2x, hard chest 1.67x, barrels about 0.04x (police hard chest: scopes alone reach 57%, so each category is an independent pool).
+- Tests: `test_loot.py` (categories keyed by pick table name). Exact check with the table calculator; NOT sampled in the engine and NOT tested in game (the user waived tests for this change).
