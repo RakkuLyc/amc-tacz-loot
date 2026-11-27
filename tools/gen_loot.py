@@ -87,7 +87,9 @@ CORE_POOLS = (("gun",), ("att",), ("ammo",))
 #   building's, see RATES).
 # - Within a category, the weight of EACH gun depends only on its level (LEVEL_W, the same in every category: each level
 #   is worth half of the previous one).
-GUN_CAT_ONE_IN = dict(pistol=25, smg=29, rifle=42, shotgun=42, mg=65, sniper=60, rpg=70)
+# 26 Nov 2026 (user): machine guns and launchers swapped weights (mg 65 -> 70, rpg 70 -> 65): a machine gun clears a horde better than a
+# launcher (slow reload, one shot at a time), so it is the rarer one. The sum of 1/N does not change (the total gun chance stays).
+GUN_CAT_ONE_IN = dict(pistol=25, smg=29, rifle=42, shotgun=42, mg=70, sniper=60, rpg=65)
 GUN_TYPE_MERGE = {"dmr": "rifle"}
 GUN_WEIGHT_TOTAL = 100000  # sum of the gun weights in the pick table (only the proportion matters)
 LEVEL_W = dict(Comum=16, Incomum=8, Raro=4, Épico=2, Lendário=1)   # Common, Uncommon, Rare, Epic, Legendary

@@ -828,3 +828,10 @@ Lendario de municao de 1/134 para 1/100 baus".)
 - `CLAUDE.md`: "Visual rarity" section rewritten as a final description (what, data, classes, slots, backpacks, hotbar, tooltip, what was verified and NOT tested, pitfalls, pending).
 - NOT touched: `docs/MODRINTH.md` (the user's untracked file; still says "data-only (no Java code)"): proposed new wording given to the user. Pending: port to the Personal repository.
 - In-game approvals the user gave: stage 3 (slot colors) in his instance, final hotbar in the dev client (NOT yet in his instance, which has ImmediatelyFast). m1897 as Raro was his request (sampled on the test server, not seen in game).
+
+## 26 Nov 2026 — machine guns and launchers swap category weights
+- User's request: "Eu gostaria que as categorias metralhadora e lançador trocassem de pesos, em minha visão uma metralhadora tem capacidade de limpar uma horda inteira de zumbis muito melhor do que uma rpg ou
+  lança-granadas devido a seu carregamento lento e apenas um disparo por vez." Applied to both repositories (user's answer).
+- `GUN_CAT_ONE_IN`: mg 65 -> 70, rpg 70 -> 65 (building chest: machine gun 1 in 65 -> 1 in 70, launcher 1 in 70 -> 1 in 65). The sum of 1/N is the same, so the total gun chance (16.8% in the building chest) did not change;
+  only the pick table `pick/gun_default.json` changed (the weights of the 5 machine guns went down, those of m320 and rpg7 up).
+

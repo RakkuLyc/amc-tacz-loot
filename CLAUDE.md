@@ -35,7 +35,7 @@ nothing from the mod. The history of every decision (13 to 18 Nov 2026) is in `d
   2x in the police station; melee 1 in 50/50/72 (dagger, karambit, bat) everywhere except the pharmacy; milk 4% (building, house; category Rare), bread 16%
   (house; category Common) (the category of the food is a label only, `FOOD[...]["level"]`, no weight); workshop tools 1.0/1.0/0.05%; backpacks 1 in 20.8/32/51.2/72/91.2 (upgrades 1 in 26 to 79) and flashlights 1 in 10/16/16 (houses). Barrels:
   per-item chances halved, except backpacks (same as chests); guns/ammo/attachments much rarer (RATES).
-- Gun rarity: 7 categories (`GUN_CAT_ONE_IN`) x 5 levels (`GUN_LEVELS`, `LEVEL_W` 16/8/4/2/1). Calibers by level
+- Gun rarity: 7 categories (`GUN_CAT_ONE_IN`; machine gun 1 in 70 and launcher 1 in 65 since 26 Nov 2026, swapped by the user) x 5 levels (`GUN_LEVELS`, `LEVEL_W` 16/8/4/2/1). Calibers by level
   (`docs/ammo_rarity.json`, `AMMO_LEVEL_W`, 22 calibers, .50 BMG 21-30 rounds; no Legendary ammo); attachments by level (100 items,
   `docs/attachments_rarity.json`, `ATT_LEVEL_W`). Guns spawn with half a magazine (minigun 0).
 - The level names in the data stay in Portuguese (Comum, Incomum, Raro, Épico, Lendário, Mítico, Sem raridade =
