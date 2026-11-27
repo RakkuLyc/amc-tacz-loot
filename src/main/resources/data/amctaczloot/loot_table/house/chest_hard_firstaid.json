@@ -104,13 +104,13 @@
           "type": "minecraft:item",
           "name": "firstaid:morphine",
           "functions": [],
-          "weight": 500,
-          "quality": 125
+          "weight": 667,
+          "quality": 167
         },
         {
           "type": "minecraft:empty",
-          "weight": 99500,
-          "quality": -125
+          "weight": 99333,
+          "quality": -167
         }
       ],
       "bonus_rolls": 0.0
@@ -140,13 +140,13 @@
           "type": "minecraft:item",
           "name": "firstaid:morphine_injector",
           "functions": [],
-          "weight": 400,
-          "quality": 100
+          "weight": 500,
+          "quality": 125
         },
         {
           "type": "minecraft:empty",
-          "weight": 99600,
-          "quality": -100
+          "weight": 99500,
+          "quality": -125
         }
       ],
       "bonus_rolls": 0.0

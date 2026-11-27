@@ -156,7 +156,8 @@ ATT_LEVEL_W = {"Comum": 16, "Incomum": 8, "Raro": 4, "Épico": 2, "Lendário": 1
 # Before (until 26 Nov 2026) the chance of each item was typed by hand in ‰ (history of the old values in docs/HISTORY.md).
 # Comum/Incomum keep the EXACT old values (4.6% and 2.3%); Raro 1 in 70 (user's proposal), Muito raro 1 in 100, Épico 1 in 200,
 # Lendário 1 in 250 (user: "adjust the Legendary to 1 in 250").
-HEAL_ONE_IN = {"Comum": 1000 / 46, "Incomum": 1000 / 23, "Raro": 70, "Muito raro": 100, "Épico": 200, "Lendário": 250}
+# 27 Nov 2026 (user): Épico 200 -> 150, Lendário 250 -> 200 (buildings and houses; PENDING the user's approval of the simulation).
+HEAL_ONE_IN = {"Comum": 1000 / 46, "Incomum": 1000 / 23, "Raro": 70, "Muito raro": 100, "Épico": 150, "Lendário": 200}
 HEAL_LEVEL = dict(
     lr=dict(vaseline="Comum", ibuprofen="Incomum", amoxycillin="Comum", goldenstar="Comum", blood_pack="Incomum",
             carfak="Raro", ai2="Muito raro", cms="Muito raro", surv12="Épico"),

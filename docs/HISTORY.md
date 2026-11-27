@@ -843,3 +843,8 @@ Lendario de municao de 1/134 para 1/100 baus".)
 - User's request: healing in the pharmacy "1 in N barrels" by level: Comum 21, Incomum 25, Raro 25, Muito raro 27, Épico 50, Lendário 58; chests twice as likely ("rarity reduced by half": chest = 1 in N/2, i.e. 10.5 / 12.5 / 12.5 / 13.5 / 25 / 29).
   Replaces the values frozen since 17 Nov 2026 (`HEAL_PHARMACY_FIXED`, removed): 4.0% to 15% per item, set item by item (plaster 15%, most 9.2%, down to 4.0%), not by level. New table `HEAL_PHARMACY_BARREL_ONE_IN` in `gen_loot.py`; the barrel multiplier (x0.5) is the generic one.
   Effect in the chest (before -> now): Comum 1 in 10.9 -> 10.5 (plaster 1 in 6.7 -> 10.5, rarer); Incomum 1 in 11 -> 12.5; Raro 1 in 12 -> 12.5; Muito raro 1 in 12.5/14.3 -> 13.5; morphine 1 in 12.2 -> 25; surv12 25 -> 25; morphine injector 25 -> 29. Exact values checked with the table calculator.
+
+## 27 Nov 2026 — healing in buildings and houses: Épico 150, Lendário 200
+- User's request: Épico 1 in 150 chests and Lendário 1 in 200 (`HEAL_ONE_IN`; before 200 and 250), per item, as the other levels. Épico has 2 items (morphine, surv12), so ANY Épico = 1 in 75 (was 1 in 100); Lendário has 1 item (morphine injector) = 1 in 200.
+  Barrels half; hard chests the same as normal; the pharmacy has its own table (not affected). Comum to Muito raro unchanged.
+- Simulation approved by the user before the commit: opening building chests until 1 healing item of EACH level appeared: 40 runs, mean 206 chests (exact 229), median 167 (exact 173), min 40, max 708; 90% finish within 464 chests (exact). The Lendário is the bottleneck.
