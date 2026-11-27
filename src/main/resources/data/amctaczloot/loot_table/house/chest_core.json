@@ -5,6 +5,23 @@
       "rolls": 1,
       "entries": [
         {
+          "type": "minecraft:loot_table",
+          "value": "amctaczloot:pick/gun_default",
+          "weight": 56,
+          "quality": 14
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 944,
+          "quality": -14
+        }
+      ],
+      "bonus_rolls": 0.2
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
           "type": "minecraft:item",
           "name": "lrtactical:consumable",
           "functions": [

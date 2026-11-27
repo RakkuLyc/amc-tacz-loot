@@ -856,3 +856,9 @@ Lendario de municao de 1/134 para 1/100 baus".)
   Old building chest -> new (any item of the level, all categories): Comum 1 in 16.9 -> 9.2, Incomum 1 in 8.0 -> 10.0, Raro 1 in 95 -> 12.6, Épico 1 in 158 -> 26.1, Lendário 1 in 946 -> 244, Mítico 1 in 7,576 -> 290; any attachment 1 in 5.0 -> 1 in 3.26 (calculated exactly).
   Other containers keep their old proportion to the building chest (guns ratio): police station 2x, hard chest 1.67x, barrels about 0.04x (police hard chest: scopes alone reach 57%, so each category is an independent pool).
 - Tests: `test_loot.py` (categories keyed by pick table name). Exact check with the table calculator; NOT sampled in the engine and NOT tested in game (the user waived tests for this change).
+
+## 27 Nov 2026 — TACZ guns in houses (3x rarer than in buildings)
+- User's request: add the TACZ guns to the house loot, 3x rarer than in the building in every category; no ammo and no attachments. Public and Personal repositories.
+- Code: `HOUSE_GUN_RARER = 3`; the house gun chance is the building's divided by 3 in every tier (chest 5.6%, hard chest 9.37%, barrel 0.20%, hard barrel 0.33%), with the same pick table, so each category and level is 3x rarer.
+  `ATT_EXCLUDED_THEMES = ("house",)` keeps the attachment pools out of the house; the house has no ammo pool. `weights()` now uses `ATT_SCALE` (1/100 per mille) for any pool with a fractional rate (9.37 and 0.33 are not whole per mille).
+- Measured on the dev server (Luck 0): house chest 2213/40000 = 5.53% (expected 5.60%), hard chest 2901/30000 = 9.67% (9.37%), barrel 115/60000 = 0.19% (0.20%); building chest 16.86% (16.80%). No TACZ ammo or attachment appeared in the house.

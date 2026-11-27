@@ -298,11 +298,19 @@ JUNK_SHAPE = {"chest": (1000, 2, 4), "chest_hard": (1000, 2, 4), "barrel": (300,
 ITEM_RES = 100
 # =====================================================================================================================
 
+# HOUSE guns (user, 27 Nov 2026): every category and level is HOUSE_GUN_RARER times rarer than in the building, in every tier: the house gun chance is
+# the building's divided by this (same pick tables = same split by category and level). No ammo and no attachments with them (ATT_EXCLUDED_THEMES).
+# 2 decimals in per mille (a fractional rate makes weights() use ATT_SCALE).
+HOUSE_GUN_RARER = 3
+ATT_EXCLUDED_THEMES = ("house",)
+for _t, _r in RATES["house"].items():
+    _r["gun"] = round(RATES["building"][_t]["gun"] / HOUSE_GUN_RARER, 2)
+
 # attachments: per category, the building chest chance (ATT_ONE_IN) x this tier's gun chance / the building chest's gun chance,
 # in every theme/tier that has guns. In per mille with 2 decimals (written with ATT_SCALE in weights()).
-for _th in RATES.values():
+for _name, _th in RATES.items():
     for _r in _th.values():
-        if "gun" in _r:
+        if "gun" in _r and _name not in ATT_EXCLUDED_THEMES:
             _k = _r["gun"] / RATES["building"]["chest"]["gun"]
             for _c, _lv in ATT_ONE_IN.items():
                 _r["att_" + _c] = round(PER_MILLE * _k * sum(1 / _n for _n in _lv.values()), 2)
@@ -638,7 +646,7 @@ def weights(rates):
     """(weight, quality) per category + empty, summing to PER_MILLE at Luck 0 (x ATT_SCALE for the attachment pools) and staying about the same with Luck
 
     (the empty quality is minus the sum of the others)."""
-    sc = ATT_SCALE if all(c.startswith("att_") for c in rates) else 1
+    sc = ATT_SCALE if all(c.startswith("att_") for c in rates) or any(w != round(w) for w in rates.values()) else 1
     res = {}
     for c, w in rates.items():
         wi = round(w * sc)
