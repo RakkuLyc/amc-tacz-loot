@@ -298,6 +298,11 @@ JUNK_SHAPE = {"chest": (1000, 2, 4), "chest_hard": (1000, 2, 4), "barrel": (300,
 ITEM_RES = 100
 # =====================================================================================================================
 
+# WORKSHOP ammo (user, 27 Nov 2026): the same chance as the building in every tier (65 / 100 / 7.8 / 14.2%). The caliber split (pick/ammo_default,
+# AMMO_LEVEL_W) and the number of stacks (AMMO_STACKS) were already shared by every theme. Before: 5 / 8.8 / 1.9 / 3.8%.
+for _t, _r in RATES["workshop"].items():
+    _r["ammo"] = RATES["building"][_t]["ammo"]
+
 # HOUSE guns (user, 27 Nov 2026): every category and level is HOUSE_GUN_RARER times rarer than in the building, in every tier: the house gun chance is
 # the building's divided by this (same pick tables = same split by category and level). No ammo and no attachments with them (ATT_EXCLUDED_THEMES).
 # 2 decimals in per mille (a fractional rate makes weights() use ATT_SCALE).

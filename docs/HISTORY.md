@@ -862,3 +862,7 @@ Lendario de municao de 1/134 para 1/100 baus".)
 - Code: `HOUSE_GUN_RARER = 3`; the house gun chance is the building's divided by 3 in every tier (chest 5.6%, hard chest 9.37%, barrel 0.20%, hard barrel 0.33%), with the same pick table, so each category and level is 3x rarer.
   `ATT_EXCLUDED_THEMES = ("house",)` keeps the attachment pools out of the house; the house has no ammo pool. `weights()` now uses `ATT_SCALE` (1/100 per mille) for any pool with a fractional rate (9.37 and 0.33 are not whole per mille).
 - Measured on the dev server (Luck 0): house chest 2213/40000 = 5.53% (expected 5.60%), hard chest 2901/30000 = 9.67% (9.37%), barrel 115/60000 = 0.19% (0.20%); building chest 16.86% (16.80%). No TACZ ammo or attachment appeared in the house.
+
+## 27 Nov 2026 — Workshop ammo = building ammo
+- User's request: the workshop gets the same ammo as the buildings. The caliber split by rarity level (`pick/ammo_default`, `AMMO_LEVEL_W`) and the number of stacks (1 to 5) were already shared by all themes; what changed is the CHANCE of ammo per container: workshop 5 / 8.8 / 1.9 / 3.8% -> 65 / 100 / 7.8 / 14.2% (chest, hard chest, barrel, hard barrel), now copied from the building in the generator.
+- Measured on the dev server (public): workshop chest 60000 containers, every caliber within noise of the exact value (sum of z^2 = 17.1 for 22 calibers); an earlier sample of 20000 gave 34.5 and was resampled. The Personal README said 4% / 7% before (stale; the code had 5 / 8.8). Personal not measured in the engine.

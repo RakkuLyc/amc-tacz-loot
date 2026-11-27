@@ -29,7 +29,7 @@ nothing from the mod. The history of every decision (13 to 18 Nov 2026) is in `d
   Flashlight 5.0+. Author `RakkuLyc`, license MIT (`LICENSE`).
 - **All numbers live in the top block of `tools/gen_loot.py`**; the loot values per item are summarized in `README.md`.
   Main values (per container, Luck 0, chest / hard chest): guns building 16.8% / 28.1%, police station 33.6% / 56.2%, house 5.6% / 9.4% (1/3 of the building since 27 Nov 2026, `HOUSE_GUN_RARER`; no ammo or attachments in the house);
-  attachments BY CATEGORY and level (`ATT_ONE_IN`, see "Attachments" below); ammo 65% / 100% in building and police station (1 to 5 stacks), workshop 5% / 8.8%; ammo boxes
+  attachments BY CATEGORY and level (`ATT_ONE_IN`, see "Attachments" below); ammo 65% / 100% in building and police station (1 to 5 stacks), workshop the same as the building since 27 Nov 2026 (was 5% / 8.8%; `RATES["workshop"][tier]["ammo"]` is copied from the building); ammo boxes
   1 in 14 / 20 / 30 (building, police station); healing (LesRaisins + First Aid, 16 items) BY LEVEL, 1 in 21.7 / 43.5 / 70 / 100 / 150 / 200 per item (Épico 200 and Lendário 250 until 27 Nov 2026) (Comum / Incomum / Raro / Muito raro / Épico / Lendário;
   `HEAL_ONE_IN`, `HEAL_LEVEL`; pharmacy has its own table by level since 27 Nov 2026: `HEAL_PHARMACY_BARREL_ONE_IN`, 1 in 21/25/25/27/50/58 per BARREL, chest = twice as likely), none in workshop, gas station, police station; M67/RGN/C4 9.2/4.1/4.1% in buildings (C4 1 to 4),
   2x in the police station; melee 1 in 50/50/82 (dagger, karambit, bat; bat 1 in 72 until 26 Nov 2026) everywhere except the pharmacy; milk 4% (building, house; category Rare), bread 16%
