@@ -907,3 +907,11 @@ Lendario de municao de 1/134 para 1/100 baus".)
 - Checked: exact value of every (type, level) = 1/N (max deviation 0.0021%); dev server, only guns switched on: building chest 60000 (sum of z^2 = 14.5 for 25 rows; 25.20% with a gun),
   house 20000 (8.41%). Personal: generator, tests and file comparison only; the "only guns" jar was rebuilt from the new jar.
 
+## 28 Nov 2026 — Police station guns = 3x the building
+- User (after testing the buildings: "testado e aprovado"): guns in the police station 3x more common than in the building, with the same per-level scheme (3x the NEW building, not the old police
+  numbers). The hard chest would be 125.9%: capped at 100% (user's choice), so there it is 2.38x the building and every hard chest has a gun.
+- Code: `POLICE_GUN_COMMONER = 3`, police gun chance = min(100%, building x 3) per tier, pick table `pick/gun_default`; the old police scheme (`GUN_OLD_*`, `gun_weights_old()`, `pick/gun_police`,
+  `pick_name()`) removed. Attachments unchanged (still 2x the building through `GUN_TIER_MULT`). Only the 4 police core tables changed (non-gun pools compared with HEAD: identical) and gun_police.json is gone.
+- Result: police station 75.24% / 100% / 2.69% / 4.48% (was 33.6 / 56.2 / 1.2 / 2.0%). Dev server, only guns on: police chest 40000 (sum of z^2 = 18.5 for 25 rows vs N/3; 75.17% with a gun),
+  police hard chest 10000 (100.00%), building chest 20000 (25.32%, unchanged).
+

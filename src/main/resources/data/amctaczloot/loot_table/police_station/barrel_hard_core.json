@@ -6,14 +6,14 @@
       "entries": [
         {
           "type": "minecraft:loot_table",
-          "value": "amctaczloot:pick/gun_police",
-          "weight": 20,
-          "quality": 5
+          "value": "amctaczloot:pick/gun_default",
+          "weight": 4479,
+          "quality": 1120
         },
         {
           "type": "minecraft:empty",
-          "weight": 980,
-          "quality": -5
+          "weight": 95521,
+          "quality": -1120
         }
       ],
       "bonus_rolls": 0.0,

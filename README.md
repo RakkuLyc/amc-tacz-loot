@@ -48,7 +48,7 @@ Chances below are **per container, at Luck 0**. "Hard" containers are the AMC co
 | Guns (TACZ) | building | 25.1% / 42.0% (barrels 0.9% / 1.5%); 1 in N per type AND level, split equally among the guns of the level; each level 1.5x rarer than the previous one: |
 | | | pistols Common 31, Uncommon 46, Rare 70, Epic 105; SMGs 48, 72, 108, 162; rifles 60, 90, 135, 202; shotguns 69, 104, 155, 233, Legendary 349 |
 | | | machine guns Rare 141, Epic 212, Legendary 317; snipers 107, 160, 241, 361; launchers Epic 133 |
-| | police station | 33.6% / 56.2% (old scheme, unchanged: 1 in N per type, split by a weight per level 16/8/4/2/1) |
+| | police station | 75.2% / 100% (3x the building in every type and level; the hard chest is capped at 100%; barrels 2.7% / 4.5%) |
 | | house | 8.4% / 14.0% (1/3 of the building, every category and level; no ammo or attachments with them) |
 | Attachments (TACZ), 1 in N building chests = ANY attachment of that level in the category | | |
 | Scopes | building chest | Common 15, Uncommon 20, Rare 32, Epic 43 |

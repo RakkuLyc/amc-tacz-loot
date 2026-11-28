@@ -101,12 +101,10 @@ GUN_ONE_IN = {
     "sniper":  {"Comum": 107, "Incomum": 160, "Raro": 241, "Épico": 361},
     "rpg":     {"Épico": 133},
 }
-# POLICE STATION (user, 28 Nov 2026: "ignore a delegacia por enquanto, quero apenas nos prédios"): the police station keeps the OLD scheme
-# exactly (its own pick table pick/gun_police and its old gun chances in RATES): N per category split among the guns by a weight per level.
-GUN_OLD_THEMES = ("police_station",)
-GUN_OLD_CAT_ONE_IN = dict(pistol=25, smg=29, rifle=42, shotgun=42, mg=70, sniper=60, rpg=65)
-GUN_OLD_LEVEL_W = dict(Comum=16, Incomum=8, Raro=4, Épico=2, Lendário=1)
-GUN_OLD_WEIGHT_TOTAL = 100000
+# POLICE STATION (user, 28 Nov 2026, after testing the buildings): every gun type and level POLICE_GUN_COMMONER times more common than in the building,
+# in every tier, with the same pick table (pick/gun_default); the police station hard chest (3 x 41.95%) is capped at 100% (user's choice). Before this,
+# for a few hours of the same day, the police station kept the old scheme (N per category split by a weight per level 16/8/4/2/1; 33.6 / 56.2 / 1.2 / 2.0%).
+POLICE_GUN_COMMONER = 3
 GUN_TYPE_MERGE = {"dmr": "rifle"}
 GUN_WEIGHT_TOTAL = 10_000_000  # sum of the gun weights in the pick table (only the proportion matters)
 # level -> guns. 26 Nov 2026: reclassified from the user's structures (pistols, rifles, shotguns, smgs, snipers, machinegun and
@@ -315,16 +313,16 @@ ITEM_RES = 100
 # =====================================================================================================================
 
 # GUNS per tier (28 Nov 2026): building chest = sum of 1/N of GUN_ONE_IN; every other theme/tier keeps the proportion its RATES number had to the
-# building chest's (GUN_TIER_MULT: hard chest 1.67x, barrels about 1/28 and 1/17), capped at 100%; the police station is left out (GUN_OLD_THEMES).
-# The attachments use the old multiplier (GUN_TIER_MULT) everywhere, so they do not change.
+# building chest's (GUN_TIER_MULT: hard chest 1.67x, barrels about 1/28 and 1/17), capped at 100%; the police station = the building x POLICE_GUN_COMMONER.
+# The attachments use the old multiplier (GUN_TIER_MULT: police station 2x, hard chest 1.67x...) everywhere, so they do not change.
 GUN_BUILDING_CHEST = PER_MILLE * sum(1 / _n for _d in GUN_ONE_IN.values() for _n in _d.values())
 GUN_TIER_MULT = {_th: {_t: _r["gun"] / RATES["building"]["chest"]["gun"] for _t, _r in _tiers.items() if "gun" in _r}
                  for _th, _tiers in RATES.items()}
 for _th, _m in GUN_TIER_MULT.items():
-    if _th in GUN_OLD_THEMES:
-        continue                      # the police station keeps its old gun chances (336 / 562 / 12 / 20 per mille)
     for _t, _k in _m.items():
         RATES[_th][_t]["gun"] = min(PER_MILLE, round(GUN_BUILDING_CHEST * _k, 2))
+for _t, _r in RATES["police_station"].items():
+    _r["gun"] = min(PER_MILLE, round(RATES["building"][_t]["gun"] * POLICE_GUN_COMMONER, 2))
 
 # WORKSHOP ammo (user, 27 Nov 2026): the same chance as the building in every tier (65 / 100 / 7.8 / 14.2%). The caliber split (pick/ammo_default,
 # AMMO_LEVEL_W) and the number of stacks (AMMO_STACKS) were already shared by every theme. Before: 5 / 8.8 / 1.9 / 3.8%.
@@ -350,11 +348,6 @@ for _name, _th in RATES.items():
                 assert _r["att_" + _c] < PER_MILLE, "attachment category above 100%"
 
 GUN_LEVEL = {g: (cat, lv) for cat, d in GUN_LEVELS.items() for lv, gs in d.items() for g in gs.split()}
-def pick_name(theme, c):
-    """Pick table (pick/...) of the category `c` in `theme`: the police station guns use pick/gun_police (old scheme)."""
-    return "gun_police" if c == "gun" and theme in GUN_OLD_THEMES else PICK[c]
-
-
 PICK = {"gun": "gun_default", "ammo": "ammo_default", **{"att_" + _c: "att_" + _c for _c in ATT_ONE_IN}}   # category -> pick table (pick/...)
 
 
@@ -389,19 +382,6 @@ def gun_weights():
         n[GUN_LEVEL[g]] = n.get(GUN_LEVEL[g], 0) + 1
     tot = sum(1 / v for d in GUN_ONE_IN.values() for v in d.values())
     return {g: max(1, round(GUN_WEIGHT_TOTAL / GUN_ONE_IN[GUN_LEVEL[g][0]][GUN_LEVEL[g][1]] / n[GUN_LEVEL[g]] / tot)) for g in guns}
-
-
-def gun_weights_old():
-    """Police station only (pick/gun_police): the old weights, N per category (GUN_OLD_CAT_ONE_IN) x GUN_OLD_LEVEL_W of the level / sum of the
-    category's levels (the scheme of 17-27 Nov 2026, kept exactly)."""
-    guns = eligible_guns()
-    cat_share = {c: 1.0 / n for c, n in GUN_OLD_CAT_ONE_IN.items()}
-    tot = sum(cat_share.values())
-    cat_share = {c: v / tot for c, v in cat_share.items()}
-    sums = {c: sum(GUN_OLD_LEVEL_W[GUN_LEVEL[g][1]] for g in guns if GUN_LEVEL[g][0] == c) for c in cat_share}
-    return {g: max(1, round(GUN_OLD_WEIGHT_TOTAL * cat_share[GUN_LEVEL[g][0]] * GUN_OLD_LEVEL_W[GUN_LEVEL[g][1]]
-                            / sums[GUN_LEVEL[g][0]]))
-            for g in guns}
 
 
 def ammo_weights():
@@ -626,7 +606,6 @@ def pick_tables():
     out = {}
     # the "_default" names are kept for compatibility (from when the police station had its own profile)
     out["pick/gun_default"] = (table([pool([with_w(e_gun(g), w) for g, w in gun_weights().items()])]), None)
-    out["pick/gun_police"] = (table([pool([with_w(e_gun(g), w) for g, w in gun_weights_old().items()])]), None)
     out["pick/ammo_default"] = (table([pool([with_w(e_ammo(c), w) for c, w in ammo_weights().items()],
                                             {"type": "minecraft:uniform",
                                              "min": AMMO_STACKS[0], "max": AMMO_STACKS[1]})]), None)
@@ -761,7 +740,7 @@ def main_tables():
                     if c == "empty":
                         e = {"type": "minecraft:empty"}
                     else:
-                        e = {"type": "minecraft:loot_table", "value": "%s:pick/%s" % (MOD, pick_name(theme, c))}
+                        e = {"type": "minecraft:loot_table", "value": "%s:pick/%s" % (MOD, PICK[c])}
                     ent.append({**e, "weight": w, "quality": q})
                 pools.append(gated(pool(ent, rolls, bonus), "acessorios" if group[0].startswith("att_") else CORE_TOGGLE[group[0]]))
             for kind, i, p in item_chances(theme, tier):
