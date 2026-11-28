@@ -17,13 +17,13 @@
               }
             }
           ],
-          "weight": 9524,
-          "quality": 2381
+          "weight": 9428,
+          "quality": 2357
         },
         {
           "type": "minecraft:empty",
-          "weight": 90476,
-          "quality": -2381
+          "weight": 90572,
+          "quality": -2357
         }
       ],
       "bonus_rolls": 0.0,
@@ -60,13 +60,13 @@
               }
             }
           ],
-          "weight": 8000,
-          "quality": 2000
+          "weight": 7418,
+          "quality": 1854
         },
         {
           "type": "minecraft:empty",
-          "weight": 92000,
-          "quality": -2000
+          "weight": 92582,
+          "quality": -1854
         }
       ],
       "bonus_rolls": 0.0,
@@ -103,13 +103,13 @@
               }
             }
           ],
-          "weight": 9524,
-          "quality": 2381
+          "weight": 9428,
+          "quality": 2357
         },
         {
           "type": "minecraft:empty",
-          "weight": 90476,
-          "quality": -2381
+          "weight": 90572,
+          "quality": -2357
         }
       ],
       "bonus_rolls": 0.0,
@@ -146,13 +146,13 @@
               }
             }
           ],
-          "weight": 9524,
-          "quality": 2381
+          "weight": 9428,
+          "quality": 2357
         },
         {
           "type": "minecraft:empty",
-          "weight": 90476,
-          "quality": -2381
+          "weight": 90572,
+          "quality": -2357
         }
       ],
       "bonus_rolls": 0.0,
@@ -189,13 +189,13 @@
               }
             }
           ],
-          "weight": 8000,
-          "quality": 2000
+          "weight": 7418,
+          "quality": 1854
         },
         {
           "type": "minecraft:empty",
-          "weight": 92000,
-          "quality": -2000
+          "weight": 92582,
+          "quality": -1854
         }
       ],
       "bonus_rolls": 0.0,
@@ -232,13 +232,13 @@
               }
             }
           ],
-          "weight": 8000,
-          "quality": 2000
+          "weight": 3923,
+          "quality": 981
         },
         {
           "type": "minecraft:empty",
-          "weight": 92000,
-          "quality": -2000
+          "weight": 96077,
+          "quality": -981
         }
       ],
       "bonus_rolls": 0.0,
@@ -275,13 +275,13 @@
               }
             }
           ],
-          "weight": 7407,
-          "quality": 1852
+          "weight": 2667,
+          "quality": 667
         },
         {
           "type": "minecraft:empty",
-          "weight": 92593,
-          "quality": -1852
+          "weight": 97333,
+          "quality": -667
         }
       ],
       "bonus_rolls": 0.0,
@@ -318,13 +318,13 @@
               }
             }
           ],
-          "weight": 7407,
-          "quality": 1852
+          "weight": 2667,
+          "quality": 667
         },
         {
           "type": "minecraft:empty",
-          "weight": 92593,
-          "quality": -1852
+          "weight": 97333,
+          "quality": -667
         }
       ],
       "bonus_rolls": 0.0,
@@ -361,13 +361,13 @@
               }
             }
           ],
-          "weight": 4000,
-          "quality": 1000
+          "weight": 2020,
+          "quality": 505
         },
         {
           "type": "minecraft:empty",
-          "weight": 96000,
-          "quality": -1000
+          "weight": 97980,
+          "quality": -505
         }
       ],
       "bonus_rolls": 0.0,
