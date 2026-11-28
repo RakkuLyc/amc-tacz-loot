@@ -896,3 +896,14 @@ Lendario de municao de 1/134 para 1/100 baus".)
   80000 (24.9 for 25: noise; 36.80% of chests with a gun, expected 36.85%); police station 33.80% (33.60%); house 12.69% (12.28%, z = +1.8). Personal: generator, tests and file comparison only.
 - Side effect: the Personal OPZ starter bunker gets the building BARREL core table, so its gun chance goes from 0.6% to 1.32% as well.
 
+## 28 Nov 2026 — Guns, second version: each level 1.5x rarer ("option B")
+- The user's first table of the day gave 36.85% of building chests with a gun and levels barely apart (an Epic machine gun only 1.1x rarer than the Rare one). The user asked for an
+  opinion ("armas nem tão comuns nem tão raras"), Claude proposed: each level 1.5x rarer than the previous level the type has (the same meaning in every type), about 25% of building
+  chests with a gun, and a share of the guns found by role in a zombie game: pistols 31%, SMGs 20%, rifles 16%, shotguns 15%, snipers 9%, machine guns 6%, launchers 3%.
+  The user asked Claude to choose the starting N of each type and approved: pistols 31/46/70/105, SMGs 48/72/108/162, rifles 60/90/135/202, shotguns 69/104/155/233/349,
+  machine guns 141/212/317 (Rare/Epic/Legendary), snipers 107/160/241/361, launchers 133 (Epic).
+- Result: building 25.08% / 41.95% / 0.90% / 1.49% (chest, hard chest, barrel, hard barrel), house 8.36% / 13.98% / 0.30% / 0.50%; police station unchanged (33.6 / 56.2 / 1.2 / 2.0%), so it again has
+  more guns than the building. Only the gun pools of building and house and pick/gun_default changed (other pools compared with HEAD: identical).
+- Checked: exact value of every (type, level) = 1/N (max deviation 0.0021%); dev server, only guns switched on: building chest 60000 (sum of z^2 = 14.5 for 25 rows; 25.20% with a gun),
+  house 20000 (8.41%). Personal: generator, tests and file comparison only; the "only guns" jar was rebuilt from the new jar.
+

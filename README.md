@@ -45,11 +45,11 @@ Chances below are **per container, at Luck 0**. "Hard" containers are the AMC co
 
 | Loot | Where | Chest / hard chest |
 |---|---|---|
-| Guns (TACZ) | building | 36.9% / 61.6% (barrels 1.3% / 2.2%); 1 in N per type AND level, split equally among the guns of the level: |
-| | | pistols Common 30, Uncommon 35, Rare 42, Epic 57; SMGs 46, 51, 58, 72; rifles 64, 69, 76, 91; shotguns 64, 69, 76, 91, Legendary 111 |
-| | | machine guns Rare 118, Epic 133, Legendary 153; snipers 82, 87, 94, 109; launchers Epic 109 |
+| Guns (TACZ) | building | 25.1% / 42.0% (barrels 0.9% / 1.5%); 1 in N per type AND level, split equally among the guns of the level; each level 1.5x rarer than the previous one: |
+| | | pistols Common 31, Uncommon 46, Rare 70, Epic 105; SMGs 48, 72, 108, 162; rifles 60, 90, 135, 202; shotguns 69, 104, 155, 233, Legendary 349 |
+| | | machine guns Rare 141, Epic 212, Legendary 317; snipers 107, 160, 241, 361; launchers Epic 133 |
 | | police station | 33.6% / 56.2% (old scheme, unchanged: 1 in N per type, split by a weight per level 16/8/4/2/1) |
-| | house | 12.3% / 20.5% (1/3 of the building, every category and level; no ammo or attachments with them) |
+| | house | 8.4% / 14.0% (1/3 of the building, every category and level; no ammo or attachments with them) |
 | Attachments (TACZ), 1 in N building chests = ANY attachment of that level in the category | | |
 | Scopes | building chest | Common 15, Uncommon 20, Rare 32, Epic 43 |
 | Extended magazines | building chest | Common 22, Rare 43, Epic 65, Legendary 244, Mythic 290 |

@@ -85,16 +85,21 @@ CORE_POOLS = (("gun",), ("att_scope",), ("att_mag",), ("att_other",), ("att_sile
 # ANY gun of that level in that category, split EQUALLY among the guns of the level, so a level with many guns is not more common than one with few.
 # Replaces the scheme of 17-27 Nov 2026: one N per category (pistol 25, smg 29, rifle 42, shotgun 42, mg 70, sniper 60, rpg 65) split among the guns
 # by a weight per level (Comum 16, Incomum 8, Raro 4, Épico 2, Lendário 1), which made e.g. the 13 Raro rifles 3x more common than the one Comum rifle.
-# The building chest gun chance is the sum of 1/N (about 36.85%, was 16.84%); the other containers keep the proportion they had to the building
+# The building chest gun chance is the sum of 1/N (about 25.1% since the second version, was 16.84%); the other containers keep the proportion they had to the building
 # chest (GUN_TIER_MULT, below RATES), capped at 100%.
+# 28 Nov 2026, second version (user approved, "option B"): each level is GUN_LEVEL_STEP times rarer than the previous level the type has; the starting
+# N of each type was chosen by Claude for about 25% of building chests with a gun (1 in 4) and this share of the guns found: pistols 31%, SMGs 20%,
+# rifles 16%, shotguns 15%, snipers 9%, machine guns 6%, launchers 3%. First version of the same day (replaced): pistols 30/35/42/57, SMGs 46/51/58/72,
+# rifles 64/69/76/91, shotguns 64/69/76/91/111, machine guns 118/133/153, snipers 82/87/94/109, launchers 109 (36.85% of building chests).
+GUN_LEVEL_STEP = 1.5   # documentation only: the numbers below are already rounded (start x 1.5, x 2.25, ...)
 GUN_ONE_IN = {
-    "pistol":  {"Comum": 30, "Incomum": 35, "Raro": 42, "Épico": 57},
-    "smg":     {"Comum": 46, "Incomum": 51, "Raro": 58, "Épico": 72},
-    "rifle":   {"Comum": 64, "Incomum": 69, "Raro": 76, "Épico": 91},
-    "shotgun": {"Comum": 64, "Incomum": 69, "Raro": 76, "Épico": 91, "Lendário": 111},
-    "mg":      {"Raro": 118, "Épico": 133, "Lendário": 153},
-    "sniper":  {"Comum": 82, "Incomum": 87, "Raro": 94, "Épico": 109},
-    "rpg":     {"Épico": 109},
+    "pistol":  {"Comum": 31, "Incomum": 46, "Raro": 70, "Épico": 105},
+    "smg":     {"Comum": 48, "Incomum": 72, "Raro": 108, "Épico": 162},
+    "rifle":   {"Comum": 60, "Incomum": 90, "Raro": 135, "Épico": 202},
+    "shotgun": {"Comum": 69, "Incomum": 104, "Raro": 155, "Épico": 233, "Lendário": 349},
+    "mg":      {"Raro": 141, "Épico": 212, "Lendário": 317},
+    "sniper":  {"Comum": 107, "Incomum": 160, "Raro": 241, "Épico": 361},
+    "rpg":     {"Épico": 133},
 }
 # POLICE STATION (user, 28 Nov 2026: "ignore a delegacia por enquanto, quero apenas nos prédios"): the police station keeps the OLD scheme
 # exactly (its own pick table pick/gun_police and its old gun chances in RATES): N per category split among the guns by a weight per level.
