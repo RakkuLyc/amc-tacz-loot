@@ -68,13 +68,13 @@
         {
           "type": "minecraft:loot_table",
           "value": "amctaczloot:pick/att_mag",
-          "weight": 30656,
-          "quality": 7664
+          "weight": 29640,
+          "quality": 7410
         },
         {
           "type": "minecraft:empty",
-          "weight": 69344,
-          "quality": -7664
+          "weight": 70360,
+          "quality": -7410
         }
       ],
       "bonus_rolls": 0.34,

@@ -168,7 +168,7 @@ AMMO_RANGE_OVERRIDE = {"50bmg": (21, 30)}
 # the user's .nbt) PLUS the overlay below (att_items()): the .nbt does not list them, and att_from_nbt.py --write would erase a hand edit.
 ATT_ONE_IN = {
     "scope": {"Comum": 15, "Incomum": 20, "Raro": 32, "Épico": 43},
-    "mag": {"Comum": 22, "Raro": 43, "Épico": 65, "Lendário": 244, "Mítico": 290},
+    "mag": {"Comum": 22, "Raro": 43, "Épico": 81, "Lendário": 244, "Mítico": 290},
     "other": {"Incomum": 19, "Raro": 37},
 }
 # Added to the loot on 27 Nov 2026 (id -> (family, level)): the 5 craftable TACZ lasers (laser_peq15 is not craftable and oem_side_cover is a

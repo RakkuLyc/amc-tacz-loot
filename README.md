@@ -52,7 +52,7 @@ Chances below are **per container, at Luck 0**. "Hard" containers are the AMC co
 | | house | 8.4% / 14.0% (1/3 of the building, every category and level; no ammo or attachments with them) |
 | Attachments (TACZ), 1 in N building chests = ANY attachment of that level in the category | | |
 | Scopes | building chest | Common 15, Uncommon 20, Rare 32, Epic 43 |
-| Extended magazines | building chest | Common 22, Rare 43, Epic 65, Legendary 244, Mythic 290 |
+| Extended magazines | building chest | Common 22, Rare 43, Epic 81, Legendary 244, Mythic 290 |
 | Other attachments (grips, stocks, muzzles incl. silencers, lasers) | building chest | Uncommon 19, Rare 37 |
 | | other containers | same proportion to the building chest as the guns: police station 2x, hard chest 1.67x, barrels much rarer; none in houses (`ATT_EXCLUDED_THEMES`) |
 | Ammo (TACZ), by caliber level | building, police station, workshop | 1 in N per level: Common 3, Uncommon 5, Rare 9, Epic 12 (each level its own draw; 1 to 5 stacks of calibers of that level, equal chance among them) |

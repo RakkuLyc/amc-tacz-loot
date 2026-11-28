@@ -938,3 +938,6 @@ Lendario de municao de 1/134 para 1/100 baus".)
 - Checked: only the healing pools changed (24 files, compared with a copy taken before); "any item of the level" from the files = the target within 0.26% (rounding of the weights); barrels = half.
   Dev server (public), only healing switched on: building chest 30000 (sum of z^2 = 20.0 for 16 items), pharmacy chest 20000 (12.2), pharmacy barrel 20000 (8.0). Personal: generator, tests and files only.
 - Process slip: the code and data commit of this change went in WITHOUT the docs (the docs script failed on a % format and the commit command still ran); the docs came in the next commit.
+
+## 28 Nov 2026 — Extended magazines Épico: 1 in 65 -> 1 in 81 building chests
+- User's request: only this number changed (`ATT_ONE_IN["mag"]["Épico"]`). It is already "any item of the level" (attachments are per level since 27 Nov 2026), so nothing else changes.
