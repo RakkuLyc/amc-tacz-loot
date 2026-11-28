@@ -928,3 +928,13 @@ Lendario de municao de 1/134 para 1/100 baus".)
 - Checked: only the ammo pools changed (12 core tables compared with a copy taken before); exact level chances = 1/N. Dev server, only ammo on: building chest 30000 (sum of z^2 = 15.2 for 22 calibers
   against the exact per-caliber value), workshop chest 15000 (20.9 for 22). Personal: generator, tests and file comparison only.
 
+## 28 Nov 2026 — Healing by level (the same system as the guns and the ammo)
+- User's request: healing uses the guns' and ammo's system, "1 in N chests" per level for ANY item of the level, split equally among its items: building and house Comum 7, Incomum 19, Raro 35,
+  Muito raro 58, Épico 79, Lendário 130; pharmacy (fixed values, no longer derived from a barrel value) Comum 2, Incomum 7, Raro 13, Muito raro 19, Épico 25, Lendário 30.
+- Code: `HEAL_ONE_IN` and `HEAL_PHARMACY_ONE_IN` (replaces `HEAL_PHARMACY_BARREL_ONE_IN`) are per level; `heal_items(theme)` counts the healing items of each level (LesRaisins + First Aid + families with
+  heal=True) and `heal_item_chance()` gives each item p = 1 - (1 - target)^(1/items), target = 1/N (x BARREL_ITEM_MULT in barrels). Each item stays its own draw because First Aid and the vaccine are
+  optional mods with their own tables (one shared pick table could not hold items of a missing mod). So two items of the same level can come together; the level as a whole is exactly 1/N.
+- Levels per theme: Comum 7 items, Incomum 2, Raro 2, Muito raro 2, Épico 2, Lendário 1 (morphine injector). Without First Aid installed the levels are rarer (only the LesRaisins items stay).
+- Checked: only the healing pools changed (24 files, compared with a copy taken before); "any item of the level" from the files = the target within 0.26% (rounding of the weights); barrels = half.
+  Dev server (public), only healing switched on: building chest 30000 (sum of z^2 = 20.0 for 16 items), pharmacy chest 20000 (12.2), pharmacy barrel 20000 (8.0). Personal: generator, tests and files only.
+- Process slip: the code and data commit of this change went in WITHOUT the docs (the docs script failed on a % format and the commit command still ran); the docs came in the next commit.

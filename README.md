@@ -58,10 +58,8 @@ Chances below are **per container, at Luck 0**. "Hard" containers are the AMC co
 | Ammo (TACZ), by caliber level | building, police station, workshop | 1 in N per level: Common 3, Uncommon 5, Rare 9, Epic 12 (each level its own draw; 1 to 5 stacks of calibers of that level, equal chance among them) |
 | | | any ammo: 56.5% / 75.6% (chest / hard chest); barrels 8.5% / 15% |
 | Ammo boxes (TACZ, empty): iron, gold, diamond | building, police station | 1 in 20, 1 in 30, 1 in 40 each (half in barrels) |
-| LesRaisins healing (9 items) | building, house | 0.7% to 4.6% per item |
-| | pharmacy (chest; barrel half) | 3.4% to 9.5% per item (by rarity level: 1 in 29 to 1 in 10.5) |
-| First Aid healing (7 items, optional) | building, house | 0.5% to 4.6% per item |
-| | pharmacy (chest; barrel half) | 3.4% to 9.5% per item (same table) |
+| Healing: LesRaisins (9 items) + First Aid (7 items, optional) | building, house | 1 in N for ANY healing item of the level, split equally among its items: Common 7, Uncommon 19, Rare 35, Very rare 58, Epic 79, Legendary 130 (barrels: half) |
+| | pharmacy | the same, with its own N: Common 2, Uncommon 7, Rare 13, Very rare 19, Epic 25, Legendary 30 (barrels: half) |
 | M67 (3 to 5), RGN (2 to 4), C4 (1) | building | 9.2%, 4.1%, 4.1% |
 | | police station | 18.4%, 8.2%, 8.2% |
 | Dagger, karambit, baseball bat | every theme except the pharmacy | 1 in 50, 1 in 50, 1 in 82 |
