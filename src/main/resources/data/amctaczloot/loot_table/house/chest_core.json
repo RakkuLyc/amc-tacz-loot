@@ -7,13 +7,13 @@
         {
           "type": "minecraft:loot_table",
           "value": "amctaczloot:pick/gun_default",
-          "weight": 56,
-          "quality": 14
+          "weight": 12283,
+          "quality": 3071
         },
         {
           "type": "minecraft:empty",
-          "weight": 944,
-          "quality": -14
+          "weight": 87717,
+          "quality": -3071
         }
       ],
       "bonus_rolls": 0.2,

@@ -884,3 +884,15 @@ Lendario de municao de 1/134 para 1/100 baus".)
   (no junk), house 5.4%, workshop empty; after removing the objective: 17.3%. 
 - Mistake during the test: the first "only guns" run passed the scoreboard commands through an unquoted zsh `$(...)`, which split them into words (invalid commands); redone with one argument per command.
 
+## 28 Nov 2026 — Guns: 1 in N per type AND level in buildings (police station unchanged)
+- User's request: each rarity level of each gun type gets the same treatment regardless of how many guns it has, with the user's N ("1 in N building chests"):
+  pistols 30/35/42/57, SMGs 46/51/58/72, rifles 64/69/76/91, shotguns 64/69/76/91/111 (Legendary), machine guns 118/133/153 (Rare/Epic/Legendary), snipers 82/87/94/109, launchers 109 (Epic).
+  Then: "ignore a delegacia por enquanto, quero apenas nos prédios".
+- Why: with the old weights (16/8/4/2/1 per GUN) a level with many guns came out more often than a "commoner" level with few (13 Raro rifles: 1 in 94; the one Comum rifle: 1 in 305).
+- Code: `GUN_ONE_IN` + `gun_weights()` split each level's 1/N equally among its guns. Building chest gun chance = sum of 1/N = 36.85% (was 16.84%); hard chest 61.6%, barrels 1.32% / 2.19%
+  (old proportion to the building chest, `GUN_TIER_MULT`); house = building / 3 = 12.3% / 20.5% / 0.44% / 0.73%. Police station: old scheme kept exactly in `pick/gun_police` (byte-identical to the old
+  `pick/gun_default`) with its old chances. Attachments, ammo and every non-gun pool unchanged (compared file by file with a copy taken before the change).
+- Checked: exact value of every (type, level) in the building chest = 1/N (max deviation 0.0007%). Dev server, only guns switched on: building chest 40000 (sum of z^2 = 37.3 for 25 rows, borderline) then
+  80000 (24.9 for 25: noise; 36.80% of chests with a gun, expected 36.85%); police station 33.80% (33.60%); house 12.69% (12.28%, z = +1.8). Personal: generator, tests and file comparison only.
+- Side effect: the Personal OPZ starter bunker gets the building BARREL core table, so its gun chance goes from 0.6% to 1.32% as well.
+

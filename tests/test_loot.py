@@ -196,7 +196,7 @@ class Switches(unittest.TestCase):
             self.assertEqual(sw, "lixo", name)
             return
         want = None
-        if "pick/gun_default" in txt:
+        if "pick/gun_" in txt:
             want = "armas"
         elif "pick/att_" in txt:
             want = "acessorios"
@@ -229,7 +229,7 @@ class Chances(unittest.TestCase):
                 want.update({i: p / 1000 for i, p in G.fa_chances(th, ti)})
                 for fam in G.LEVEL_FAMILIES:
                     want.update({i: p / 1000 for i, _, p in G.family_chances(fam, th, ti)})
-                core = {G.PICK[c]: v / 1000 for c, v in G.RATES[th][ti].items()}   # key = pick table name
+                core = {G.pick_name(th, c): v / 1000 for c, v in G.RATES[th][ti].items()}   # key = pick table name
                 got, got_core = {}, {}
                 for kind in ("core", "firstaid", "backpacks", "flashlight"):
                     t = TABLES.get(os.path.join(G.MOD, "loot_table", th, "%s_%s.json" % (ti, kind)))

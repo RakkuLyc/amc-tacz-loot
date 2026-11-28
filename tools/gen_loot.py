@@ -39,7 +39,7 @@ MOD = "amctaczloot"
 #
 # Two ways of writing a chance, matching how the user gave the numbers (both stay in use):
 #   - in ‰ (per mille) per container, at Luck 0: 92 = 9.2%    -> RATES, FOOD, GEAR, TOOLS
-#   - "1 in N" chests: 14 = 1/14 = 7.1%                       -> GUN_CAT_ONE_IN, AMMO_BOX, LEVEL_FAMILIES
+#   - "1 in N" chests: 14 = 1/14 = 7.1%                       -> GUN_ONE_IN, ATT_ONE_IN, AMMO_BOX, LEVEL_FAMILIES
 # In the RATES categories the rest (1000 - sum) is the `empty` entry: the container gets nothing from that category.
 # =====================================================================================================================
 PER_MILLE = 1000          # scale of the chances in ‰
@@ -53,7 +53,8 @@ ROLLS = {"chest": (1, 0.2), "chest_hard": (1, 0.34), "barrel": (1, 0.0), "barrel
 # ammo = ammo (own pool, 1 to 3 stacks), att_<category> = attachments, one pool per category (computed below from ATT_ONE_IN).
 # LesRaisins healing, First Aid, food, equipment etc. are NOT here: each item has its own chance per container.
 RATES = {
-    # BUILDING (17 Nov 2026, "Option A, keep 16.8%"): the user's categories (GUN_CAT_ONE_IN) add up to 16.84% guns per
+    # GUNS: since 28 Nov 2026 only the PROPORTION of each gun number below to the building chest's is used (GUN_TIER_MULT); the building chest itself
+    # is the sum of 1/N of GUN_ONE_IN. History: BUILDING (17 Nov 2026, "Option A, keep 16.8%"): the user's categories (old GUN_CAT_ONE_IN) add up to 16.84% guns per
     # chest (was 12%); the other tiers go up by the same factor (16.84/12 = 1.404).
     # Attachments: see ATT_ONE_IN (27 Nov 2026); they keep this tier's proportion to the building chest.
     "building":       {"chest": dict(gun=168, ammo=650),          # 1 gun in 5.95 chests; ammo in 65%
@@ -80,19 +81,29 @@ RATES = {
 # independent draws per container roll (healing, food etc. have one pool per item)
 CORE_POOLS = (("gun",), ("att_scope",), ("att_mag",), ("att_other",), ("att_silencer",), ("ammo",))
 
-# GUN RARITY (reworked on 17 Nov 2026 at the user's request, "Option A"): 7 categories (TACZ's DMR counts as a rifle)
-# and 5 fixed levels.
-# - The TOTAL chance of each category comes from the user (building): "1 in N chests" in GUN_CAT_ONE_IN; the split
-#   between categories is proportional to 1/N. The police station uses the SAME split (its gun chance is 2x the
-#   building's, see RATES).
-# - Within a category, the weight of EACH gun depends only on its level (LEVEL_W, the same in every category: each level
-#   is worth half of the previous one).
-# 26 Nov 2026 (user): machine guns and launchers swapped weights (mg 65 -> 70, rpg 70 -> 65): a machine gun clears a horde better than a
-# launcher (slow reload, one shot at a time), so it is the rarer one. The sum of 1/N does not change (the total gun chance stays).
-GUN_CAT_ONE_IN = dict(pistol=25, smg=29, rifle=42, shotgun=42, mg=70, sniper=60, rpg=65)
+# GUN RARITY (28 Nov 2026, user): "1 in N building chests" for EACH category AND level, like the attachments (ATT_ONE_IN): the N is the chance of
+# ANY gun of that level in that category, split EQUALLY among the guns of the level, so a level with many guns is not more common than one with few.
+# Replaces the scheme of 17-27 Nov 2026: one N per category (pistol 25, smg 29, rifle 42, shotgun 42, mg 70, sniper 60, rpg 65) split among the guns
+# by a weight per level (Comum 16, Incomum 8, Raro 4, Épico 2, Lendário 1), which made e.g. the 13 Raro rifles 3x more common than the one Comum rifle.
+# The building chest gun chance is the sum of 1/N (about 36.85%, was 16.84%); the other containers keep the proportion they had to the building
+# chest (GUN_TIER_MULT, below RATES), capped at 100%.
+GUN_ONE_IN = {
+    "pistol":  {"Comum": 30, "Incomum": 35, "Raro": 42, "Épico": 57},
+    "smg":     {"Comum": 46, "Incomum": 51, "Raro": 58, "Épico": 72},
+    "rifle":   {"Comum": 64, "Incomum": 69, "Raro": 76, "Épico": 91},
+    "shotgun": {"Comum": 64, "Incomum": 69, "Raro": 76, "Épico": 91, "Lendário": 111},
+    "mg":      {"Raro": 118, "Épico": 133, "Lendário": 153},
+    "sniper":  {"Comum": 82, "Incomum": 87, "Raro": 94, "Épico": 109},
+    "rpg":     {"Épico": 109},
+}
+# POLICE STATION (user, 28 Nov 2026: "ignore a delegacia por enquanto, quero apenas nos prédios"): the police station keeps the OLD scheme
+# exactly (its own pick table pick/gun_police and its old gun chances in RATES): N per category split among the guns by a weight per level.
+GUN_OLD_THEMES = ("police_station",)
+GUN_OLD_CAT_ONE_IN = dict(pistol=25, smg=29, rifle=42, shotgun=42, mg=70, sniper=60, rpg=65)
+GUN_OLD_LEVEL_W = dict(Comum=16, Incomum=8, Raro=4, Épico=2, Lendário=1)
+GUN_OLD_WEIGHT_TOTAL = 100000
 GUN_TYPE_MERGE = {"dmr": "rifle"}
-GUN_WEIGHT_TOTAL = 100000  # sum of the gun weights in the pick table (only the proportion matters)
-LEVEL_W = dict(Comum=16, Incomum=8, Raro=4, Épico=2, Lendário=1)   # Common, Uncommon, Rare, Epic, Legendary
+GUN_WEIGHT_TOTAL = 10_000_000  # sum of the gun weights in the pick table (only the proportion matters)
 # level -> guns. 26 Nov 2026: reclassified from the user's structures (pistols, rifles, shotguns, smgs, snipers, machinegun and
 # heavy .nbt; tools/att_from_nbt.py prints this block). The gun that is NOT in the files (taurus943) was
 # removed from the loot by the user: GUN_EXCLUDED. `m1897` (shotgun, Raro) is NOT in the files either: the user forgot it and asked for it
@@ -298,6 +309,18 @@ JUNK_SHAPE = {"chest": (1000, 2, 4), "chest_hard": (1000, 2, 4), "barrel": (300,
 ITEM_RES = 100
 # =====================================================================================================================
 
+# GUNS per tier (28 Nov 2026): building chest = sum of 1/N of GUN_ONE_IN; every other theme/tier keeps the proportion its RATES number had to the
+# building chest's (GUN_TIER_MULT: hard chest 1.67x, barrels about 1/28 and 1/17), capped at 100%; the police station is left out (GUN_OLD_THEMES).
+# The attachments use the old multiplier (GUN_TIER_MULT) everywhere, so they do not change.
+GUN_BUILDING_CHEST = PER_MILLE * sum(1 / _n for _d in GUN_ONE_IN.values() for _n in _d.values())
+GUN_TIER_MULT = {_th: {_t: _r["gun"] / RATES["building"]["chest"]["gun"] for _t, _r in _tiers.items() if "gun" in _r}
+                 for _th, _tiers in RATES.items()}
+for _th, _m in GUN_TIER_MULT.items():
+    if _th in GUN_OLD_THEMES:
+        continue                      # the police station keeps its old gun chances (336 / 562 / 12 / 20 per mille)
+    for _t, _k in _m.items():
+        RATES[_th][_t]["gun"] = min(PER_MILLE, round(GUN_BUILDING_CHEST * _k, 2))
+
 # WORKSHOP ammo (user, 27 Nov 2026): the same chance as the building in every tier (65 / 100 / 7.8 / 14.2%). The caliber split (pick/ammo_default,
 # AMMO_LEVEL_W) and the number of stacks (AMMO_STACKS) were already shared by every theme. Before: 5 / 8.8 / 1.9 / 3.8%.
 for _t, _r in RATES["workshop"].items():
@@ -311,17 +334,22 @@ ATT_EXCLUDED_THEMES = ("house",)
 for _t, _r in RATES["house"].items():
     _r["gun"] = round(RATES["building"][_t]["gun"] / HOUSE_GUN_RARER, 2)
 
-# attachments: per category, the building chest chance (ATT_ONE_IN) x this tier's gun chance / the building chest's gun chance,
+# attachments: per category, the building chest chance (ATT_ONE_IN) x this tier's GUN_TIER_MULT (its old gun proportion, uncapped),
 # in every theme/tier that has guns. In per mille with 2 decimals (written with ATT_SCALE in weights()).
 for _name, _th in RATES.items():
-    for _r in _th.values():
+    for _t, _r in _th.items():
         if "gun" in _r and _name not in ATT_EXCLUDED_THEMES:
-            _k = _r["gun"] / RATES["building"]["chest"]["gun"]
+            _k = GUN_TIER_MULT[_name][_t]
             for _c, _lv in ATT_ONE_IN.items():
                 _r["att_" + _c] = round(PER_MILLE * _k * sum(1 / _n for _n in _lv.values()), 2)
                 assert _r["att_" + _c] < PER_MILLE, "attachment category above 100%"
 
 GUN_LEVEL = {g: (cat, lv) for cat, d in GUN_LEVELS.items() for lv, gs in d.items() for g in gs.split()}
+def pick_name(theme, c):
+    """Pick table (pick/...) of the category `c` in `theme`: the police station guns use pick/gun_police (old scheme)."""
+    return "gun_police" if c == "gun" and theme in GUN_OLD_THEMES else PICK[c]
+
+
 PICK = {"gun": "gun_default", "ammo": "ammo_default", **{"att_" + _c: "att_" + _c for _c in ATT_ONE_IN}}   # category -> pick table (pick/...)
 
 
@@ -342,17 +370,31 @@ def eligible_guns():
 
 
 def gun_weights():
-    """Weight of each gun (sum ~GUN_WEIGHT_TOTAL): category share x LEVEL_W of its level / sum of its category's
-    levels."""
+    """Weight of each gun in pick/gun_default: the share of its (category, level) is 1/N (GUN_ONE_IN), split equally among the guns of that level
+    (sum ~GUN_WEIGHT_TOTAL). Fails if a (category, level) has guns but no N, or the reverse."""
     guns = eligible_guns()
-    cat_share = {c: 1.0 / n for c, n in GUN_CAT_ONE_IN.items()}
-    tot = sum(cat_share.values())
-    cat_share = {c: v / tot for c, v in cat_share.items()}
     for g, v in guns.items():
         assert GUN_LEVEL[g][0] == GUN_TYPE_MERGE.get(v["type"], v["type"]), \
             "level category != TACZ category: " + g
-    sums = {c: sum(LEVEL_W[GUN_LEVEL[g][1]] for g in guns if GUN_LEVEL[g][0] == c) for c in cat_share}
-    return {g: max(1, round(GUN_WEIGHT_TOTAL * cat_share[GUN_LEVEL[g][0]] * LEVEL_W[GUN_LEVEL[g][1]]
+    have = {GUN_LEVEL[g] for g in guns}
+    want = {(c, lv) for c, d in GUN_ONE_IN.items() for lv in d}
+    assert have == want, "gun (category, level) pairs != GUN_ONE_IN: %s" % sorted(have ^ want)
+    n = {}
+    for g in guns:
+        n[GUN_LEVEL[g]] = n.get(GUN_LEVEL[g], 0) + 1
+    tot = sum(1 / v for d in GUN_ONE_IN.values() for v in d.values())
+    return {g: max(1, round(GUN_WEIGHT_TOTAL / GUN_ONE_IN[GUN_LEVEL[g][0]][GUN_LEVEL[g][1]] / n[GUN_LEVEL[g]] / tot)) for g in guns}
+
+
+def gun_weights_old():
+    """Police station only (pick/gun_police): the old weights, N per category (GUN_OLD_CAT_ONE_IN) x GUN_OLD_LEVEL_W of the level / sum of the
+    category's levels (the scheme of 17-27 Nov 2026, kept exactly)."""
+    guns = eligible_guns()
+    cat_share = {c: 1.0 / n for c, n in GUN_OLD_CAT_ONE_IN.items()}
+    tot = sum(cat_share.values())
+    cat_share = {c: v / tot for c, v in cat_share.items()}
+    sums = {c: sum(GUN_OLD_LEVEL_W[GUN_LEVEL[g][1]] for g in guns if GUN_LEVEL[g][0] == c) for c in cat_share}
+    return {g: max(1, round(GUN_OLD_WEIGHT_TOTAL * cat_share[GUN_LEVEL[g][0]] * GUN_OLD_LEVEL_W[GUN_LEVEL[g][1]]
                             / sums[GUN_LEVEL[g][0]]))
             for g in guns}
 
@@ -579,6 +621,7 @@ def pick_tables():
     out = {}
     # the "_default" names are kept for compatibility (from when the police station had its own profile)
     out["pick/gun_default"] = (table([pool([with_w(e_gun(g), w) for g, w in gun_weights().items()])]), None)
+    out["pick/gun_police"] = (table([pool([with_w(e_gun(g), w) for g, w in gun_weights_old().items()])]), None)
     out["pick/ammo_default"] = (table([pool([with_w(e_ammo(c), w) for c, w in ammo_weights().items()],
                                             {"type": "minecraft:uniform",
                                              "min": AMMO_STACKS[0], "max": AMMO_STACKS[1]})]), None)
@@ -713,7 +756,7 @@ def main_tables():
                     if c == "empty":
                         e = {"type": "minecraft:empty"}
                     else:
-                        e = {"type": "minecraft:loot_table", "value": "%s:pick/%s" % (MOD, PICK[c])}
+                        e = {"type": "minecraft:loot_table", "value": "%s:pick/%s" % (MOD, pick_name(theme, c))}
                     ent.append({**e, "weight": w, "quality": q})
                 pools.append(gated(pool(ent, rolls, bonus), "acessorios" if group[0].startswith("att_") else CORE_TOGGLE[group[0]]))
             for kind, i, p in item_chances(theme, tier):

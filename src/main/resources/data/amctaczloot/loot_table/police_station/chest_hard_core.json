@@ -6,7 +6,7 @@
       "entries": [
         {
           "type": "minecraft:loot_table",
-          "value": "amctaczloot:pick/gun_default",
+          "value": "amctaczloot:pick/gun_police",
           "weight": 562,
           "quality": 140
         },
