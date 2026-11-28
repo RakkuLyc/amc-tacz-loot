@@ -915,3 +915,16 @@ Lendario de municao de 1/134 para 1/100 baus".)
 - Result: police station 75.24% / 100% / 2.69% / 4.48% (was 33.6 / 56.2 / 1.2 / 2.0%). Dev server, only guns on: police chest 40000 (sum of z^2 = 18.5 for 25 rows vs N/3; 75.17% with a gun),
   police hard chest 10000 (100.00%), building chest 20000 (25.32%, unchanged).
 
+## 28 Nov 2026 — Ammo by caliber level (the same system as the guns)
+- User's request: ammo in every structure uses the guns' system, "1 in N chests" per level: Comum 3, Incomum 5, Raro 9, Épico 12 (there is no Lendário caliber). User's choice: when a level comes,
+  1 to 5 stacks (as before), each stack a caliber of that level with the same chance (2 Comum, 7 Incomum, 9 Raro, 4 Épico calibers).
+- Code: `AMMO_ONE_IN`; the single ammo pool (65% / 100% / 7.8% / 14.2%, caliber weights 16/8/4/2/1.35 = `AMMO_LEVEL_W`, removed) becomes one pool per level (`ammo_common` ... `ammo_epic`, pick tables
+  `pick/ammo_<level>`; `pick/ammo_default` removed). Other tiers: 1/N x the old tier chance / 65% (hard chest 1.54x, barrels 0.12x / 0.22x). Police station and workshop = building, as before.
+  Per mille with 2 decimals (ATT_SCALE in weights()). The switch `#municao` covers the 4 pools. `ammo_levels()` fails if a level has calibers but no N or the reverse.
+- Result (building, police station, workshop): chest: Comum 1 in 3, Incomum 5, Raro 9, Épico 12, any ammo 56.5% (was 65%); hard chest 1 in 1.95 / 3.25 / 5.85 / 7.8, any 75.6% (was 100%);
+  barrel 1 in 25 / 41.7 / 75 / 100, any 8.5%. Mean stacks per building chest 2.18 (was 1.95).
+- 9-slot overflow test: with up to 4 ammo draws per barrel, barrel_hard went to about 1 in 770 (building), above the 1 in 2,000 limit. User's choice: check only the AMC `barrel` tables (the ones
+  dispensers/droppers get; barrel_hard only goes into 27-slot barrels). barrel: 1 in 2,280 to 4,373.
+- Checked: only the ammo pools changed (12 core tables compared with a copy taken before); exact level chances = 1/N. Dev server, only ammo on: building chest 30000 (sum of z^2 = 15.2 for 22 calibers
+  against the exact per-caliber value), workshop chest 15000 (20.9 for 22). Personal: generator, tests and file comparison only.
+

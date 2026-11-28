@@ -141,9 +141,13 @@ GUN_SPAWN_AMMO_EXCLUDED = ("minigun",)
 # the reference (24 to 50 rounds). Which caliber drops: weight by the LEVEL the user gave (tacz_ammo.nbt ->
 # docs/ammo_rarity.json). A gun does NOT come with ammo: ammo is a separate draw.
 AMMO_REF = ("9mm", 24, 50)
-# weight per caliber (17 Nov 2026, "weights 16/8/4/2/1"; Legendary 1 -> 1.35 the same day: .50 BMG from 1 in 134 to
-# 1 in 100 building chests); the level of each caliber is in docs/ammo_rarity.json
-AMMO_LEVEL_W = {"Comum": 16, "Incomum": 8, "Raro": 4, "Épico": 2, "Lendário": 1.35}
+# AMMO BY LEVEL (user, 28 Nov 2026, "the same system as the guns"): "1 in N building chests" per LEVEL of the caliber (docs/ammo_rarity.json),
+# each level its OWN draw (pool), so one container can have ammo of several levels; when a level comes, AMMO_STACKS stacks (1 to 5) of calibers
+# of that level, each stack a caliber drawn with the SAME chance among the level's calibers. Other tiers keep the proportion their old ammo
+# chance had to the building chest's (hard chest 1.54x, barrels 0.12x / 0.22x); police station and workshop = the building (as before).
+# Replaces (17-27 Nov 2026): one ammo pool (65% of building chests) whose stacks drew a caliber by a weight per level 16/8/4/2/1.35.
+AMMO_ONE_IN = {"Comum": 3, "Incomum": 5, "Raro": 9, "Épico": 12}
+AMMO_LEVEL_KEY = dict(zip(("Comum", "Incomum", "Raro", "Muito raro", "Épico", "Lendário", "Mítico"), LEVEL_IDS))   # pool/table names
 # Each time a container "gets ammo" (RATES[...]["ammo"]) there are AMMO_STACKS caliber draws (1 to 3 stacks; the same
 # caliber can repeat), each stack at AMMO_SIZE of the original size (9mm 24-50). User's request (15 Nov 2026, option C):
 # 1 to 3 stacks at the ORIGINAL size. Consequence: with 2.0 stacks per hit on average, the TOTAL rounds per container
@@ -151,6 +155,7 @@ AMMO_LEVEL_W = {"Comum": 16, "Incomum": 8, "Raro": 4, "Épico": 2, "Lendário": 
 # Minecraft splits the stacks into pieces spread over the slots (shuffleAndSplitItems).
 AMMO_STACKS = (1, 5)   # 22 Nov 2026 (Personal repository, copied on 26 Nov 2026): was (1, 3)
 AMMO_SIZE = 1.0
+CORE_POOLS = tuple(_g for _g in CORE_POOLS if _g != ("ammo",)) + tuple(("ammo_" + AMMO_LEVEL_KEY[_lv],) for _lv in AMMO_ONE_IN)
 # .50 BMG: user's request, 17 Nov 2026 (was 12-25, proportional to the stack of 30)
 AMMO_RANGE_OVERRIDE = {"50bmg": (21, 30)}
 
@@ -325,9 +330,18 @@ for _t, _r in RATES["police_station"].items():
     _r["gun"] = min(PER_MILLE, round(RATES["building"][_t]["gun"] * POLICE_GUN_COMMONER, 2))
 
 # WORKSHOP ammo (user, 27 Nov 2026): the same chance as the building in every tier (65 / 100 / 7.8 / 14.2%). The caliber split (pick/ammo_default,
-# AMMO_LEVEL_W) and the number of stacks (AMMO_STACKS) were already shared by every theme. Before: 5 / 8.8 / 1.9 / 3.8%.
+# AMMO_ONE_IN since 28 Nov 2026) and the number of stacks (AMMO_STACKS) were already shared by every theme. Before: 5 / 8.8 / 1.9 / 3.8%.
 for _t, _r in RATES["workshop"].items():
     _r["ammo"] = RATES["building"][_t]["ammo"]
+
+# AMMO per level and tier (28 Nov 2026): the old single ammo chance becomes one draw per level, 1/N x (old chance of the tier / old building chest).
+_AMMO_BASE = RATES["building"]["chest"]["ammo"]
+for _th in RATES.values():
+    for _r in _th.values():
+        if "ammo" in _r:
+            _k = _r.pop("ammo") / _AMMO_BASE
+            for _lv, _n in AMMO_ONE_IN.items():
+                _r["ammo_" + AMMO_LEVEL_KEY[_lv]] = min(PER_MILLE, round(PER_MILLE * _k / _n, 2))
 
 # HOUSE guns (user, 27 Nov 2026): every category and level is HOUSE_GUN_RARER times rarer than in the building, in every tier: the house gun chance is
 # the building's divided by this (same pick tables = same split by category and level). No ammo and no attachments with them (ATT_EXCLUDED_THEMES).
@@ -348,7 +362,7 @@ for _name, _th in RATES.items():
                 assert _r["att_" + _c] < PER_MILLE, "attachment category above 100%"
 
 GUN_LEVEL = {g: (cat, lv) for cat, d in GUN_LEVELS.items() for lv, gs in d.items() for g in gs.split()}
-PICK = {"gun": "gun_default", "ammo": "ammo_default", **{"att_" + _c: "att_" + _c for _c in ATT_ONE_IN}}   # category -> pick table (pick/...)
+PICK = {"gun": "gun_default", **{"ammo_" + AMMO_LEVEL_KEY[_lv]: "ammo_" + AMMO_LEVEL_KEY[_lv] for _lv in AMMO_ONE_IN}, **{"att_" + _c: "att_" + _c for _c in ATT_ONE_IN}}   # category -> pick table (pick/...)
 
 
 def load(p):
@@ -384,15 +398,16 @@ def gun_weights():
     return {g: max(1, round(GUN_WEIGHT_TOTAL / GUN_ONE_IN[GUN_LEVEL[g][0]][GUN_LEVEL[g][1]] / n[GUN_LEVEL[g]] / tot)) for g in guns}
 
 
-def ammo_weights():
-    """Weight of each caliber by the LEVEL the user gave (docs/ammo_rarity.json), AMMO_LEVEL_W x100.
-
-    Only calibers used by an eligible gun (7.62x25 and 6.8x51 Fury have no gun in the loot and were not rated)."""
+def ammo_levels():
+    """Level of each caliber (docs/ammo_rarity.json). Only calibers used by an eligible gun (7.62x25 and 6.8x51 Fury have no gun in the loot and
+    were not rated). Fails if a level has calibers but no N in AMMO_ONE_IN, or the reverse."""
     rar = load("docs/ammo_rarity.json")
     ids = [r["id"] for r in rar]
     assert len(ids) == len(set(ids)) and set(ids) == {v["ammo"].split(":")[1] for v in eligible_guns().values()}, \
         "calibers in the file != calibers of the guns: run tools/att_from_nbt.py"
-    return {r["id"]: round(AMMO_LEVEL_W[r["level"]] * 100) for r in sorted(rar, key=lambda r: r["id"])}
+    lv = {r["id"]: r["level"] for r in sorted(rar, key=lambda r: r["id"])}
+    assert set(lv.values()) == set(AMMO_ONE_IN), "ammo levels != AMMO_ONE_IN: %s" % sorted(set(lv.values()) ^ set(AMMO_ONE_IN))
+    return lv
 
 
 def ammo_range(c):
@@ -606,9 +621,10 @@ def pick_tables():
     out = {}
     # the "_default" names are kept for compatibility (from when the police station had its own profile)
     out["pick/gun_default"] = (table([pool([with_w(e_gun(g), w) for g, w in gun_weights().items()])]), None)
-    out["pick/ammo_default"] = (table([pool([with_w(e_ammo(c), w) for c, w in ammo_weights().items()],
-                                            {"type": "minecraft:uniform",
-                                             "min": AMMO_STACKS[0], "max": AMMO_STACKS[1]})]), None)
+    for lv in AMMO_ONE_IN:       # one pick table per ammo level: AMMO_STACKS stacks, each a caliber of the level with the same weight
+        cals = [c for c, l in ammo_levels().items() if l == lv]
+        out["pick/ammo_" + AMMO_LEVEL_KEY[lv]] = (table([pool([with_w(e_ammo(c), 1) for c in cals],
+                                                              {"type": "minecraft:uniform", "min": AMMO_STACKS[0], "max": AMMO_STACKS[1]})]), None)
     for c in ATT_ONE_IN:
         out["pick/att_" + c] = (table([pool([with_w(e_att(a), w) for a, w in att_pick_weights(c).items()])]), None)
     return out
@@ -742,7 +758,8 @@ def main_tables():
                     else:
                         e = {"type": "minecraft:loot_table", "value": "%s:pick/%s" % (MOD, PICK[c])}
                     ent.append({**e, "weight": w, "quality": q})
-                pools.append(gated(pool(ent, rolls, bonus), "acessorios" if group[0].startswith("att_") else CORE_TOGGLE[group[0]]))
+                pools.append(gated(pool(ent, rolls, bonus), "acessorios" if group[0].startswith("att_") else
+                                  "municao" if group[0].startswith("ammo_") else CORE_TOGGLE[group[0]]))
             for kind, i, p in item_chances(theme, tier):
                 pools.append(item_pool(kind, i, p))
             out["%s/%s_core" % (theme, tier)] = table(pools)
@@ -789,8 +806,8 @@ def expected(theme, tier, luck):
         tot = sum(eff(w, q, luck) for w, q in wq.values())
         for c in part:
             p = eff(*wq[c], luck) / tot if tot else 0
-            avg = {"ammo": sum(AMMO_STACKS) / 2}.get(c, 1)
-            res["att" if c.startswith("att_") else c] += r * p * avg
+            avg = sum(AMMO_STACKS) / 2 if c.startswith("ammo_") else 1
+            res["att" if c.startswith("att_") else "ammo" if c.startswith("ammo_") else c] += r * p * avg
     for i, p0 in fa_chances(theme, tier):             # First Aid: expected units (chance x mean amount)
         res["fa"] += item_prob(p0, luck) * sum(FA_COUNT[i]) / 2
     for kind, i, p0 in item_chances(theme, tier):     # one draw per item (single roll, no bonus)

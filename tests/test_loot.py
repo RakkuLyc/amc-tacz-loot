@@ -200,7 +200,7 @@ class Switches(unittest.TestCase):
             want = "armas"
         elif "pick/att_" in txt:
             want = "acessorios"
-        elif "pick/ammo_default" in txt:
+        elif "pick/ammo_" in txt:
             want = "municao"
         elif '"tacz:ammo_box"' in txt:
             want = "caixas_municao"
@@ -352,8 +352,11 @@ class Overflow(unittest.TestCase):
     LIMIT = 5e-4  # 1 in 2,000 (26 Nov 2026: ammo 1-5 stacks x1.25 and C4 1-4, copied from the Personal repository; worst case police_station barrel_hard ~1 in 2,283; before: 1 in 100,000)
 
     def test_nine_slot_containers(self):
+        # Only the AMC `barrel` tables: dispensers and droppers (the only 9-slot containers) get the barrel table, not barrel_hard (verified, see CLAUDE.md).
+        # 28 Nov 2026 (user's choice): since ammo is drawn per level (up to 4 draws of 1-5 stacks), barrel_hard is about 1 in 770 and is no longer checked here;
+        # it only goes into 27-slot barrels, where nothing is lost.
         for th in G.RATES:
-            for ti in ("barrel", "barrel_hard"):
+            for ti in ("barrel",):
                 d = self._dist(TABLES[os.path.join(G.AMC, "loot_table/chests", th, ti + ".json")])
                 for kind in ("core", "firstaid", "backpacks", "flashlight"):
                     t = TABLES.get(os.path.join(G.MOD, "loot_table", th, "%s_%s.json" % (ti, kind)))
