@@ -535,6 +535,40 @@ def pool(entries, rolls=1, bonus=None):
     return p
 
 
+# ---------------------------------------------------------------- category switches (user, 27 Nov 2026: test the loot of one category at a time)
+# Every pool of the mod (and of the 36 junk tables) has ONE loot condition that reads a fake scoreboard player "#<name>" of the objective
+# TOGGLE_OBJECTIVE, checked each time a container is filled: score <= 0 = on, score >= 1 = off. Without the objective or the player the score
+# reads 0 (ScoreboardValue.getFloat in 1.21.1, read in the bytecode), so nothing changes until someone runs a command. In game:
+#   /scoreboard objectives add amctaczloot dummy          (once per world)
+#   /scoreboard players set #armas amctaczloot 1          (turns the guns off; 0 turns them back on)
+TOGGLE_OBJECTIVE = "amctaczloot"
+TOGGLES = ("armas", "municao", "acessorios", "caixas_municao", "cura", "explosivos", "armas_brancas", "comida", "ferramentas",
+           "mochilas", "lanternas", "lixo")
+CORE_TOGGLE = {"gun": "armas", "ammo": "municao"}             # the att_* pools -> "acessorios"
+GEAR_TOGGLE = {"throwable": "explosivos", "melee": "armas_brancas"}   # by GEAR[...]["item"]
+KIND_TOGGLE = {"lr": "cura", "fa": "cura", "food": "comida", "tool": "ferramentas", "box": "caixas_municao"}
+FAMILY_TOGGLE = {"backpacks": "mochilas", "flashlight": "lanternas"}
+
+
+def toggle_condition(name):
+    """Loot condition of the switch `name`: passes while the score of "#name" in TOGGLE_OBJECTIVE is <= 0 (missing = 0)."""
+    assert name in TOGGLES, "unknown switch " + name
+    return {"condition": "minecraft:value_check",
+            "value": {"type": "minecraft:score", "target": {"type": "minecraft:fixed", "name": "#" + name}, "score": TOGGLE_OBJECTIVE},
+            "range": {"max": 0}}
+
+
+def gated(p, name):
+    """The pool `p` with the switch `name` added to its conditions (after any condition it already has)."""
+    p["conditions"] = p.get("conditions", []) + [toggle_condition(name)]
+    return p
+
+
+def kind_toggle(kind, i):
+    """Switch of an item drawn on its own (item_chances / fa_chances)."""
+    return GEAR_TOGGLE[GEAR[i]["item"]] if kind == "gear" else KIND_TOGGLE[kind]
+
+
 def with_w(e, w):
     """Copy of entry `e` with weight `w`."""
     return {**e, "weight": w}
@@ -568,7 +602,7 @@ def junk_tables():
                  "bonus_rolls": 0.0, "entries": ents}
             if chance < PER_MILLE:
                 p["conditions"] = [{"condition": "minecraft:random_chance", "chance": chance / PER_MILLE}]
-            out["%s/%s" % (theme, tier)] = table([p])
+            out["%s/%s" % (theme, tier)] = table([gated(p, "lixo")])
     return out
 
 
@@ -639,12 +673,12 @@ def chance_pool(entry, p, rolls=1, bonus=None):
 
 def item_pool(kind, i, p):
     """Independent draw of an item from item_chances/fa_chances (with bonus_rolls 0.0, as it always was)."""
-    return chance_pool(e_item(kind, i), p, 1, 0.0)
+    return gated(chance_pool(e_item(kind, i), p, 1, 0.0), kind_toggle(kind, i))
 
 
 def family_pool(fam, i, p):
     """Independent draw of an item from an optional family (no bonus_rolls)."""
-    return chance_pool(e_family_item(fam, i), p)
+    return gated(chance_pool(e_family_item(fam, i), p), FAMILY_TOGGLE[fam])
 
 
 def weights(rates):
@@ -681,7 +715,7 @@ def main_tables():
                     else:
                         e = {"type": "minecraft:loot_table", "value": "%s:pick/%s" % (MOD, PICK[c])}
                     ent.append({**e, "weight": w, "quality": q})
-                pools.append(pool(ent, rolls, bonus))
+                pools.append(gated(pool(ent, rolls, bonus), "acessorios" if group[0].startswith("att_") else CORE_TOGGLE[group[0]]))
             for kind, i, p in item_chances(theme, tier):
                 pools.append(item_pool(kind, i, p))
             out["%s/%s_core" % (theme, tier)] = table(pools)

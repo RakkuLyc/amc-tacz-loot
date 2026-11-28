@@ -30,6 +30,22 @@
           "weight": 95192,
           "quality": -1202
         }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:value_check",
+          "value": {
+            "type": "minecraft:score",
+            "target": {
+              "type": "minecraft:fixed",
+              "name": "#mochilas"
+            },
+            "score": "amctaczloot"
+          },
+          "range": {
+            "max": 0
+          }
+        }
       ]
     },
     {
@@ -54,6 +70,22 @@
           "type": "minecraft:empty",
           "weight": 96875,
           "quality": -781
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:value_check",
+          "value": {
+            "type": "minecraft:score",
+            "target": {
+              "type": "minecraft:fixed",
+              "name": "#mochilas"
+            },
+            "score": "amctaczloot"
+          },
+          "range": {
+            "max": 0
+          }
         }
       ]
     },
@@ -80,6 +112,22 @@
           "weight": 98047,
           "quality": -488
         }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:value_check",
+          "value": {
+            "type": "minecraft:score",
+            "target": {
+              "type": "minecraft:fixed",
+              "name": "#mochilas"
+            },
+            "score": "amctaczloot"
+          },
+          "range": {
+            "max": 0
+          }
+        }
       ]
     },
     {
@@ -104,6 +152,22 @@
           "type": "minecraft:empty",
           "weight": 98611,
           "quality": -347
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:value_check",
+          "value": {
+            "type": "minecraft:score",
+            "target": {
+              "type": "minecraft:fixed",
+              "name": "#mochilas"
+            },
+            "score": "amctaczloot"
+          },
+          "range": {
+            "max": 0
+          }
         }
       ]
     },
@@ -130,6 +194,22 @@
           "weight": 98904,
           "quality": -274
         }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:value_check",
+          "value": {
+            "type": "minecraft:score",
+            "target": {
+              "type": "minecraft:fixed",
+              "name": "#mochilas"
+            },
+            "score": "amctaczloot"
+          },
+          "range": {
+            "max": 0
+          }
+        }
       ]
     },
     {
@@ -145,6 +225,22 @@
           "type": "minecraft:empty",
           "weight": 96154,
           "quality": -962
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:value_check",
+          "value": {
+            "type": "minecraft:score",
+            "target": {
+              "type": "minecraft:fixed",
+              "name": "#mochilas"
+            },
+            "score": "amctaczloot"
+          },
+          "range": {
+            "max": 0
+          }
         }
       ]
     },
@@ -162,6 +258,22 @@
           "weight": 98077,
           "quality": -481
         }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:value_check",
+          "value": {
+            "type": "minecraft:score",
+            "target": {
+              "type": "minecraft:fixed",
+              "name": "#mochilas"
+            },
+            "score": "amctaczloot"
+          },
+          "range": {
+            "max": 0
+          }
+        }
       ]
     },
     {
@@ -177,6 +289,22 @@
           "type": "minecraft:empty",
           "weight": 98413,
           "quality": -397
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:value_check",
+          "value": {
+            "type": "minecraft:score",
+            "target": {
+              "type": "minecraft:fixed",
+              "name": "#mochilas"
+            },
+            "score": "amctaczloot"
+          },
+          "range": {
+            "max": 0
+          }
         }
       ]
     },
@@ -194,6 +322,22 @@
           "weight": 98734,
           "quality": -316
         }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:value_check",
+          "value": {
+            "type": "minecraft:score",
+            "target": {
+              "type": "minecraft:fixed",
+              "name": "#mochilas"
+            },
+            "score": "amctaczloot"
+          },
+          "range": {
+            "max": 0
+          }
+        }
       ]
     },
     {
@@ -209,6 +353,22 @@
           "type": "minecraft:empty",
           "weight": 96552,
           "quality": -862
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:value_check",
+          "value": {
+            "type": "minecraft:score",
+            "target": {
+              "type": "minecraft:fixed",
+              "name": "#mochilas"
+            },
+            "score": "amctaczloot"
+          },
+          "range": {
+            "max": 0
+          }
         }
       ]
     }

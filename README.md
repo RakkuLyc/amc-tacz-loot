@@ -108,6 +108,36 @@ Good to know:
 - If `rarity.json` is missing or broken, or a drawing error happens, the game keeps running without colors (one message in the log).
 - Resource packs that replace the hotbar or slot textures change how the colors look. Other mods' own screens were not tested.
 
+## Turning categories off for testing
+
+Every loot category has a switch read from the scoreboard each time a container is filled, so you can test one category at a
+time in game, without restarting. Nothing changes until you run a command: with no scoreboard objective every category is on.
+
+```
+/scoreboard objectives add amctaczloot dummy        (once per world)
+/scoreboard players set #armas amctaczloot 1        (turns the guns off)
+/scoreboard players set #armas amctaczloot 0        (turns them back on)
+/scoreboard objectives remove amctaczloot           (everything back on)
+```
+
+| Switch | What it controls |
+|---|---|
+| `#armas` | TACZ guns (and the Superb Warfare RPG in the Personal build) |
+| `#municao` | TACZ ammo |
+| `#acessorios` | all attachments (scopes, extended magazines, others, silencers) |
+| `#caixas_municao` | TACZ ammo boxes |
+| `#cura` | LesRaisins and First Aid healing |
+| `#explosivos` | grenades and C4 |
+| `#armas_brancas` | melee weapons |
+| `#comida` | condensed milk and bread |
+| `#ferramentas` | workshop tools |
+| `#mochilas` | Sophisticated Backpacks backpacks and upgrades |
+| `#lanternas` | TCT Flashlight items |
+| `#lixo` | the junk of the 36 overridden AMC tables |
+
+The switches are saved per world and apply to containers filled after the change (a container already opened keeps its items).
+Example "guns only": set every switch to 1 except `#armas`.
+
 ## Tuning and regenerating
 
 All numbers live in the block at the top of `tools/gen_loot.py`. The JSON files in `src/main/resources/data` and

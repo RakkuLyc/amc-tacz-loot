@@ -21,6 +21,22 @@
           "weight": 95000,
           "quality": -1250
         }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:value_check",
+          "value": {
+            "type": "minecraft:score",
+            "target": {
+              "type": "minecraft:fixed",
+              "name": "#lanternas"
+            },
+            "score": "amctaczloot"
+          },
+          "range": {
+            "max": 0
+          }
+        }
       ]
     },
     {
@@ -37,6 +53,22 @@
           "weight": 96875,
           "quality": -781
         }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:value_check",
+          "value": {
+            "type": "minecraft:score",
+            "target": {
+              "type": "minecraft:fixed",
+              "name": "#lanternas"
+            },
+            "score": "amctaczloot"
+          },
+          "range": {
+            "max": 0
+          }
+        }
       ]
     },
     {
@@ -52,6 +84,22 @@
           "type": "minecraft:empty",
           "weight": 96875,
           "quality": -781
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:value_check",
+          "value": {
+            "type": "minecraft:score",
+            "target": {
+              "type": "minecraft:fixed",
+              "name": "#lanternas"
+            },
+            "score": "amctaczloot"
+          },
+          "range": {
+            "max": 0
+          }
         }
       ]
     }

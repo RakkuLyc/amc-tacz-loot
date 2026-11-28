@@ -16,7 +16,23 @@
           "quality": -1
         }
       ],
-      "bonus_rolls": 0.0
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:value_check",
+          "value": {
+            "type": "minecraft:score",
+            "target": {
+              "type": "minecraft:fixed",
+              "name": "#armas"
+            },
+            "score": "amctaczloot"
+          },
+          "range": {
+            "max": 0
+          }
+        }
+      ]
     },
     {
       "rolls": 1,
@@ -43,7 +59,23 @@
           "quality": -575
         }
       ],
-      "bonus_rolls": 0.0
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:value_check",
+          "value": {
+            "type": "minecraft:score",
+            "target": {
+              "type": "minecraft:fixed",
+              "name": "#cura"
+            },
+            "score": "amctaczloot"
+          },
+          "range": {
+            "max": 0
+          }
+        }
+      ]
     },
     {
       "rolls": 1,
@@ -70,7 +102,23 @@
           "quality": -288
         }
       ],
-      "bonus_rolls": 0.0
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:value_check",
+          "value": {
+            "type": "minecraft:score",
+            "target": {
+              "type": "minecraft:fixed",
+              "name": "#cura"
+            },
+            "score": "amctaczloot"
+          },
+          "range": {
+            "max": 0
+          }
+        }
+      ]
     },
     {
       "rolls": 1,
@@ -97,7 +145,23 @@
           "quality": -575
         }
       ],
-      "bonus_rolls": 0.0
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:value_check",
+          "value": {
+            "type": "minecraft:score",
+            "target": {
+              "type": "minecraft:fixed",
+              "name": "#cura"
+            },
+            "score": "amctaczloot"
+          },
+          "range": {
+            "max": 0
+          }
+        }
+      ]
     },
     {
       "rolls": 1,
@@ -124,7 +188,23 @@
           "quality": -575
         }
       ],
-      "bonus_rolls": 0.0
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:value_check",
+          "value": {
+            "type": "minecraft:score",
+            "target": {
+              "type": "minecraft:fixed",
+              "name": "#cura"
+            },
+            "score": "amctaczloot"
+          },
+          "range": {
+            "max": 0
+          }
+        }
+      ]
     },
     {
       "rolls": 1,
@@ -151,7 +231,23 @@
           "quality": -288
         }
       ],
-      "bonus_rolls": 0.0
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:value_check",
+          "value": {
+            "type": "minecraft:score",
+            "target": {
+              "type": "minecraft:fixed",
+              "name": "#cura"
+            },
+            "score": "amctaczloot"
+          },
+          "range": {
+            "max": 0
+          }
+        }
+      ]
     },
     {
       "rolls": 1,
@@ -178,7 +274,23 @@
           "quality": -178
         }
       ],
-      "bonus_rolls": 0.0
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:value_check",
+          "value": {
+            "type": "minecraft:score",
+            "target": {
+              "type": "minecraft:fixed",
+              "name": "#cura"
+            },
+            "score": "amctaczloot"
+          },
+          "range": {
+            "max": 0
+          }
+        }
+      ]
     },
     {
       "rolls": 1,
@@ -205,7 +317,23 @@
           "quality": -125
         }
       ],
-      "bonus_rolls": 0.0
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:value_check",
+          "value": {
+            "type": "minecraft:score",
+            "target": {
+              "type": "minecraft:fixed",
+              "name": "#cura"
+            },
+            "score": "amctaczloot"
+          },
+          "range": {
+            "max": 0
+          }
+        }
+      ]
     },
     {
       "rolls": 1,
@@ -232,7 +360,23 @@
           "quality": -125
         }
       ],
-      "bonus_rolls": 0.0
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:value_check",
+          "value": {
+            "type": "minecraft:score",
+            "target": {
+              "type": "minecraft:fixed",
+              "name": "#cura"
+            },
+            "score": "amctaczloot"
+          },
+          "range": {
+            "max": 0
+          }
+        }
+      ]
     },
     {
       "rolls": 1,
@@ -259,7 +403,23 @@
           "quality": -83
         }
       ],
-      "bonus_rolls": 0.0
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:value_check",
+          "value": {
+            "type": "minecraft:score",
+            "target": {
+              "type": "minecraft:fixed",
+              "name": "#cura"
+            },
+            "score": "amctaczloot"
+          },
+          "range": {
+            "max": 0
+          }
+        }
+      ]
     },
     {
       "rolls": 1,
@@ -294,7 +454,23 @@
           "quality": -500
         }
       ],
-      "bonus_rolls": 0.0
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:value_check",
+          "value": {
+            "type": "minecraft:score",
+            "target": {
+              "type": "minecraft:fixed",
+              "name": "#comida"
+            },
+            "score": "amctaczloot"
+          },
+          "range": {
+            "max": 0
+          }
+        }
+      ]
     },
     {
       "rolls": 1,
@@ -321,7 +497,23 @@
           "quality": -2000
         }
       ],
-      "bonus_rolls": 0.0
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:value_check",
+          "value": {
+            "type": "minecraft:score",
+            "target": {
+              "type": "minecraft:fixed",
+              "name": "#comida"
+            },
+            "score": "amctaczloot"
+          },
+          "range": {
+            "max": 0
+          }
+        }
+      ]
     },
     {
       "rolls": 1,
@@ -348,7 +540,23 @@
           "quality": -250
         }
       ],
-      "bonus_rolls": 0.0
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:value_check",
+          "value": {
+            "type": "minecraft:score",
+            "target": {
+              "type": "minecraft:fixed",
+              "name": "#armas_brancas"
+            },
+            "score": "amctaczloot"
+          },
+          "range": {
+            "max": 0
+          }
+        }
+      ]
     },
     {
       "rolls": 1,
@@ -375,7 +583,23 @@
           "quality": -250
         }
       ],
-      "bonus_rolls": 0.0
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:value_check",
+          "value": {
+            "type": "minecraft:score",
+            "target": {
+              "type": "minecraft:fixed",
+              "name": "#armas_brancas"
+            },
+            "score": "amctaczloot"
+          },
+          "range": {
+            "max": 0
+          }
+        }
+      ]
     },
     {
       "rolls": 1,
@@ -402,7 +626,23 @@
           "quality": -152
         }
       ],
-      "bonus_rolls": 0.0
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:value_check",
+          "value": {
+            "type": "minecraft:score",
+            "target": {
+              "type": "minecraft:fixed",
+              "name": "#armas_brancas"
+            },
+            "score": "amctaczloot"
+          },
+          "range": {
+            "max": 0
+          }
+        }
+      ]
     }
   ]
 }

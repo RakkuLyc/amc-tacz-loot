@@ -98,6 +98,10 @@ nothing from the mod. The history of every decision (13 to 18 Nov 2026) is in `d
   (or the `AMC_RCON_PASSWORD` environment variable). Commands: `python3 -I tools/rcon.py "<command>" ...`.
   **Always stop it with `python3 -I tools/rcon.py stop`** and check that port 25575 is free (`ss -ltn`).
   **Never kill the user's Minecraft (the Prism launcher shows up as `bootstraplauncher`).**
+- **Category switches (27 Nov 2026, user):** every pool of the mod and of the 36 junk tables has ONE loot condition `minecraft:value_check` on the score of a fake player
+  `#<name>` in the objective `amctaczloot` (`TOGGLES`, `toggle_condition()`, `gated()` in `gen_loot.py`): score <= 0 = on, >= 1 = off; no objective/player = 0 = on (read in the 1.21.1 bytecode of
+  `ScoreboardValue.getFloat`). Names: armas, municao, acessorios, caixas_municao, cura, explosivos, armas_brancas, comida, ferramentas, mochilas, lanternas, lixo. In game: `/scoreboard objectives add amctaczloot dummy`, `/scoreboard players set #armas amctaczloot 1`.
+  Over RCON pass each command as ONE argument (zsh splits an unquoted `$(...)`; that broke a test once). Test `Switches` checks one switch per pool and the obvious mappings.
 - **Chance per item:** `python3 -I tools/sample_items.py <theme/tier> [N] [filter] [--json out.json]` (exact counts; ammo
   boxes per level `#L0/#L1/#L2`; raw `GunCurrentAmmoCount` text). Luck 0 only.
 - **Real Luck** only in game: `/amcs spawn police_station abandoned_police_station` twice, far apart, and open one with

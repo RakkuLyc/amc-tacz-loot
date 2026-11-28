@@ -163,6 +163,63 @@ class Structure(unittest.TestCase):
                 self.assertIn(item, allowed, "%s: vanilla item outside the junk" % name)
 
 
+class Switches(unittest.TestCase):
+    """Category switches (scoreboard): every pool has exactly one, with a known name, and the obvious pools use the right one."""
+
+    @staticmethod
+    def _switches(pool):
+        return [c for c in pool.get("conditions", []) if c.get("condition") == "minecraft:value_check"]
+
+    def test_every_pool_has_one_switch(self):
+        used = set()
+        for name, t in TABLES.items():
+            sub = name.split(os.sep)
+            if sub[0] == G.MOD and sub[2] in ("pick", "sw"):
+                continue                      # sub-tables: only reached through a pool that already has its switch
+            for p in t["pools"]:
+                sw = self._switches(p)
+                self.assertEqual(len(sw), 1, "%s: a pool without exactly one switch" % name)
+                c = sw[0]
+                self.assertEqual(c["range"], {"max": 0}, name)
+                self.assertEqual(c["value"]["type"], "minecraft:score", name)
+                self.assertEqual(c["value"]["score"], G.TOGGLE_OBJECTIVE, name)
+                self.assertEqual(c["value"]["target"]["type"], "minecraft:fixed", name)
+                tn = c["value"]["target"]["name"]
+                self.assertTrue(tn.startswith("#") and tn[1:] in G.TOGGLES, "%s: unknown switch %s" % (name, tn))
+                used.add(tn[1:])
+                self._check_meaning(name, p, tn[1:])
+        self.assertEqual(used, set(G.TOGGLES), "switches never used or missing")
+
+    def _check_meaning(self, name, p, sw):
+        txt = json.dumps(p["entries"])
+        if name.startswith(G.AMC + os.sep):
+            self.assertEqual(sw, "lixo", name)
+            return
+        want = None
+        if "pick/gun_default" in txt:
+            want = "armas"
+        elif "pick/att_" in txt:
+            want = "acessorios"
+        elif "pick/ammo_default" in txt:
+            want = "municao"
+        elif '"tacz:ammo_box"' in txt:
+            want = "caixas_municao"
+        elif any(re.search(r'ConsumableId[^,}]*%s' % f, txt) for f in G.FOOD):
+            want = "comida"                   # condensed milk is a LesRaisins consumable, but it is food
+        elif '"firstaid:' in txt or '"lrtactical:consumable"' in txt:
+            want = "cura"
+        elif '"sophisticatedbackpacks:' in txt:
+            want = "mochilas"
+        elif '"flashlight:' in txt:
+            want = "lanternas"
+        elif '"lrtactical:throwable"' in txt:
+            want = "explosivos"
+        elif '"lrtactical:melee"' in txt:
+            want = "armas_brancas"
+        if want:
+            self.assertEqual(sw, want, "%s: pool %s has switch %s" % (name, txt[:80], sw))
+
+
 class Chances(unittest.TestCase):
     def test_each_item_chance_equals_config(self):
         """Chance of each draw on disk (Luck 0) = the generator's configuration, in every theme and tier."""

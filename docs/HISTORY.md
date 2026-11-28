@@ -873,3 +873,14 @@ Lendario de municao de 1/134 para 1/100 baus".)
 
 ## 27 Nov 2026 — Ammo box chances lowered (applied in both repositories)
 - User's request: iron 1 in 14 -> 20 (7.14% -> 5.00%), gold 1 in 20 -> 30 (5.00% -> 3.33%), diamond 1 in 30 -> 40 (3.33% -> 2.50%); barrels half (28/40/60 -> 40/60/80); hard chest = chest; building and police station. `AMMO_BOX[...]["one_in"]` in `gen_loot.py`; only the 8 `*_core.json` tables of each theme with boxes change. Tests OK. Not tested in game.
+
+
+## 27 Nov 2026 — Category switches for testing (scoreboard)
+- User's request: an option to turn off the loot of each item category by hand, to test e.g. only the guns.
+- Chosen (data only, no Java, no restart): each pool gets a loot condition `minecraft:value_check` on the score of the fake player `#<category>` in the objective
+  `amctaczloot`; score >= 1 turns it off. Verified in the 1.21.1 bytecode that a missing objective or player reads 0, so the default is "everything on".
+  Pool-level loot conditions (checked on every fill), not `neoforge:conditions` (checked once at load). Switches: armas, municao, acessorios, caixas_municao, cura, explosivos, armas_brancas, comida, ferramentas, mochilas, lanternas, lixo.
+- Measured on the dev server: no objective: guns in 17.1% of building chests; `#armas` = 1: 0.00%; every switch off except `#armas`: building 16.6% with guns and NOTHING else
+  (no junk), house 5.4%, workshop empty; after removing the objective: 17.3%. 
+- Mistake during the test: the first "only guns" run passed the scoreboard commands through an unquoted zsh `$(...)`, which split them into words (invalid commands); redone with one argument per command.
+
