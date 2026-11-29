@@ -7,72 +7,6 @@
         {
           "type": "minecraft:loot_table",
           "value": "amctaczloot:pick/ammo_common",
-          "weight": 7282,
-          "quality": 1820
-        },
-        {
-          "type": "minecraft:empty",
-          "weight": 92718,
-          "quality": -1820
-        }
-      ],
-      "bonus_rolls": 0.0,
-      "conditions": [
-        {
-          "condition": "minecraft:value_check",
-          "value": {
-            "type": "minecraft:score",
-            "target": {
-              "type": "minecraft:fixed",
-              "name": "#municao"
-            },
-            "score": "amctaczloot"
-          },
-          "range": {
-            "max": 0
-          }
-        }
-      ]
-    },
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:loot_table",
-          "value": "amctaczloot:pick/ammo_uncommon",
-          "weight": 4369,
-          "quality": 1092
-        },
-        {
-          "type": "minecraft:empty",
-          "weight": 95631,
-          "quality": -1092
-        }
-      ],
-      "bonus_rolls": 0.0,
-      "conditions": [
-        {
-          "condition": "minecraft:value_check",
-          "value": {
-            "type": "minecraft:score",
-            "target": {
-              "type": "minecraft:fixed",
-              "name": "#municao"
-            },
-            "score": "amctaczloot"
-          },
-          "range": {
-            "max": 0
-          }
-        }
-      ]
-    },
-    {
-      "rolls": 1,
-      "entries": [
-        {
-          "type": "minecraft:loot_table",
-          "value": "amctaczloot:pick/ammo_rare",
           "weight": 2427,
           "quality": 607
         },
@@ -105,14 +39,80 @@
       "entries": [
         {
           "type": "minecraft:loot_table",
-          "value": "amctaczloot:pick/ammo_epic",
-          "weight": 1821,
-          "quality": 455
+          "value": "amctaczloot:pick/ammo_uncommon",
+          "weight": 1456,
+          "quality": 364
         },
         {
           "type": "minecraft:empty",
-          "weight": 98179,
-          "quality": -455
+          "weight": 98544,
+          "quality": -364
+        }
+      ],
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:value_check",
+          "value": {
+            "type": "minecraft:score",
+            "target": {
+              "type": "minecraft:fixed",
+              "name": "#municao"
+            },
+            "score": "amctaczloot"
+          },
+          "range": {
+            "max": 0
+          }
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "amctaczloot:pick/ammo_rare",
+          "weight": 809,
+          "quality": 202
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 99191,
+          "quality": -202
+        }
+      ],
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:value_check",
+          "value": {
+            "type": "minecraft:score",
+            "target": {
+              "type": "minecraft:fixed",
+              "name": "#municao"
+            },
+            "score": "amctaczloot"
+          },
+          "range": {
+            "max": 0
+          }
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "amctaczloot:pick/ammo_epic",
+          "weight": 607,
+          "quality": 152
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 99393,
+          "quality": -152
         }
       ],
       "bonus_rolls": 0.0,

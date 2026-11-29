@@ -953,3 +953,11 @@ Lendario de municao de 1/134 para 1/100 baus".)
 ## 28 Nov 2026 — Bread in buildings; explosive levels (cosmetic)
 - Bread: building too, the same 16% (barrels 8%), level Comum (label).
 - Levels only, chances unchanged: M67 Comum -> Incomum, RGN and C4 Incomum -> Raro.
+
+## 28 Nov 2026 — Ammo: rarer in buildings and workshops, fewer stacks; the police station unchanged
+- User: building `AMMO_ONE_IN` = 1 in 9 / 15 / 27 / 36 (was 3 / 5 / 9 / 12) and 1 to 3 stacks per level hit (was 1 to 5); the workshop follows the building (user);
+  the police station keeps 3 / 5 / 9 / 12 AND 1 to 5 stacks (user): `AMMO_POLICE_ONE_IN`, `AMMO_POLICE_STACKS`, its own pick tables `pick/ammo_<level>_police`
+  (`pick_name(theme, category)`; the test of the chances uses it). Other tiers keep their proportion to the building chest, as before.
+- Any ammo, chest / hard chest / barrel / hard barrel: building and workshop 22.3 / 32.8 / 2.9 / 5.2% (was 56.5 / 75.6 / 8.5 / 15.1%, which the police station keeps).
+- Checked: the 4 `pick/ammo_*_police` tables = the old `pick/ammo_*` byte for byte, and the police station core tables differ from the old ones only in the
+  pick table names; tests. Not tested in game.

@@ -138,7 +138,7 @@
       "entries": [
         {
           "type": "minecraft:loot_table",
-          "value": "amctaczloot:pick/ammo_common",
+          "value": "amctaczloot:pick/ammo_common_police",
           "weight": 40,
           "quality": 10
         },
@@ -171,7 +171,7 @@
       "entries": [
         {
           "type": "minecraft:loot_table",
-          "value": "amctaczloot:pick/ammo_uncommon",
+          "value": "amctaczloot:pick/ammo_uncommon_police",
           "weight": 24,
           "quality": 6
         },
@@ -204,7 +204,7 @@
       "entries": [
         {
           "type": "minecraft:loot_table",
-          "value": "amctaczloot:pick/ammo_rare",
+          "value": "amctaczloot:pick/ammo_rare_police",
           "weight": 1333,
           "quality": 333
         },
@@ -237,7 +237,7 @@
       "entries": [
         {
           "type": "minecraft:loot_table",
-          "value": "amctaczloot:pick/ammo_epic",
+          "value": "amctaczloot:pick/ammo_epic_police",
           "weight": 10,
           "quality": 2
         },

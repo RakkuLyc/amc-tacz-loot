@@ -55,8 +55,9 @@ Chances below are **per container, at Luck 0**. "Hard" containers are the AMC co
 | Extended magazines | building chest | Common 22, Rare 43, Epic 81, Legendary 244, Mythic 290 |
 | Other attachments (grips, stocks, muzzles incl. silencers, lasers) | building chest | Uncommon 19, Rare 37 |
 | | other containers | same proportion to the building chest as the guns: police station 2x, hard chest 1.67x, barrels much rarer; none in houses (`ATT_EXCLUDED_THEMES`) |
-| Ammo (TACZ), by caliber level | building, police station, workshop | 1 in N per level: Common 3, Uncommon 5, Rare 9, Epic 12 (each level its own draw; 1 to 5 stacks of calibers of that level, equal chance among them) |
-| | | any ammo: 56.5% / 75.6% (chest / hard chest); barrels 8.5% / 15% |
+| Ammo (TACZ), by caliber level | building, workshop | 1 in N per level: Common 9, Uncommon 15, Rare 27, Epic 36 (each level its own draw; 1 to 3 stacks of calibers of that level, equal chance among them) |
+| | | any ammo: 22.3% / 32.8% (chest / hard chest); barrels 2.9% / 5.2% |
+| | police station | Common 3, Uncommon 5, Rare 9, Epic 12, 1 to 5 stacks; any ammo 56.5% / 75.6%; barrels 8.5% / 15.1% |
 | Ammo boxes (TACZ, empty): iron, gold, diamond | building, police station | 1 in 20, 1 in 30, 1 in 40 each (half in barrels) |
 | Healing: LesRaisins (9 items) + First Aid (7 items, optional) | building, house | 1 in N for ANY healing item of the level, split equally among its items: Common 7, Uncommon 19, Rare 35, Very rare 58, Epic 79, Legendary 130 (barrels: half) |
 | | pharmacy | the same, with its own N: Common 2, Uncommon 7, Rare 13, Very rare 19, Epic 25, Legendary 30 (barrels: half) |
