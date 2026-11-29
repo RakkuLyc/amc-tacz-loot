@@ -22,13 +22,13 @@
               }
             }
           ],
-          "weight": 4808,
-          "quality": 1202
+          "weight": 4167,
+          "quality": 1042
         },
         {
           "type": "minecraft:empty",
-          "weight": 95192,
-          "quality": -1202
+          "weight": 95833,
+          "quality": -1042
         }
       ],
       "conditions": [
@@ -63,13 +63,13 @@
               }
             }
           ],
-          "weight": 3125,
-          "quality": 781
+          "weight": 2083,
+          "quality": 521
         },
         {
           "type": "minecraft:empty",
-          "weight": 96875,
-          "quality": -781
+          "weight": 97917,
+          "quality": -521
         }
       ],
       "conditions": [
@@ -104,13 +104,13 @@
               }
             }
           ],
-          "weight": 1953,
-          "quality": 488
+          "weight": 1220,
+          "quality": 305
         },
         {
           "type": "minecraft:empty",
-          "weight": 98047,
-          "quality": -488
+          "weight": 98780,
+          "quality": -305
         }
       ],
       "conditions": [
@@ -145,13 +145,13 @@
               }
             }
           ],
-          "weight": 1389,
-          "quality": 347
+          "weight": 833,
+          "quality": 208
         },
         {
           "type": "minecraft:empty",
-          "weight": 98611,
-          "quality": -347
+          "weight": 99167,
+          "quality": -208
         }
       ],
       "conditions": [
@@ -186,13 +186,13 @@
               }
             }
           ],
-          "weight": 1096,
-          "quality": 274
+          "weight": 581,
+          "quality": 145
         },
         {
           "type": "minecraft:empty",
-          "weight": 98904,
-          "quality": -274
+          "weight": 99419,
+          "quality": -145
         }
       ],
       "conditions": [
@@ -218,13 +218,13 @@
         {
           "type": "minecraft:item",
           "name": "sophisticatedbackpacks:stack_upgrade_tier_1",
-          "weight": 3846,
-          "quality": 962
+          "weight": 5000,
+          "quality": 1250
         },
         {
           "type": "minecraft:empty",
-          "weight": 96154,
-          "quality": -962
+          "weight": 95000,
+          "quality": -1250
         }
       ],
       "conditions": [
@@ -250,13 +250,13 @@
         {
           "type": "minecraft:item",
           "name": "sophisticatedbackpacks:stack_upgrade_tier_2",
-          "weight": 1923,
-          "quality": 481
+          "weight": 1258,
+          "quality": 314
         },
         {
           "type": "minecraft:empty",
-          "weight": 98077,
-          "quality": -481
+          "weight": 98742,
+          "quality": -314
         }
       ],
       "conditions": [
@@ -282,13 +282,13 @@
         {
           "type": "minecraft:item",
           "name": "sophisticatedbackpacks:stack_upgrade_tier_3",
-          "weight": 1587,
-          "quality": 397
+          "weight": 1667,
+          "quality": 417
         },
         {
           "type": "minecraft:empty",
-          "weight": 98413,
-          "quality": -397
+          "weight": 98333,
+          "quality": -417
         }
       ],
       "conditions": [
@@ -314,13 +314,13 @@
         {
           "type": "minecraft:item",
           "name": "sophisticatedbackpacks:stack_upgrade_tier_4",
-          "weight": 1266,
-          "quality": 316
+          "weight": 1250,
+          "quality": 312
         },
         {
           "type": "minecraft:empty",
-          "weight": 98734,
-          "quality": -316
+          "weight": 98750,
+          "quality": -312
         }
       ],
       "conditions": [
@@ -346,13 +346,13 @@
         {
           "type": "minecraft:item",
           "name": "sophisticatedbackpacks:advanced_pickup_upgrade",
-          "weight": 3448,
-          "quality": 862
+          "weight": 1258,
+          "quality": 314
         },
         {
           "type": "minecraft:empty",
-          "weight": 96552,
-          "quality": -862
+          "weight": 98742,
+          "quality": -314
         }
       ],
       "conditions": [

@@ -13,13 +13,13 @@
         {
           "type": "minecraft:item",
           "name": "flashlight:flashlight_off",
-          "weight": 10000,
-          "quality": 2500
+          "weight": 5000,
+          "quality": 1250
         },
         {
           "type": "minecraft:empty",
-          "weight": 90000,
-          "quality": -2500
+          "weight": 95000,
+          "quality": -1250
         }
       ],
       "conditions": [
@@ -45,13 +45,13 @@
         {
           "type": "minecraft:item",
           "name": "flashlight:headlamp_helmet",
-          "weight": 6250,
-          "quality": 1562
+          "weight": 1258,
+          "quality": 314
         },
         {
           "type": "minecraft:empty",
-          "weight": 93750,
-          "quality": -1562
+          "weight": 98742,
+          "quality": -314
         }
       ],
       "conditions": [
@@ -77,13 +77,13 @@
         {
           "type": "minecraft:item",
           "name": "flashlight:night_vision_goggles_helmet",
-          "weight": 6250,
-          "quality": 1562
+          "weight": 1258,
+          "quality": 314
         },
         {
           "type": "minecraft:empty",
-          "weight": 93750,
-          "quality": -1562
+          "weight": 98742,
+          "quality": -314
         }
       ],
       "conditions": [

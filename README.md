@@ -66,8 +66,8 @@ Chances below are **per container, at Luck 0**. "Hard" containers are the AMC co
 | Condensed milk (1 to 3) | building, house | 4% |
 | Bread (1 to 5) | house | 16% |
 | Iron pickaxe, flint and steel (worn), netherite pickaxe | workshop | 1.0%, 1.0%, 0.05% |
-| Backpacks and upgrades (optional) | house | backpacks 1 in 20.8 (copper) to 1 in 91.2 (netherite); upgrades 1 in 26 to 1 in 79, per item |
-| Flashlight, headlamp, night vision goggles (optional) | house | 1 in 10, 1 in 16, 1 in 16 |
+| Backpacks and upgrades (optional) | house | by level (any item of the level): backpacks 1 in 24 (copper), 48, 82, 120, 172 (netherite); upgrades Uncommon 20 (stack tier 1), Rare 40 (stack tier 2 + advanced pickup, about 1 in 79.5 each), Epic 60 (tier 3), Legendary 80 (tier 4) |
+| Flashlight, headlamp, night vision goggles (optional) | house | by level: Uncommon (flashlight) 1 in 20; Rare (headlamp + goggles) 1 in 40, about 1 in 79.5 each |
 
 - **Barrels** (and dispensers/droppers, which use the barrel tables): guns, attachments and ammo are much rarer
   (building barrel: guns 0.6%, ammo 7.8%); the per-item chances above are halved, except backpacks and upgrades,

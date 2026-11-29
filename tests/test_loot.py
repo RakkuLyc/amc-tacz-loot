@@ -249,6 +249,25 @@ class Chances(unittest.TestCase):
                 for k in core:
                     self.assertAlmostEqual(got_core[k], core[k], places=9, msg="%s [%s]" % (where, k))
 
+    def test_families_by_level(self):
+        """Families with `one_in` (backpacks, upgrades, flashlights, tool belts; 28 Nov 2026): ANY item of a group and level = 1 in N (barrels: x barrel_mult)."""
+        for fam, f in G.LEVEL_FAMILIES.items():
+            if "one_in" not in f:
+                continue
+            keys = {v for v in f["items"].values()}
+            self.assertEqual(keys, {(lv, g) for g, d in f["one_in"].items() for lv in d}, fam)   # no N without items, no items without N
+            for th in f["themes"]:
+                for ti in G.TIERS:
+                    p = {i: q / 1000 for i, _, q in G.family_chances(fam, th, ti)}
+                    m = f.get("barrel_mult", G.BARREL_ITEM_MULT) if ti.startswith("barrel") else 1.0
+                    for lv, g in keys:
+                        none = 1.0
+                        for i, v in f["items"].items():
+                            if v == (lv, g):
+                                none *= 1 - p[i]
+                        want = m / f["one_in"][g][lv]
+                        self.assertAlmostEqual(1 - none, want, delta=0.001 * want, msg="%s %s/%s %s %s" % (fam, th, ti, g, lv))
+
     @staticmethod
     def _item_name(e):
         s = json.dumps(e.get("functions", []))

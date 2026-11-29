@@ -941,3 +941,11 @@ Lendario de municao de 1/134 para 1/100 baus".)
 
 ## 28 Nov 2026 — Extended magazines Épico: 1 in 65 -> 1 in 81 building chests
 - User's request: only this number changed (`ATT_ONE_IN["mag"]["Épico"]`). It is already "any item of the level" (attachments are per level since 27 Nov 2026), so nothing else changes.
+
+## 28 Nov 2026 — Backpacks, upgrades, flashlights by level (the same system as the guns and the healing)
+- User's numbers, "1 in N chests" for ANY item of the level: backpacks Comum 24 / Incomum 48 / Raro 82 / Épico 120 / Lendário 172; the upgrades are their OWN group
+  (user): Incomum 20 / Raro 40 / Épico 60 / Lendário 80; flashlights Incomum 20 / Raro 40.
+- Code: a family in `LEVEL_FAMILIES` with `one_in` = {group: {level: N}}; the item tuple is (level, group); `family_level_chance()` splits the level as independent
+  draws, p = 1-(1-m/N)^(1/items) (m = barrel_mult in barrels: backpacks 1.0, the others BARREL_ITEM_MULT). Test `test_families_by_level`.
+- Per item, the Raro upgrades (stack 2, pickup: about 1 in 79.5 each) are rarer than the Épico one (stack 3, 1 in 60) and as rare as the Lendário (stack 4, 1 in 80):
+  told the user; numbers kept as given.

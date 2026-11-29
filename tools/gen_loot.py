@@ -287,17 +287,24 @@ BACKPACK_COMPONENTS = {"copper_backpack": (1, 45), "iron_backpack": (2, 54), "go
 # (60% rarer: 13/20/32/45/57 -> 20.8/32/51.2/72/91.2; stack upgrades and advanced pickup unchanged). Backpacks: PER-ITEM values from 18 Nov 2026 (before, per level
 # 9/14/20/30/54); Inception Upgrade REMOVED. barrel_mult: 18 Nov 2026, in barrels the SAME chance as in chests; the
 # flashlights keep BARREL_ITEM_MULT.
+# BY LEVEL since 28 Nov 2026 (user; the same system as the guns and the healing): a family with `one_in` gives each GROUP and LEVEL a "1 in N chests" for
+# ANY item of that group and level, split equally (each item its own draw, p = 1-(1-1/N)^(1/items), family_level_chance()); the item tuple is then
+# (level, group). Barrels: the target x barrel_mult (default BARREL_ITEM_MULT). Before, the second value was the item's own N
+# (backpacks 20.8/32/51.2/72/91.2, upgrades 26/52/63/79 and pickup 29, flashlights 10/16/16).
 LEVEL_FAMILIES = {
     "backpacks": dict(mod="sophisticatedbackpacks", themes=("house",), barrel_mult=1.0,
-                      items={"copper_backpack": ("Comum", 20.8), "iron_backpack": ("Incomum", 32),
-                             "gold_backpack": ("Raro", 51.2), "diamond_backpack": ("Épico", 72),
-                             "netherite_backpack": ("Lendário", 91.2),
-                             "stack_upgrade_tier_1": ("Incomum", 26), "stack_upgrade_tier_2": ("Raro", 52),
-                             "stack_upgrade_tier_3": ("Épico", 63), "stack_upgrade_tier_4": ("Lendário", 79),
-                             "advanced_pickup_upgrade": ("Raro", 29)}),
-    "flashlight": dict(mod="flashlight", themes=("house",),   # 17 Nov 2026 (was 30/45)
-                       items={"flashlight_off": ("Incomum", 10), "headlamp_helmet": ("Raro", 16),
-                              "night_vision_goggles_helmet": ("Raro", 16)}),
+                      one_in={"backpack": {"Comum": 24, "Incomum": 48, "Raro": 82, "Épico": 120, "Lendário": 172},
+                              "upgrade": {"Incomum": 20, "Raro": 40, "Épico": 60, "Lendário": 80}},
+                      items={"copper_backpack": ("Comum", "backpack"), "iron_backpack": ("Incomum", "backpack"),
+                             "gold_backpack": ("Raro", "backpack"), "diamond_backpack": ("Épico", "backpack"),
+                             "netherite_backpack": ("Lendário", "backpack"),
+                             "stack_upgrade_tier_1": ("Incomum", "upgrade"), "stack_upgrade_tier_2": ("Raro", "upgrade"),
+                             "stack_upgrade_tier_3": ("Épico", "upgrade"), "stack_upgrade_tier_4": ("Lendário", "upgrade"),
+                             "advanced_pickup_upgrade": ("Raro", "upgrade")}),
+    "flashlight": dict(mod="flashlight", themes=("house",),
+                       one_in={"light": {"Incomum": 20, "Raro": 40}},
+                       items={"flashlight_off": ("Incomum", "light"), "headlamp_helmet": ("Raro", "light"),
+                              "night_vision_goggles_helmet": ("Raro", "light")}),
 }
 
 # VANILLA TOOLS in the workshop (user's request, 16 Nov 2026; option A: half the chance in barrels). Chance per
@@ -724,7 +731,18 @@ def family_chances(fam, theme, tier):
     if f.get("heal"):              # a healing item: its chance comes from the healing levels (heal_item_chance, barrels included)
         return [(i, lv, heal_item_chance(theme, tier, lv)) for i, (lv, _) in f["items"].items()]
     m = f.get("barrel_mult", BARREL_ITEM_MULT) if tier.startswith("barrel") else 1.0
+    if "one_in" in f:              # by level (28 Nov 2026)
+        return [(i, lv, family_level_chance(fam, i, m)) for i, (lv, _) in f["items"].items()]
     return [(i, lv, PER_MILLE / n * m) for i, (lv, n) in f["items"].items()]
+
+
+def family_level_chance(fam, i, mult=1.0):
+    """Chance (per mille, 4 decimals) of item `i` of a by-level family: its group and level as a whole are 1 in one_in[group][level] (x `mult`
+    in barrels), split equally among the items of that group and level as independent draws."""
+    f = LEVEL_FAMILIES[fam]
+    lv, grp = f["items"][i]
+    k = sum(1 for v in f["items"].values() if v == (lv, grp))
+    return round(PER_MILLE * (1 - (1 - mult / f["one_in"][grp][lv]) ** (1 / k)), 4)
 
 
 def chance_pool(entry, p, rolls=1, bonus=None):
