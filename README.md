@@ -60,11 +60,11 @@ Chances below are **per container, at Luck 0**. "Hard" containers are the AMC co
 | Ammo boxes (TACZ, empty): iron, gold, diamond | building, police station | 1 in 20, 1 in 30, 1 in 40 each (half in barrels) |
 | Healing: LesRaisins (9 items) + First Aid (7 items, optional) | building, house | 1 in N for ANY healing item of the level, split equally among its items: Common 7, Uncommon 19, Rare 35, Very rare 58, Epic 79, Legendary 130 (barrels: half) |
 | | pharmacy | the same, with its own N: Common 2, Uncommon 7, Rare 13, Very rare 19, Epic 25, Legendary 30 (barrels: half) |
-| M67 (3 to 5), RGN (2 to 4), C4 (1) | building | 9.2%, 4.1%, 4.1% |
+| M67 (3 to 5, Uncommon), RGN (2 to 4, Rare), C4 (1, Rare); levels changed on 28 Nov 2026, chances not | building | 9.2%, 4.1%, 4.1% |
 | | police station | 18.4%, 8.2%, 8.2% |
 | Dagger, karambit, baseball bat | every theme except the pharmacy | 1 in 50, 1 in 50, 1 in 82 |
 | Condensed milk (1 to 3) | building, house | 4% |
-| Bread (1 to 5) | house | 16% |
+| Bread (1 to 5) | building, house | 16% |
 | Iron pickaxe, flint and steel (worn), netherite pickaxe | workshop | 1.0%, 1.0%, 0.05% |
 | Backpacks and upgrades (optional) | house | by level (any item of the level): backpacks 1 in 24 (copper), 48, 82, 120, 172 (netherite); upgrades Uncommon 20 (stack tier 1), Rare 40 (stack tier 2 + advanced pickup, about 1 in 79.5 each), Epic 60 (tier 3), Legendary 80 (tier 4) |
 | Flashlight, headlamp, night vision goggles (optional) | house | by level: Uncommon (flashlight) 1 in 20; Rare (headlamp + goggles) 1 in 40, about 1 in 79.5 each |

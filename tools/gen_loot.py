@@ -220,7 +220,7 @@ HEAL_PHARMACY_ONE_IN = {"Comum": 2, "Incomum": 7, "Raro": 13, "Muito raro": 19, 
 # `level` (user's request, 26 Nov 2026): rarity CATEGORY of the item, a label only. The chance stays the one in `p` (the
 # generator does not read `level`): milk Rare (still 4% = 1 in 25), bread Common (still 16% = 1 in 6.25).
 FOOD = dict(condensed_milk=dict(p=40, lo=1, hi=3, themes=("building", "house"), level="Raro"),
-            bread=dict(p=160, lo=1, hi=5, themes=("house",), level="Comum"))
+            bread=dict(p=160, lo=1, hi=5, themes=("building", "house"), level="Comum"))   # building too since 28 Nov 2026 (user)
 
 # FIRST AID (optional; separate table with neoforge:mod_loaded): chance of EACH item by LEVEL (HEAL_LEVEL["fa"], HEAL_ONE_IN
 # above; before 26 Nov 2026 typed by hand: plaster 7.5% "very common", bandage/adrenaline/painkillers 4.6%, defibrillator 2.1%,
@@ -247,9 +247,10 @@ def _melee(level):
     return dict(item="melee", key="MeleeWeaponId", p=PER_MILLE / MELEE_ONE_IN[level], lo=1, hi=1, level=level)
 
 
-GEAR = dict(m67=dict(item="throwable", key="ThrowableId", p=92, lo=3, hi=5, level="Comum"),
-            rgn=dict(item="throwable", key="ThrowableId", p=41, lo=2, hi=4, level="Incomum"),
-            c4=dict(item="throwable", key="ThrowableId", p=41, lo=1, hi=1, level="Incomum"),
+# 28 Nov 2026 (user, cosmetic: the chances do not change): M67 Comum -> Incomum, RGN and C4 Incomum -> Raro.
+GEAR = dict(m67=dict(item="throwable", key="ThrowableId", p=92, lo=3, hi=5, level="Incomum"),
+            rgn=dict(item="throwable", key="ThrowableId", p=41, lo=2, hi=4, level="Raro"),
+            c4=dict(item="throwable", key="ThrowableId", p=41, lo=1, hi=1, level="Raro"),
             dagger=_melee("Incomum"), karambit=_melee("Incomum"), baseball_bat=_melee("Raro"))
 GEAR_EXCLUDED_THEMES = ("pharmacy",)
 # THROWABLES (M67, RGN, C4) only in the building and the police station (user's request, 18 Nov 2026); melee weapons

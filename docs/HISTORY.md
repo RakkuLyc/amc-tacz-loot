@@ -949,3 +949,7 @@ Lendario de municao de 1/134 para 1/100 baus".)
   draws, p = 1-(1-m/N)^(1/items) (m = barrel_mult in barrels: backpacks 1.0, the others BARREL_ITEM_MULT). Test `test_families_by_level`.
 - Per item, the Raro upgrades (stack 2, pickup: about 1 in 79.5 each) are rarer than the Épico one (stack 3, 1 in 60) and as rare as the Lendário (stack 4, 1 in 80):
   told the user; numbers kept as given.
+
+## 28 Nov 2026 — Bread in buildings; explosive levels (cosmetic)
+- Bread: building too, the same 16% (barrels 8%), level Comum (label).
+- Levels only, chances unchanged: M67 Comum -> Incomum, RGN and C4 Incomum -> Raro.

@@ -276,9 +276,9 @@
     "lrtactical:throwable": {
       "key": "ThrowableId",
       "levels": {
-        "lrtactical:m67": 0,
-        "lrtactical:rgn": 1,
-        "lrtactical:c4": 1
+        "lrtactical:m67": 1,
+        "lrtactical:rgn": 2,
+        "lrtactical:c4": 2
       }
     },
     "lrtactical:melee": {
