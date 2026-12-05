@@ -59,7 +59,7 @@ def all_tables():
 
 TABLES = all_tables()
 AMC_IDS = {"%s:chests/%s/%s" % (G.AMC, th, ti) for th in G.RATES
-           for ti in ("chest", "chest_hard", "barrel", "barrel_hard", "pot", "pot_hard")}
+           for ti in ("chest", "chest_hard", "barrel", "barrel_hard", "pot", "pot_hard")} | {G.AMC + ":" + G.PARK_TABLE}
 
 
 class Generated(unittest.TestCase):
@@ -151,8 +151,20 @@ class Structure(unittest.TestCase):
         themes = ("building", "police_station", "pharmacy", "house", "workshop", "gas_station")
         tiers = ("chest", "chest_hard", "barrel", "barrel_hard", "pot", "pot_hard")
         want = {os.path.join(G.AMC, "loot_table/chests", th, ti + ".json") for th in themes for ti in tiers}
+        want.add(os.path.join(G.AMC, "loot_table", "chests", "park", "chest.json"))   # park fountain (AMC 2.0.0-e9 on): 37th table
         got = {n for n in TABLES if n.startswith(os.path.join(G.AMC, "loot_table/chests") + os.sep)}
         self.assertEqual(got, want)
+
+    def test_park_fountain_is_the_police_hard_chest(self):
+        """Park fountain (5 Dec 2026): junk = the police station hard chest's, and a loot modifier pointing at the SAME mod table."""
+        park = os.path.join(G.AMC, "loot_table/chests/park/chest.json")
+        police = os.path.join(G.AMC, "loot_table/chests/police_station/chest_hard.json")
+        self.assertEqual(TABLES[park], TABLES[police])
+        glm = load(os.path.join(DATA, G.MOD, "loot_modifiers/core_park_chest.json"))
+        ref = load(os.path.join(DATA, G.MOD, "loot_modifiers/core_police_station_chest_hard.json"))
+        self.assertEqual(glm["table"], ref["table"])
+        self.assertEqual(glm["conditions"][0]["loot_table_id"], G.AMC + ":chests/park/chest")
+        self.assertNotIn("neoforge:conditions", glm)
 
     def test_no_pot_tables_and_vanilla_only_junk(self):
         allowed = {"minecraft:" + i for i in list(G.JUNK) + list(G.TOOLS)} | {"minecraft:bread"}

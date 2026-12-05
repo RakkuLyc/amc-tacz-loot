@@ -134,7 +134,7 @@ time in game, without restarting. Nothing changes until you run a command: with 
 | `#ferramentas` | workshop tools |
 | `#mochilas` | Sophisticated Backpacks backpacks and upgrades |
 | `#lanternas` | TCT Flashlight items |
-| `#lixo` | the junk of the 36 overridden AMC tables |
+| `#lixo` | the junk of the 37 overridden AMC tables (36 + the park fountain) |
 
 The switches are saved per world and apply to containers filled after the change (a container already opened keeps its items).
 Example "guns only": set every switch to 1 except `#armas`.

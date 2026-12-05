@@ -330,6 +330,13 @@ JUNK = dict(stick=(12, 1, 6), wheat_seeds=(10, 1, 4), beetroot_seeds=(8, 1, 4), 
 JUNK_SHAPE = {"chest": (1000, 2, 4), "chest_hard": (1000, 2, 4), "barrel": (300, 1, 2), "barrel_hard": (300, 1, 2),
               "pot": (300, 1, 1), "pot_hard": (300, 1, 1)}
 
+# PARK FOUNTAIN (user, 5 Dec 2026): the AMC (2.0.0-malha-livre-e9 on) puts a chest in every park fountain with the table chests/park/chest (scrap only).
+# Its loot = the HARD CHEST of the police station: the mod's junk (JUNK_SHAPE["chest_hard"]) replaces the AMC scrap, and the SAME table of the police
+# station hard chest is added (a second loot modifier pointing at it, so the two can never drift apart). Not a RATES theme: it has only this one tier.
+# With an older AMC the table never exists and the modifier does nothing.
+PARK_TABLE = "chests/park/chest"
+PARK_LOOT_FROM = "police_station/chest_hard"
+
 # resolution of the per-item draws: total weight PER_MILLE x ITEM_RES (the chance p, in ‰, can be fractional:
 # 0.25‰ = 0.025%)
 ITEM_RES = 100
@@ -677,6 +684,7 @@ def junk_tables():
             if chance < PER_MILLE:
                 p["conditions"] = [{"condition": "minecraft:random_chance", "chance": chance / PER_MILLE}]
             out["%s/%s" % (theme, tier)] = table([gated(p, "lixo")])
+    out[PARK_TABLE.split("chests/")[1]] = out[PARK_LOOT_FROM]      # park fountain: the junk of the police station hard chest
     return out
 
 
@@ -1030,6 +1038,9 @@ def write(out=OUT, assets=ASSETS):
         if modid:
             g["neoforge:conditions"] = [{"type": "neoforge:mod_loaded", "modid": modid}]
         glms["%s_%s_%s" % (kind, theme, tier)] = g
+    glms["core_park_chest"] = {"type": "neoforge:add_table",          # park fountain = police station hard chest (PARK_LOOT_FROM)
+                               "conditions": [{"condition": "neoforge:loot_table_id", "loot_table_id": "%s:%s" % (AMC, PARK_TABLE)}],
+                               "table": "%s:%s_core" % (MOD, PARK_LOOT_FROM)}
     for n, g in glms.items():
         write_json("%s/loot_modifiers/%s.json" % (base, n), g)
     write_json(gl, {"replace": False, "entries": ["%s:%s" % (MOD, n) for n in glms]})
@@ -1050,7 +1061,7 @@ def check(base, gl, tables, glms, junk):
     for n in glms:
         if "%s:%s" % (MOD, n) not in listed:
             errs.append("GLM exists but is not listed: " + n)
-    amc_ids = {"%s:chests/%s/%s" % (AMC, th, ti) for th in RATES for ti in TIERS}
+    amc_ids = {"%s:chests/%s/%s" % (AMC, th, ti) for th in RATES for ti in TIERS} | {"%s:%s" % (AMC, PARK_TABLE)}
     for n, g in glms.items():
         if g["table"].split(":")[1] not in tables:
             errs.append("GLM points to a missing table: " + n)
@@ -1075,9 +1086,9 @@ def check(base, gl, tables, glms, junk):
     # explicit list (not derived from JUNK_SHAPE): if a tier disappeared from the junk, the AMC's vanilla table would
     # come back without warning
     amc_tiers = ("chest", "chest_hard", "barrel", "barrel_hard", "pot", "pot_hard")
-    expect = {"%s/%s" % (th, ti) for th in RATES for ti in amc_tiers}
+    expect = {"%s/%s" % (th, ti) for th in RATES for ti in amc_tiers} | {PARK_TABLE.split("chests/")[1]}
     if set(junk) != expect:
-        errs.append("overridden AMC tables != the 36 AMC tables")
+        errs.append("overridden AMC tables != the 36 AMC tables + the park fountain chest")
     for g, v in TZ["guns"].items():
         if v["ammo"].split(":")[1] not in TZ["ammo"]:
             errs.append("ammo of gun %s missing from the catalog" % g)

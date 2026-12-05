@@ -961,3 +961,12 @@ Lendario de municao de 1/134 para 1/100 baus".)
 - Any ammo, chest / hard chest / barrel / hard barrel: building and workshop 22.3 / 32.8 / 2.9 / 5.2% (was 56.5 / 75.6 / 8.5 / 15.1%, which the police station keeps).
 - Checked: the 4 `pick/ammo_*_police` tables = the old `pick/ammo_*` byte for byte, and the police station core tables differ from the old ones only in the
   pick table names; tests. Not tested in game.
+
+## 5 Dec 2026 — Park fountain chest = the police station hard chest
+- The AMC (2.0.0-malha-livre-e9, commit `31e1fb0`) puts a chest in every park fountain with the new table `abandonedmoderncity:chests/park/chest` (scrap only).
+  User: its loot = the police station HARD chest. Read as: the table is overridden with the mod's junk (like the other 36, so the AMC scrap is gone) and the
+  police hard chest's mod loot is added. Decision of Claude, not asked: if the user wants to keep the AMC scrap, remove the `park/chest` line in `junk_tables()`.
+- Code: `PARK_TABLE`, `PARK_LOOT_FROM` in `tools/gen_loot.py`; `junk_tables()` copies the police hard junk; `write()` adds the loot modifier `core_park_chest` (target
+  the park table, `amctaczloot:police_station/chest_hard_core`); `check()` expects 37 AMC tables. Test `test_park_fountain_is_the_police_hard_chest`.
+- Checked: unit tests; server with the e9 jar, 1000 samples each: park and police hard chest equal within noise (9mm 40.6 / 40.4%, 46x30 38.5 / 40.5%, M67 20.4 / 18.4%),
+  no AMC scrap item. Not tested: the fountain in a generated park (needs a new world with e9); with AMC 1.0.0 the modifier is a harmless no-op (by design, not run).

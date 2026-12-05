@@ -16,9 +16,9 @@ A loot mod whose loot is **data-only** (NeoForge 1.21.1, `modLoader="javafml"` s
 `src/main/java/com/amctaczloot/`, `@Mod(dist = Dist.CLIENT)`, not loaded on a dedicated server by design), mod id `amctaczloot`, that adds loot to the
 Abandoned Modern City (AMC) container tables (`abandonedmoderncity:chests/<theme>/<chest|barrel|pot>[_hard]`): TACZ
 guns, ammo, attachments and ammo boxes; LesRaisins healing, grenades, C4 and melee weapons; optional items from First
-Aid, Sophisticated Backpacks and TCT Flashlight. It also **overrides the 36 AMC tables with junk only**, so no useful
+Aid, Sophisticated Backpacks and TCT Flashlight. It also **overrides the 36 AMC tables (+ the park fountain chest, 37) with junk only**, so no useful
 vanilla item is left. Themes: building, police_station, pharmacy, house, workshop, gas_station. Decorated pots get
-nothing from the mod. The history of every decision (13 to 18 Nov 2026) is in `docs/HISTORY.md`.
+nothing from the mod. **Park fountain chest** (`chests/park/chest`, new in AMC 2.0.0-malha-livre-e9, 5 Dec 2026, user): the SAME loot as the police station HARD chest (`PARK_TABLE`, `PARK_LOOT_FROM` in `gen_loot.py`: the junk table is a copy and the loot modifier `core_park_chest` points at `police_station/chest_hard_core`, so they cannot drift apart; not a `RATES` theme). With an older AMC the table does not exist and the modifier does nothing. Tested on a server with the e9 jar: 1000 samples of `park/chest` vs `police_station/chest_hard` equal within noise, none of the AMC scrap left. The history of every decision (13 to 18 Nov 2026) is in `docs/HISTORY.md`.
 
 ## Current state (version 1.0.0, the first public release; 18 Nov 2026)
 - Versions 1.0.0 to 1.1.2 mentioned in `docs/HISTORY.md` were **internal test versions** (private releases, never downloaded by
@@ -82,7 +82,7 @@ nothing from the mod. The history of every decision (13 to 18 Nov 2026) is in `d
 
 ## How to test
 - **Automated tests (no server):** `python3 -m unittest -v` (`tests/test_loot.py`: files (data + rarity.json) = generator, determinism, every loot item has exactly one rarity level,
-  table structure, optional-mod conditions, loot modifiers, the 36 AMC tables, IDs in the catalogs, chance of each item
+  table structure, optional-mod conditions, loot modifiers, the 36 AMC tables + the park fountain (`test_park_fountain_is_the_police_hard_chest`), IDs in the catalogs, chance of each item
   = configuration, 9-slot overflow of the AMC `barrel` tables below 1 in 2,000; barrel_hard not checked since 28 Nov 2026: only 27-slot barrels get it, about 1 in 770 with ammo per level).
 - **Java lookup test (no game; also run by `python3 -m unittest` via `tests/test_rarity_lookup.py`, skipped if javac/gson are missing):** `RarityTable` (pure logic, no Minecraft classes) is run on the real `rarity.json` by `tests/java/RarityTableCheck.java`:
   `G=$(find ~/.gradle -name 'gson-2*.jar' ! -name '*sources*' | head -1); O=$(mktemp -d); JH=/usr/lib/jvm/java-21-openjdk; $JH/bin/javac -cp $G -d $O src/main/java/com/amctaczloot/Rarity.java src/main/java/com/amctaczloot/RarityTable.java tests/java/RarityTableCheck.java && $JH/bin/java -cp $G:$O com.amctaczloot.RarityTableCheck src/main/resources/assets/amctaczloot/rarity.json`
@@ -141,7 +141,7 @@ Style chosen by the user: gradient, Comum also colored, NOT configurable. Only m
 ## Generator (`tools/gen_loot.py`) and data
 - Writes `data/amctaczloot/loot_table/<theme>/<tier>_core.json` (gun, attachment and ammo pools + one pool per item),
   `<tier>_firstaid.json`, `house/<tier>_backpacks.json`, `house/<tier>_flashlight.json`, the pick tables in `pick/`,
-  one loot modifier per table, and the 36 junk tables in `data/abandonedmoderncity/loot_table/chests/`. Tiers chest,
+  one loot modifier per table, and the 36 junk tables (+ `park/chest`) in `data/abandonedmoderncity/loot_table/chests/`. Tiers chest,
   chest_hard, barrel, barrel_hard (no pot). 49 tables, 44 loot modifiers.
 - Also writes `assets/amctaczloot/rarity.json` (`rarity_map()`): the 7 levels with their color (official dye-concrete hex) and the level
   of EVERY item the mod can drop, for the client-side rarity display (visual rarity, 26 Nov 2026).
